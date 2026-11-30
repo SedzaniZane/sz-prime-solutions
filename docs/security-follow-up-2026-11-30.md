@@ -16,7 +16,7 @@
 
 The main branch now requires a pull request, an up-to-date branch, passing `verify` and `Analyze (javascript-typescript)` checks from GitHub Actions, and resolved review conversations. Force pushes and deletion are blocked; administrators are included. The sole maintainer can merge after checks without an unavailable second-person approval. Independent review is still advisable for consequential payment or access-control changes.
 
-The regression workflow performs the locked production-dependency audit, tests and production build. Secret scanning and push protection are enabled. Dependabot alerts remain a manual configuration requirement until independently confirmed enabled; the existing dependency-update workflow alone does not establish alert coverage.
+The regression workflow performs the locked production-dependency audit, tests and production build. Secret scanning and push protection are enabled. Dependabot alerts were enabled manually by the owner and independently confirmed through the alerts API on 30 November. The open-alert query returned zero alerts at that time; this is not proof that every dependency or application path is vulnerability-free. The existing dependency-update workflow is separate from alert coverage.
 
 ## Remaining launch requirements
 
