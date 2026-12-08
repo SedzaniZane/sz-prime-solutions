@@ -1,5 +1,6 @@
 import { billingMode, billingSettlement, quotationStatus, paymentMethodLabel } from "@/lib/billing-settlement";
 import { invoiceCheckout } from "@/lib/invoice-checkout";
+import { loadInvoiceCredits } from "@/lib/credit-notes";
 import Link from "next/link";
 import Image from "next/image";
 import { unitLabels } from "@/lib/business-unit-labels";
@@ -152,6 +153,7 @@ export default async function QuotationPage({
   const { data: invoice, error: invoiceError } = await supabase.from("invoices").select("id, invoice_number, mode")
     .eq("quotation_id", id).maybeSingle();
   if (invoiceError) throw new Error("Unable to load quotation billing details.");
+  const creditHold=invoice?(await loadInvoiceCredits(supabase,invoice.id)).creditHold:false;
   const mode = invoice?.mode ?? billingMode(process.env.YOCO_SECRET_KEY);
   const paidPayment = payments?.find(payment => payment.status === "paid" && payment.currency === quote.currency && payment.metadata?.processing_mode === mode);
   const settlement = billingSettlement(quote.total, quote.currency, mode, payments ?? []);
@@ -184,7 +186,7 @@ export default async function QuotationPage({
         <div>
           <p className="eyebrow">QUOTATION</p>
           <strong>Quotation No: {quote.quotation_number}</strong>
-          <span className="quote-toolbar-status">{quoteStatus}</span>
+          <span className="quote-toolbar-status">{creditHold?"Credit issued · collection on hold":quoteStatus}</span>
         </div>
         <div className="quote-toolbar-actions">
           <Link href={`/ops/requests/${quote.service_request_id}`} className="button-link secondary-action">
@@ -203,12 +205,14 @@ export default async function QuotationPage({
 
       {error && <div className="form-error no-print">{error}</div>}
       {saved && <div className="form-success no-print">Customer approval status updated.</div>}
+      {creditHold && invoice && <p className="quote-payment-notice">Credit notes adjust the original invoice charges. Further collection is on hold.
+        <Link href={`/ops/invoices/${invoice.id}/credits`}> Review invoice credits</Link> and refund records.</p>}
       {paidPayment ? (
         <section className="quote-payment-confirmation no-print" aria-label="Payment confirmation">
           <span className="quote-payment-check" aria-hidden="true">✓</span>
           <div>
             <p className="eyebrow">{isSandboxPayment ? (paidPayment.provider === "eft" ? "SANDBOX EFT PAYMENT" : "SANDBOX PAYMENT") : "PAYMENT CONFIRMED"}</p>
-            <h2>{fullyPaid ? "Paid" : "Payment received"}</h2>
+            <h2>{creditHold?"Original gross payments received":fullyPaid ? "Paid" : "Payment received"}</h2>
             <p>
               {paidMethodLabel && <strong>{paidMethodLabel}</strong>}
               {paidMethodLabel && paidTime && " · "}
@@ -302,7 +306,7 @@ export default async function QuotationPage({
       </article>
 
 
-      {!fullyPaid && <section className="approval-panel no-print">
+      {!fullyPaid && !creditHold && <section className="approval-panel no-print">
         <div>
           <p className="eyebrow">PAYMENT</p>
           <h2>Payment request</h2>

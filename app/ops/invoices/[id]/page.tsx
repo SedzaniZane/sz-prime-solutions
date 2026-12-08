@@ -18,7 +18,7 @@ export default async function InvoicePage({ params, searchParams }: {
   const { id } = await params;
   const query = await searchParams;
   const supabase = await createClient();
-  const { invoice, paidCents, balanceCents, date, dateTime, formatMoney, items, payments, checkoutUrl, hasPendingCheckout, settlementStatus } =
+  const { invoice, paidCents, balanceCents, date, dateTime, formatMoney, items, payments, checkoutUrl, hasPendingCheckout, settlementStatus,credits,creditedCents,creditHold } =
     await loadInvoice(supabase, id);
 
   const options = invoicePaymentOptions(invoice.invoice_number);
@@ -26,14 +26,20 @@ export default async function InvoicePage({ params, searchParams }: {
   return (
     <main className="quote-document-page">
       <section className="quote-toolbar no-print">
-        <div><strong>Invoice No: {invoice.invoice_number}</strong><span className="quote-toolbar-status">{settlementStatus}</span></div>
+        <div><strong>Invoice No: {invoice.invoice_number}</strong><span className="quote-toolbar-status">{creditHold?"Credit issued · collection on hold":settlementStatus}</span></div>
         <div className="quote-toolbar-actions">
           <Link href={`/ops/quotations/${invoice.quotation_id}`} className="button-link secondary-action">Back to quotation</Link>
+          <Link href={`/ops/invoices/${id}/credits`} className="button-link secondary-action">Credit notes</Link>
           <BillingPdfLink href={`/ops/invoices/${id}/pdf/${billingPdfFilename(invoice.invoice_number)}`} />
         </div>
       </section>
 
       {query.error && <p className="form-error" role="alert">{query.error}</p>}
+      {creditHold && <section className="approval-panel"><div><h2>Credit issued — payment collection on hold</h2>
+        <p>Original invoice charges and gross receipts are preserved. Credits reduce charges; they do not confirm a refund.</p>
+        <p>Credit total: {formatMoney(creditedCents/100)}. Revised charges: {formatMoney(Number(invoice.total)-creditedCents/100)}.</p>
+        <ul>{credits.map(c=><li key={c.id}><Link href={`/ops/credit-notes/${c.id}`}>{c.credit_note_number}</Link> · {formatMoney(c.amount)}</li>)}</ul>
+        <p>Review credit notes, refund history and provider evidence before further collection.</p></div></section>}
       {query.saved === "eft" && <p className="form-success" role="status">EFT payment recorded.</p>}
       {query.payment_return === "success" && balanceCents > 0 && <p className="quote-payment-notice" role="status">Waiting for Yoco confirmation. Refresh to check the balance.</p>}
       {query.payment_return === "cancelled" && <p role="status">Checkout was cancelled. No payment has been confirmed.</p>}
@@ -92,7 +98,7 @@ export default async function InvoicePage({ params, searchParams }: {
           <div><span>Additional fees</span><strong>{formatMoney(invoice.fees)}</strong></div>
           <div><span>Invoice total</span><strong>{formatMoney(invoice.total)}</strong></div>
           <div><span>Gross payments received</span><strong>{formatMoney(paidCents / 100)}</strong></div>
-          <div className="quote-grand-total"><span>Balance due</span><strong>{formatMoney(balanceCents / 100)}</strong></div>
+          <div className="quote-grand-total"><span>{creditHold?"Original invoice balance":"Balance due"}</span><strong>{formatMoney(balanceCents / 100)}</strong></div>
         </section>
 
         {(payments ?? []).length > 0 && <section className="quote-footer invoice-payment-summary" aria-label="Payment breakdown">
@@ -104,7 +110,7 @@ export default async function InvoicePage({ params, searchParams }: {
             {entry.metadata?.bank_reference && <p>Reference: {entry.metadata.bank_reference}</p>}
           </li>)}</ul>
         </section>}
-        {balanceCents > 0 && (
+        {balanceCents > 0 && !creditHold && (
           <section className="quote-footer" aria-label="Payment options">
             <strong>Payment options</strong>
             {invoice.mode === "test" && <p>Sandbox checkout: test payments only.</p>}
@@ -120,7 +126,7 @@ export default async function InvoicePage({ params, searchParams }: {
         )}
         <BillingEnquiries />
       </article>
-      {balanceCents > 0 && !hasPendingCheckout && <section className="approval-panel no-print">
+      {balanceCents > 0 && !hasPendingCheckout && !creditHold && <section className="approval-panel no-print">
         <div><p className="eyebrow">{invoice.mode === "test" ? "SANDBOX EFT" : "EFT CONFIRMATION"}</p>
         <h2>{invoice.mode === "test" ? "Record a test EFT" : "Record EFT received"}</h2>
         <p>{invoice.mode === "test" ? "This records a sandbox payment only." : "Record an EFT after checking that the funds have reached the company bank account."} Partial payments reduce the balance.</p></div>
