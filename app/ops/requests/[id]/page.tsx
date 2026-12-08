@@ -39,14 +39,6 @@ async function updateRequest(id: string, formData: FormData) {
 
   const supabase = await createClient();
 
-  const { data: current, error: currentError } = await supabase
-    .from("service_requests")
-    .select("id, customer_id, status, unit")
-    .eq("id", id)
-    .single();
-
-  if (currentError || !current) fail(id, "Unable to load the current request.");
-
   const fullName = String(formData.get("full_name") ?? "").trim();
   const phoneInput = String(formData.get("phone") ?? "");
   const emailInput = String(formData.get("email") ?? "");
@@ -70,47 +62,21 @@ async function updateRequest(id: string, formData: FormData) {
     preferredDateIso = parsed.toISOString();
   }
 
-  const { error: customerError } = await supabase
-    .from("customers")
-    .update({
-      full_name: fullName,
-      phone: contacts.phone,
-      email: contacts.email,
-      preferred_language: String(formData.get("preferred_language") ?? "English"),
-      location_text: String(formData.get("location_text") ?? "").trim() || null,
-    })
-    .eq("id", current.customer_id);
+  const { error } = await supabase.rpc("update_customer_service_request", {
+    p_request_id: id,
+    p_full_name: fullName,
+    p_phone: contacts.phone,
+    p_email: contacts.email,
+    p_preferred_language: String(formData.get("preferred_language") ?? "English"),
+    p_location_text: String(formData.get("location_text") ?? "").trim() || null,
+    p_unit: unit,
+    p_status: status,
+    p_service_type: serviceType,
+    p_description: String(formData.get("description") ?? "").trim() || null,
+    p_preferred_date: preferredDateIso,
+  });
 
-  if (customerError) fail(id, customerError.message);
-
-  const { error: requestError } = await supabase
-    .from("service_requests")
-    .update({
-      unit,
-      status,
-      service_type: serviceType,
-      description: String(formData.get("description") ?? "").trim() || null,
-      preferred_date: preferredDateIso,
-      updated_at: new Date().toISOString(),
-    })
-    .eq("id", id);
-
-  if (requestError) fail(id, requestError.message);
-
-  if (current.status !== status || current.unit !== unit) {
-    const { error: eventError } = await supabase.from("request_events").insert({
-      service_request_id: id,
-      event_type: current.status !== status ? "status_updated" : "unit_reassigned",
-      from_status: current.status,
-      to_status: status,
-      detail: {
-        previous_unit: current.unit,
-        new_unit: unit,
-      },
-    });
-
-    if (eventError) fail(id, eventError.message);
-  }
+  if (error) fail(id, error.message);
 
   redirect(`/ops/requests/${id}?saved=1`);
 }
