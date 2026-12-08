@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { billingContact } from "@/lib/billing-contact";
+import SiteNavigation from "./site-navigation";
 import "./website.css";
 
 export default function WebsiteLayout({ children }: { children: React.ReactNode }) {
@@ -37,6 +38,7 @@ export default function WebsiteLayout({ children }: { children: React.ReactNode 
           <Link href="/login">Staff sign in</Link>
         </nav>
       </footer>
+      <SiteNavigation whatsappUrl={whatsappUrl} />
     </div>
   );
 }

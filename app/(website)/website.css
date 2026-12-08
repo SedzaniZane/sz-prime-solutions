@@ -99,3 +99,52 @@
   .site-hero-inner { grid-template-columns: minmax(0, 1fr); }
   .site-hero-art { width: min(100%, 17.5rem); justify-self: center; }
 }
+
+/* Keep the last focusable content above the fixed bar, including on iOS. */
+.website {
+  --site-dock-clearance: calc(5rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: var(--site-dock-clearance);
+}
+html:has(.website) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+.site-dock {
+  position: fixed;
+  z-index: 10;
+  inset: auto 0 0;
+  padding: .4rem max(.5rem, env(safe-area-inset-right, 0px))
+    calc(.4rem + env(safe-area-inset-bottom, 0px)) max(.5rem, env(safe-area-inset-left, 0px));
+  background: white;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -5px 25px #14202b12;
+}
+.site-dock-inner {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: .25rem;
+  max-width: 32rem;
+  margin-inline: auto;
+}
+.site-dock a,
+.site-dock button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .15rem;
+  min-height: 48px;
+  padding: .3rem .1rem;
+  border: 0;
+  border-radius: .6rem;
+  background: transparent;
+  color: #0b4b5a;
+  text-decoration: none;
+  font: 650 .75rem/1.2 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.site-dock a:hover,
+.site-dock a[aria-current="page"] { background: #e7f0f1; }
+.site-dock button:disabled { color: #65757b; }
+.site-dock a.site-dock-whatsapp { background: #e7f6ed; color: #095837; }
+.site-dock a.site-dock-whatsapp:hover { background: #d2efde; }
+.website .site-skip { z-index: 11; }
