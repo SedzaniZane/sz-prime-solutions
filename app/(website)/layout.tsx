@@ -19,7 +19,7 @@ export default function WebsiteLayout({ children }: { children: React.ReactNode 
           <nav aria-label="Main navigation">
             <Link href="/services">Services</Link>
             <Link href="/#how-it-works">How it works</Link>
-            <Link href="/#contact">Contact</Link>
+            <Link href="/contact">Contact</Link>
             <Link className="site-account-link" href="/account">Client account</Link>
           </nav>
         </div>

@@ -152,3 +152,25 @@ html:has(.website) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bott
 .site-service-actions { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.1rem; margin-top: auto; }
 .site-service-detail h1 { max-width: 24ch; margin-block: 1rem; }
 .site-service-detail .site-card { max-width: 40rem; margin-top: 2rem; }
+
+.site-contact-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 1.25rem; align-items: start; }
+.site-contact-grid > * { min-width: 0; }
+.site-enquiry-card .site-form { width: 100%; margin-bottom: 0; }
+.site-enquiry-card .site-actions a { margin-top: 0; gap: .5rem; }
+.site-enquiry-fields :is(select, textarea) {
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  padding: .6rem .75rem;
+  border: 1px solid #889ca3;
+  border-radius: .55rem;
+  color: var(--ink);
+  background: white;
+  font: inherit;
+}
+.site-enquiry-fields textarea { resize: vertical; }
+.site-email-link { overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .site-contact-grid { grid-template-columns: minmax(0, 1fr); }
+}

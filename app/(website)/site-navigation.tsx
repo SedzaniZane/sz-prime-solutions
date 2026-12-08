@@ -10,6 +10,7 @@ const services = { href: "/services", label: "Services" };
 const pages = [
   home,
   services,
+  { href: "/contact", label: "Contact" },
   { href: "/about", label: "About" },
   { href: "/careers", label: "Careers" },
   { href: "/privacy", label: "Privacy policy" },

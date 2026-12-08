@@ -23,7 +23,7 @@ export default function Home() {
               <a className="site-button" href={whatsappUrl ?? `mailto:${email}?subject=Quote%20enquiry`}>
                 {whatsappUrl ? "Enquire on WhatsApp" : "Request a quote by email"}
               </a>
-              <Link className="site-button site-secondary" href="/services">View services</Link>
+              <Link className="site-button site-secondary" href="/contact">Prepare an enquiry</Link>
             </div>
           </div>
           <div className="site-hero-art">
@@ -66,6 +66,7 @@ export default function Home() {
         <p>Ask for a quote or get help with an existing request.</p>
         <div className="site-actions">
           {whatsappUrl && <a className="site-button" href={whatsappUrl}>Message us on WhatsApp</a>}
+          <Link href="/contact">Prepare an enquiry</Link>
           <a href={`mailto:${email}`}>{email}</a>
         </div>
       </section>

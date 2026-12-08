@@ -19,7 +19,10 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
       <div className="site-card">
         <h2>What to include in your enquiry</h2>
         <p>{service.preparation} We’ll confirm availability and coverage for your location.</p>
-        <ServiceEnquiry service={service} className="site-button" />
+        <div className="site-actions">
+          <Link href={`/contact?service=${service.slug}`} className="site-button">Prepare an enquiry</Link>
+          <ServiceEnquiry service={service} />
+        </div>
       </div>
     </article>
   );
