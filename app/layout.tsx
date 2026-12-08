@@ -6,19 +6,18 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "SZ Prime Solutions",
-  description: "One company. Multiple specialised solutions. One coordinated customer experience.",
+  description: "Enquire about cleaning, moving, property and business support from SZ Prime Solutions in Pretoria.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-ZA">
       <body>{children}</body>
     </html>
   );

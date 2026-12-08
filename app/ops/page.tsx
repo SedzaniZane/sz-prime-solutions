@@ -64,7 +64,7 @@ export default async function OperationsPage() {
 
   const metrics = [
     { label: "Open leads", value: openLeads ?? 0, detail: "New or qualified opportunities" },
-    { label: "Awaiting quotes", value: awaitingQuotes ?? 0, detail: "Qualified requests needing commercial action" },
+    { label: "Awaiting quotes", value: awaitingQuotes ?? 0, detail: "Requests ready for a quote" },
     { label: "Active jobs", value: activeJobs ?? 0, detail: "Scheduled or currently in progress" },
     { label: "Pending checkouts", value: pendingPayments ?? 0, detail: "Yoco checkouts awaiting confirmation" },
   ];
@@ -115,8 +115,8 @@ export default async function OperationsPage() {
       <section className="ops-content">
         <header className="ops-header" id="overview">
           <div>
-            <p className="eyebrow">MASTER CONTROL</p>
-            <h2>Here is the live SZ Prime operating picture.</h2>
+            <p className="eyebrow">SZ PRIME SOLUTIONS</p>
+            <h2>Operations overview</h2>
           </div>
           <a className="new-request" href="/ops/security">Account security</a>
           <a className="new-request" href="/">Public site</a>
@@ -202,20 +202,6 @@ export default async function OperationsPage() {
           </div>
         </section>
 
-        <section className="ops-panel roadmap-panel">
-          <div>
-            <p className="eyebrow">LIVE FOUNDATION</p>
-            <h3>The CRM is now reading from the production database.</h3>
-          </div>
-          <div className="next-grid">
-            <div><strong>01</strong><span>Staff authentication and RLS</span></div>
-            <div><strong>02</strong><span>Live customers and requests</span></div>
-            <div><strong>03</strong><span>Live request, quotation and job workflows</span></div>
-            <div><strong>04</strong><span>Next: WhatsApp lead ingestion</span></div>
-            <div><strong>05</strong><span>Yoco payment verification foundation</span></div>
-            <div><strong>06</strong><span>Next: revenue and cross-sell reporting</span></div>
-          </div>
-        </section>
       </section>
     </main>
   );

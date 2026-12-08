@@ -20,7 +20,7 @@ export async function middleware(request: NextRequest) {
   forwarded.set('Content-Security-Policy', policy);
   const response = await updateSession(request, forwarded);
   response.headers.set('Content-Security-Policy', policy);
-  if (request.nextUrl.pathname.startsWith('/ops') || request.nextUrl.pathname.startsWith('/login')) {
+  if (/^\/(ops|login|account)(\/|$)/.test(request.nextUrl.pathname)) {
     response.headers.set('Cache-Control', 'private, no-store, max-age=0');
     response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   }
