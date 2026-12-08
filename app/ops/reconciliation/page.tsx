@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import { reviewPayments, type ReviewInvoice, type ReviewPayment } from "@/lib/payment-review";
+import { adjustmentSummary, type AdjustmentCase, type AdjustmentEvent } from "@/lib/payment-adjustments";
 import "../ops.css";
 
 export default async function ReconciliationPage({ searchParams }: { searchParams: Promise<{ mode?: string }> }) {
@@ -28,6 +29,19 @@ export default async function ReconciliationPage({ searchParams }: { searchParam
     if (!data || data.length < 500) break;
   }
   const result = reviewPayments(payments, invoices, mode, Date.now());
+  const cases: AdjustmentCase[] = []; const events: AdjustmentEvent[] = [];
+  for (let offset = 0; ; offset += 500) {
+    const { data, error } = await supabase.from("payment_adjustment_cases").select("*").order("id").range(offset,offset+499);
+    if (error) throw new Error("Unable to load refund and dispute cases.");
+    cases.push(...(data ?? [])); if (!data || data.length < 500) break;
+  }
+  for (let offset = 0; ; offset += 500) {
+    const { data, error } = await supabase.from("payment_adjustment_events").select("*").order("id").range(offset,offset+499);
+    if (error) throw new Error("Unable to load refund and dispute outcomes.");
+    events.push(...(data ?? [])); if (!data || data.length < 500) break;
+  }
+  const selectedIds = new Set(result.rows.filter(p => p.mode === mode).map(p => p.id));
+  const adjustments = adjustmentSummary(cases.filter(c => selectedIds.has(c.payment_id)),events);
   const money = (value: number) => new Intl.NumberFormat("en-ZA", { style: "currency", currency: "ZAR" }).format(value / 100);
   const date = new Intl.DateTimeFormat("en-ZA", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Johannesburg" });
   const timestamp = (value: string | null) => value && Number.isFinite(Date.parse(value)) ? `${date.format(new Date(value))} SAST` : "Not recorded";
@@ -40,12 +54,16 @@ export default async function ReconciliationPage({ searchParams }: { searchParam
     </nav>
     <p className="reconciliation-notice"><strong>{mode === "test" ? "Sandbox records only. " : "Live records only. "}</strong>
       This is a read-only review of the internal ledger. Gross receipts are not bank payouts or net revenue.
-      Refunds, chargebacks, provider fees and payout matches are not tracked here. Check them against Yoco exports and bank statements.
+      Refunds and disputes are recorded separately in the manual evidence register. Gross receipts do not subtract them.
+      Provider fees and payout matches still require Yoco exports and bank statements.
       No refunds or bank transfers can be initiated on this page.</p>
     <dl className="reconciliation-metrics">
       <div><dt>Recorded gross receipts (ZAR)</dt><dd>{money(result.grossCents)}</dd></div>
       <div><dt>Pending records</dt><dd>{result.pending}</dd></div>
       <div><dt>Rows needing review</dt><dd>{result.needsReview}</dd></div>
+      <div><dt>Confirmed refunds</dt><dd>{money(adjustments.confirmedRefundCents)}</dd></div>
+      <div><dt>Refunds awaiting outcome</dt><dd>{money(adjustments.reservedRefundCents)}</dd></div>
+      <div><dt>Open / lost disputes</dt><dd>{money(adjustments.disputedCents)} / {money(adjustments.lostDisputeCents)}</dd></div>
     </dl>
     <p>Unknown processing modes appear in both views for investigation and are excluded from totals.
       A row without a warning still needs an external Yoco or bank match. Pending records are never treated as received funds.</p>
@@ -59,7 +77,10 @@ export default async function ReconciliationPage({ searchParams }: { searchParam
         {row.payment_reference && <span className="payment-reference">Yoco payment: {row.payment_reference}</span>}
         {row.bank_reference && <span className="payment-reference">Bank: {row.bank_reference}</span>}</td>
       <td data-label="Received">{timestamp(row.paid_at)}</td>
-      <td data-label="Review">{row.issues.length ? <ul>{row.issues.map(issue => <li key={issue}>{issue}</li>)}</ul> : "External match required"}</td>
+      <td data-label="Review">{row.issues.length ? <ul>{row.issues.map(issue => <li key={issue}>{issue}</li>)}</ul> : "External match required"}
+        {cases.some(c => c.payment_id === row.id) && <p><strong>Refund/dispute history: review before relying on gross invoice totals.</strong></p>}
+        {row.status === "paid" && <p><Link href={`/ops/payments/${row.id}/adjustments`}>Refund and dispute register</Link></p>}
+      </td>
     </tr>)}{!result.rows.length && <tr><td colSpan={5}>No {mode === "test" ? "sandbox" : "live"} payment records.</td></tr>}</tbody></table></div>
   </section></main>;
 }

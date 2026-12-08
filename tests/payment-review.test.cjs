@@ -59,7 +59,7 @@ test('payment review page denies non-admins or failed authorisation before readi
     vm.runInNewContext(ts.transpileModule(fs.readFileSync('app/ops/reconciliation/page.tsx','utf8'), {
       compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,jsx:ts.JsxEmit.ReactJSX},
     }).outputText,{exports,require:name=>name==='@/utils/supabase/server'?{createClient:async()=>({rpc:async()=>response,from(){reads++;throw Error('unexpected ledger read');}})}:
-      name==='next/navigation'?{redirect:path=>{throw Error('redirect:'+path);}}:name==='@/lib/payment-review'?api:name.endsWith('.css')?{}:require(name)});
+      name==='next/navigation'?{redirect:path=>{throw Error('redirect:'+path);}}:name==='@/lib/payment-review'?api:name==='@/lib/payment-adjustments'?{}:name.endsWith('.css')?{}:require(name)});
     await assert.rejects(exports.default({searchParams:Promise.resolve({})}),/redirect:\/access-denied/);
     assert.equal(reads,0);
   }

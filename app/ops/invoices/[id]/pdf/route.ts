@@ -34,10 +34,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
       ["Subtotal", formatMoney(invoice.subtotal)],
       ["Additional fees", formatMoney(invoice.fees)],
       ["Invoice total", formatMoney(invoice.total)],
-      ["Amount paid", formatMoney(paidCents / 100)],
+      ["Gross payments received", formatMoney(paidCents / 100)],
       ["Balance due", formatMoney(balanceCents / 100)],
     ],
-    note: (payments ?? []).length ? (settlementStatus === "Paid" ? "Paid in full" : "Payment received; remaining balance shown above.") : undefined,
+    note: (payments ?? []).length ? "Original gross payments received. Refunds, disputes and credit adjustments are recorded separately and are not deducted here." : undefined,
     payments: (payments ?? []).map(entry => ({
       method: paymentMethodLabel(entry.payment_method, entry.provider), amount: formatMoney(entry.amount),
       receivedAt: entry.paid_at ? dateTime.format(new Date(entry.paid_at)) + " SAST" : "Not recorded",

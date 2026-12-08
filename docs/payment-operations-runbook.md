@@ -13,7 +13,20 @@ Use Operations > Reconciliation. The page requires an MFA-qualified admin sessio
 5. Record review date, reviewer, environment, payout/bank reference, totals, exceptions and resolution in a restricted finance register. Keep exports in restricted company storage; never commit customer transaction exports to the public code repository.
 6. Resolve pending checkout status with Yoco before another payment allocation. A browser return URL, timeout or cancelled screen is not final provider evidence. A late success after a cancelled booking must be accounted for and reviewed for refund, not discarded.
 
-The page reports gross ledger receipts. It does not import bank/Yoco exports or persist a reconciled status. Rows without warnings still require external matching.
+The page reports gross ledger receipts alongside manually recorded refund/dispute totals. It does not import bank/Yoco exports or persist a reconciled status. Rows without warnings still require external matching.
+
+## Manual adjustment register
+
+After migration `202612080002_payment_adjustment_register.sql` and its matching application release, admins can follow the refund/dispute link on a paid receipt in Reconciliation. Anonymous users and other staff have no register access. Both tables deny direct client writes; checked RPCs append records. This is an evidence register, not a refund executor or automated provider confirmation.
+
+- Open one uniquely referenced case per original receipt and amount. Requests reserve the refundable amount immediately. Case retries with identical details reuse the same case; conflicting details are rejected. Case references are unique across the register.
+- Refund progression: requested → approved → processing → confirmed or failed. A requested/approved case may be cancelled before processing. Record approval and provider/bank references privately; marking confirmed requires evidence that funds were returned. A failed state means definitive failure, not a timeout or missing webhook. Retry only after checking the provider and opening a new referenced case.
+- Disputes progress from open to won or lost. Open/lost disputes block new refunds and progression to approval/processing. A real dispute may overlap a refund already processing; record its later confirmation and investigate duplicate reimbursement exposure. Dispute amounts are shown separately, never added to refund totals as if they were distinct customer payments.
+- The database serialises changes on the original payment row and caps cumulative reserved plus confirmed refunds at its amount. It requires a paid ZAR receipt with a known processing mode. Closed cases are terminal; incorrect terminal evidence needs an explicitly reviewed corrective migration/process, not silent history edits.
+- Invoice/PDF amounts remain original gross receipt totals with a disclosure that adjustments are separate. This release does not issue credit notes, change the booking status, reopen a cancelled invoice balance or deduct refunds from customer charges. Never use a gross paid badge as proof that no refund exists.
+- No signed refund webhook ingestion, Yoco refund API calls, chargeback feed or automatic payout matching is included in this register. The release gaps below remain live-payment blockers. Test with synthetic sandbox records; do not enable live checkout to test a refund.
+
+Validation uses PostgreSQL through PGlite with synthetic auth fixtures. It checks the migration's limits, history, idempotency, transitions and RLS grants. On 8 December 2026, a rollback-only acceptance test also passed against the actual Supabase admin/MFA helpers, RLS, cumulative limits, retry handling, dispute blocks and terminal outcomes. The migration was then applied and registered as version 202612080002; both register tables started empty. The matching application remains in draft PR #24 until the authenticated browser acceptance test passes. Cloud browser review blocked the protected preview's Vercel account access; no workaround or production promotion was attempted.
 
 ## Cancellation and refund handling
 
