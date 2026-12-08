@@ -91,12 +91,13 @@ export default async function InvoicePage({ params, searchParams }: {
           <div><span>Subtotal</span><strong>{formatMoney(invoice.subtotal)}</strong></div>
           <div><span>Additional fees</span><strong>{formatMoney(invoice.fees)}</strong></div>
           <div><span>Invoice total</span><strong>{formatMoney(invoice.total)}</strong></div>
-          <div><span>Amount paid</span><strong>{formatMoney(paidCents / 100)}</strong></div>
+          <div><span>Gross payments received</span><strong>{formatMoney(paidCents / 100)}</strong></div>
           <div className="quote-grand-total"><span>Balance due</span><strong>{formatMoney(balanceCents / 100)}</strong></div>
         </section>
 
         {(payments ?? []).length > 0 && <section className="quote-footer invoice-payment-summary" aria-label="Payment breakdown">
-          <h2>{settlementStatus === "Paid" ? "Paid in full" : "Payment received"}</h2>
+          <h2>Original payments received</h2>
+          <p>These are gross receipts against the original invoice. Any refunds, disputes or credit adjustments are recorded separately and are not deducted here.</p>
           <ul className="invoice-payment-list">{payments!.map((entry) => <li key={entry.id}>
             <div><strong>{paymentMethodLabel(entry.payment_method, entry.provider)}</strong><strong>{formatMoney(entry.amount)}</strong></div>
             {entry.paid_at && <time dateTime={entry.paid_at}>{dateTime.format(new Date(entry.paid_at))} SAST</time>}
