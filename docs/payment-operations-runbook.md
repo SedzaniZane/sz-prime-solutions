@@ -24,9 +24,9 @@ After migration `202612080002_payment_adjustment_register.sql` and its matching 
 - Disputes progress from open to won or lost. Open/lost disputes block new refunds and progression to approval/processing. A real dispute may overlap a refund already processing; record its later confirmation and investigate duplicate reimbursement exposure. Dispute amounts are shown separately, never added to refund totals as if they were distinct customer payments.
 - The database serialises changes on the original payment row and caps cumulative reserved plus confirmed refunds at its amount. It requires a paid ZAR receipt with a known processing mode. Closed cases are terminal; incorrect terminal evidence needs an explicitly reviewed corrective migration/process, not silent history edits.
 - Invoice/PDF amounts remain original gross receipt totals with a disclosure that adjustments are separate. This release does not issue credit notes, change the booking status, reopen a cancelled invoice balance or deduct refunds from customer charges. Never use a gross paid badge as proof that no refund exists.
-- No signed refund webhook ingestion, Yoco refund API calls, chargeback feed or automatic payout matching is included in this register. The release gaps below remain live-payment blockers. Test with synthetic sandbox records; do not enable live checkout to test a refund.
+- Signed refund notifications are preserved separately as described below. The register does not call Yoco's refund API, receive a chargeback feed or automatically match payouts. Test with synthetic sandbox records; do not enable live checkout to test a refund.
 
-Validation uses PostgreSQL through PGlite with synthetic auth fixtures. It checks the migration's limits, history, idempotency, transitions and RLS grants. On 8 December 2026, a rollback-only acceptance test also passed against the actual Supabase admin/MFA helpers, RLS, cumulative limits, retry handling, dispute blocks and terminal outcomes. The migration was then applied and registered as version 202612080002; both register tables started empty. The matching application remains in draft PR #24 until the authenticated browser acceptance test passes. Cloud browser review blocked the protected preview's Vercel account access; no workaround or production promotion was attempted.
+Validation uses PostgreSQL through PGlite with synthetic auth fixtures. On 8 December 2026, rollback-only acceptance also passed against the actual Supabase admin/MFA helpers, RLS, cumulative limits, retries, dispute blocks and terminal outcomes. Migration 202612080002 was applied and registered. Owner-operated browser acceptance passed a labelled R1 sandbox request through all four refund stages; reconciliation retained R35 gross receipts and showed the R1 simulated refund separately. PR #24 merged and deployed at 8570c07. The main-site register and summary were verified. No real refund or transfer occurred.
 
 ## Cancellation and refund handling
 
@@ -39,14 +39,34 @@ The owner chose no company cancellation fee before service work starts. Preserve
 5. Capture original payment ID, invoice, currency, amount, reason, approver, provider/bank refund reference, idempotency key if applicable, request time and outcome. Track requested, processing, confirmed and failed separately. An accepted request is not a completed refund.
 6. Verify provider/bank completion, send an appropriate receipt and reconcile it with the payout/bank statement. Record failed/partial outcomes and any manual retry against the same obligation.
 
-Yoco's Checkout refund guide requires a live checkout. Do not enable live payments to simulate a refund. Its API acknowledgement is asynchronous; final success requires verified provider evidence. The current webhook route handles payment.succeeded only and acknowledges other event types without recording them.
+Yoco's Checkout refund guide requires a live checkout. Do not enable live payments to simulate a refund. Its API acknowledgement is asynchronous; final success requires verified provider evidence.
+
+## Verified Yoco refund notification intake
+
+With migration 202612080003 and its matching release, the existing signature-verified webhook also preserves `refund.succeeded` and `refund.failed`. Both full and partial refund examples use these event types. The bounded request body, signature/freshness checks and success-payment settlement path remain in place. A refund is acknowledged only after its evidence is durable; database failures return HTTP 500 for provider retry. Invalid refund shapes return HTTP 400 and invalid signatures HTTP 403.
+
+Operations > Reconciliation > Review Yoco refund notifications opens the admin-only inbox, separated by environment. It stores only provider references, integer cents, mode, outcome, provider/receipt times and a body hash; raw webhook bodies, free-form metadata and failure messages are not retained. Exact event/body retries reuse a row. Different signed bodies for the same event ID are retained and flagged, as are inconsistent outcomes/details for a refund ID. No last-arriving event overwrites an earlier outcome.
+
+At capture time, checkout reference and mode link evidence to a receipt. Missing checkouts, environment mismatches, non-paid receipts and amounts above the original receipt remain visible exceptions. An environment mismatch never links to the other environment's receipt. These are capture-time classifications; delayed payment events or newly discovered receipts require manual comparison later.
+
+Provider evidence is not summed into the manual register, does not create a refund case, does not approve a refund, does not change a paid receipt and does not send funds. Compare checkout/refund IDs, exact amount and outcome with existing cases before adding or retrying an adjustment. Multiple event rows must not be treated as multiple refunds. Missing evidence does not establish that no refund occurred. The inbox currently retains all evidence for manual comparison; it does not persist a resolved/reconciled sign-off.
+
+No chargeback event name or payload has been assumed. Disputes remain manually recorded until an authenticated provider feed and its contract are verified. No real refund is required or authorised by intake tests. Synthetic signed request tests and rolled-back database fixtures validate the code; actual provider delivery and the subscription's coverage must still be checked before live payments.
+
+Intake validation: 44 tests and a production build pass, including signed full/partial success/failure routing, malformed/unsigned rejection, database failure retry responses, event conflicts, duplicate storage, orphan/mode/amount exceptions and client write denial. Rollback-only acceptance against the actual Supabase auth helpers also passed; all synthetic provider evidence was rolled back.
+
+Authoritative payload references (reviewed 8 December 2026):
+- https://developer.yoco.com/api-reference/checkout-api/webhook-events/refund-notification-success-full
+- https://developer.yoco.com/api-reference/checkout-api/webhook-events/refund-notification-success-partial
+- https://developer.yoco.com/api-reference/checkout-api/webhook-events/refund-notification-failure-full
+- https://developer.yoco.com/api-reference/checkout-api/webhook-events/refund-notification-failure-partial
 
 ## Release gaps: refunds and cancelled checkouts
 
 Before broad live use, implement and test:
 
-- An append-only refund/dispute register with original-payment links, cumulative limits, partial refunds, duplicate protection and owner-only approval. Keep original invoice snapshots and payment receipts intact; use credit/refund records for adjustments.
-- Authenticated, verified refund/chargeback event handling; monotonic request/outcome states and safe retries. The existing invoice/PDF amount paid is gross receipts, so it must not be represented as net after a refund.
+- Complete provider-to-case matching/sign-off and exception resolution on top of the implemented manual refund/dispute register and verified refund inbox. Preserve invoice snapshots and original receipts; issue separate credit/refund records.
+- Verify actual provider delivery and refund subscription coverage, and establish an authenticated chargeback feed. The existing invoice/PDF amounts remain gross receipts, so they must not be represented as net after a refund.
 - Provider-confirmed live checkout expiry/cancellation, late-success handling, and a recoverable exception queue. Returning from checkout must never change a payment to failed/cancelled by itself.
 - A two-way external matching record and reconciliation sign-off, including fee/payout timing differences. Test missing events, refunds, chargebacks, repeated notifications and duplicate bank allocations.
 
