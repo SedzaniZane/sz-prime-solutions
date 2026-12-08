@@ -24,14 +24,24 @@ Owner-created Netlify team: SZ Prime Solutions, Free. The deployed app is privat
 | Provider refund inbox | Owner screenshot: inbox loads with zero evidence. Actual provider delivery is not established by an empty inbox |
 | Netlify private gate | Agent browser and owner Incognito screenshots show an invited Netlify account is required |
 | Application signed-out gate | Owner Incognito sequence shows the SZ Prime login page after passing Netlify's gate, before the operations dashboard |
-| Fresh MFA challenge | Owner confirmation pending; screenshots show login and subsequent dashboard but do not show the intervening MFA challenge |
+| Fresh MFA challenge | Owner explicitly confirmed that an authenticator code was required after the fresh Incognito sign-in before the dashboard opened |
 
 Evidence is owner-operated browser acceptance plus review of supplied exports, except for the independently observed Netlify private gate. Customer screenshots, financial exports, identity documents and certificates are not copied into this public repository.
 
+## Sandbox reconciliation exception — investigated
+
+Read-only Supabase review on 8 December 2026 identified one paid R5 ZAR test-mode Yoco receipt created on 12 November 2026. It links to an existing R5 quotation, but that quotation has no invoice in any mode. The application matches invoices by quotation and processing mode, so it correctly reports No invoice matched.
+
+The receipt has a received timestamp, checkout reference and provider payment reference. Both references are unique within the reviewed internal test ledger. These checks establish internal record consistency, not independent provider/bank reconciliation. There are six paid test receipts totalling R35, one voided R5 test record excluded from receipts, and no live-mode payment records.
+
+Disposition: investigated historical sandbox data gap; original records and the visible warning retained. No payment, quotation, invoice, adjustment, provider event or financial total was changed. Do not issue a current-dated or backdated invoice just to erase the warning, silently exclude this receipt from the R35 gross figure, or classify it as a completed external match. Any future correction needs a separately reviewed historical-data process.
+
+Detailed identifiers and transaction exports remain outside this public repository. This known sandbox exception does not establish a failed Netlify deployment or a live-payment incident.
+
 ## Remaining migration and release work
 
-- Confirm the fresh MFA challenge; investigate if password-only sign-in can reach the dashboard for an enrolled staff account.
-- Investigate the one pre-existing sandbox reconciliation exception without deleting history. Gross totals are not external payout matching.
+- Fresh Incognito MFA challenge confirmed by the owner; retain MFA and staff/RLS enforcement during cutover.
+- The one pre-existing sandbox exception was investigated read-only as documented below. Preserve its missing-invoice warning; it is not evidence of a Netlify migration regression. Gross totals are not external payout matching.
 - Review Netlify's applicable account agreement, DPA, subprocessors and transfer safeguards; retain prior Supabase/GitHub/provider agreement checks. A working free deployment is not a compliance sign-off.
 - Keep the deployment private while access testing is incomplete. Public availability and application access must be reviewed separately.
 - Review canonical application origin, Supabase redirect/recovery URLs and provider callbacks before cutover. No callback, webhook subscription, key transfer or primary-site change was performed in these checks.
