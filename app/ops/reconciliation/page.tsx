@@ -52,6 +52,7 @@ export default async function ReconciliationPage({ searchParams }: { searchParam
       <Link href="?mode=live" aria-current={mode === "live" ? "page" : undefined}>Live payments</Link>
       <Link href="?mode=test" aria-current={mode === "test" ? "page" : undefined}>Sandbox payments</Link>
     </nav>
+    <p><Link href={`/ops/refund-notifications?mode=${mode}`}>Review Yoco refund notifications</Link> before recording a refund adjustment.</p>
     <p className="reconciliation-notice"><strong>{mode === "test" ? "Sandbox records only. " : "Live records only. "}</strong>
       This is a read-only review of the internal ledger. Gross receipts are not bank payouts or net revenue.
       Refunds and disputes are recorded separately in the manual evidence register. Gross receipts do not subtract them.

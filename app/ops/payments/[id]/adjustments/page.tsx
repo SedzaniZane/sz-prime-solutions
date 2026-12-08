@@ -40,6 +40,7 @@ export default async function AdjustmentsPage({ params, searchParams }: {
     {query.error && <p className="form-error" role="alert">{query.error}</p>}
     {query.saved && <p className="form-success" role="status">Evidence recorded. No money was sent.</p>}
     <p>Receipt {id} · {payment.provider.toUpperCase()} · {payment.currency} {payment.amount} · {payment.status}</p>
+    {payment.provider === "yoco" && <p><Link href={`/ops/refund-notifications?mode=${payment.mode === "test" ? "test" : "live"}`}>Review Yoco refund notifications</Link> against this receipt before recording or retrying an adjustment.</p>}
     <dl className="reconciliation-metrics">
       <div><dt>Confirmed refunds</dt><dd>{money(summary.confirmedRefundCents)}</dd></div>
       <div><dt>Refunds awaiting outcome</dt><dd>{money(summary.reservedRefundCents)}</dd></div>

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/utils/supabase/admin";
-import { MAX_WEBHOOK_BYTES, successfulPayment, verifyYocoSignature } from "@/lib/payment-security";
+import { MAX_WEBHOOK_BYTES, successfulPayment, refundNotification, verifyYocoSignature } from "@/lib/payment-security";
 
 export const runtime = "nodejs";
 
@@ -31,6 +31,22 @@ export async function POST(request: Request) {
   let event;
   try { event = JSON.parse(rawBody); }
   catch { return NextResponse.json({ error: "Invalid JSON" }, { status: 400 }); }
+  if (event?.type === "refund.succeeded" || event?.type === "refund.failed") {
+    let refund;
+    try { refund = refundNotification(event, rawBody); }
+    catch { return NextResponse.json({ error: "Invalid refund event" }, { status: 400 }); }
+    const { error } = await createAdminClient().rpc("capture_yoco_refund_notification", {
+      p_event_id: refund.eventId, p_refund_id: refund.refundId, p_reference: refund.reference,
+      p_mode: refund.mode, p_outcome: refund.outcome, p_amount_cents: refund.amountCents,
+      p_currency: refund.currency, p_refundable_amount_cents: refund.refundableAmountCents,
+      p_occurred_at: refund.occurredAt, p_body_hash: refund.bodyHash,
+    });
+    if (error) {
+      console.error("Yoco refund capture rejected", { code: error.code });
+      return NextResponse.json({ error: "Unable to preserve refund notification" }, { status: 500 });
+    }
+    return NextResponse.json({ received: true });
+  }
   if (event?.type !== "payment.succeeded") return NextResponse.json({ received: true });
   let payment;
   try { payment = successfulPayment(event); }
