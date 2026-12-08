@@ -103,6 +103,7 @@ export default async function OperationsPage() {
           <a href="#requests">Quotations</a>
           <Link href="/ops/invoices">Invoices</Link>
           <Link href="/ops/invoices">Payments</Link>
+          {profile?.role === "admin" && <Link href="/ops/reconciliation">Reconciliation</Link>}
         </nav>
 
         <div className="sidebar-note">

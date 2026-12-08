@@ -1,0 +1,50 @@
+# Customer policy drafts
+
+Prepared 8 December 2026. DRAFT: not published on the customer website and not yet incorporated into quotations. Applies to SZ Prime's directly supplied cleaning services; other units need their own service-specific terms. Cancellation choice confirmed by the owner: no company cancellation fee before work starts.
+
+## Cancellation and refund wording for review
+
+Contact SZ Prime Solutions (Pty) Ltd at szprimesolutions@gmail.com or +27 71 618 8693, quoting your quotation or invoice number.
+
+- Before the agreed service work starts, you may cancel without a company cancellation fee. Any advance payment for that unperformed service will be refunded in full. We do not deduct our payment-processing costs from this refund.
+- A scheduled time, staff dispatch or a dashboard status alone does not prove that service work has started. We record when the authorised work actually begins.
+- After work starts, we stop further work as soon as practicable and provide an itemised account of authorised work actually supplied. We refund any advance payment exceeding the amount properly due. This does not limit your remedies for defective or incomplete service.
+- If we cannot provide the service, you may choose an agreed replacement appointment or a refund for the unperformed service.
+- Tell us promptly about a service problem so we can investigate and agree the appropriate remedy. We do not impose a complaint deadline that removes a statutory right.
+- We confirm the refund amount, original payment allocation and progress in writing. A request or approval is not proof that money has been returned. Original-method refunds are preferred; any alternative must be independently verified.
+- Cancellation of a booking, cancellation of a payment screen and refunding money are separate actions. Cancelling the booking does not automatically refund its payment.
+- Applicable consumer protections, including any cooling-off rights, remain available. The policy does not create a blanket 'non-refundable deposit' rule.
+
+Proposed service target for owner approval: acknowledge within two business days and initiate an approved refund within five business days, subject to any shorter legal deadline. Bank/provider completion times are separate. Do not publish this target as a guarantee yet.
+
+## Privacy notice wording for review
+
+Responsible party: SZ Prime Solutions (Pty) Ltd. Business/privacy contact: szprimesolutions@gmail.com, +27 71 618 8693. Responsible-party address: PUBLICATION BLOCKED pending owner's confirmed address. Information Officer details and registration: verification pending.
+
+Our staff capture enquiries received by email, phone, WhatsApp or referral. The operational system holds your name, contact method, language, service area, service requirements, quotation, invoice, payment references and job progress. We use this information to respond, quote, coordinate authorised services, account for payments and resolve issues. At least one contact method is needed to respond; unnecessary information should be omitted.
+
+Please do not send passwords, authenticator codes, full card numbers or security codes in a service enquiry. Yoco hosts the payment form; the reviewed application stores payment amounts, methods, timestamps and references, rather than card credentials.
+
+Service staff and assigned providers should receive only the details needed for their task. Database/authentication services use Supabase; website hosting uses Vercel; encrypted backup automation uses GitHub. Email and WhatsApp are separate communication channels. Some processing takes place outside South Africa, including the currently configured EU database. Provider contracts, subprocessors and transfer safeguards require confirmation before publication.
+
+We retain records for operational, accounting and dispute purposes, then review them for deletion or de-identification. Contact us to request access, correction, objection or deletion, subject to lawful recordkeeping needs. A deletion request does not automatically erase an accounting record. No automated deletion schedule is currently implemented. We do not treat a service enquiry as permission for unrelated marketing.
+
+Privacy complaints may also be directed to the Information Regulator: POPIAComplaints@inforegulator.org.za, 010 023 5200; current process: https://inforegulator.org.za/contact-us/.
+
+## Publication requirements
+
+Before this wording is placed on the website or supplied as contractual terms:
+
+1. Confirm the responsible-party address and Information Officer details; verify registration and PAIA manual obligations.
+2. Verify the provider/operator contracts and overseas processing arrangements. Do not describe all data as remaining in South Africa.
+3. Approve response targets and the retention schedule in the internal runbook.
+4. Review the wording against the actual booking channel and service. Online and direct-marketing cooling-off rules must be assessed for the relevant transaction; this is not a complete ecommerce terms document.
+5. Publish a version/date and provide the notice before collecting information. Link approved terms from the quote/booking flow and retain the version supplied to the customer. Do not infer consent merely from a staff checkbox.
+
+## Legal anchors checked
+
+POPIA: purpose, limited retention, notice particulars, safeguards and data-subject requests (sections 13-14, 18-24). Consumer Protection Act: advance cancellations and service-quality remedies (sections 17 and 54); cooling-off may depend on the sales channel. The commercial no-fee choice above is the owner's policy, not a claim that every statutory cancellation is fee-free.
+
+- https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+- https://www.gov.za/sites/default/files/32186_467.pdf
+- https://inforegulator.org.za/contact-us/
