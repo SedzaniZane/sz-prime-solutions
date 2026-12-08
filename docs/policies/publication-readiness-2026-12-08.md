@@ -5,7 +5,8 @@ Status: draft; customer policies remain unpublished. No live checkout, paid upgr
 ## Confirmed owner decisions
 
 - Privacy contact: Sedzani Ndouvhada; szprimesolutions@gmail.com.
-- Formal-notice address: 640 Pretorius Street, Arcadia, Pretoria, 0007.
+- Registered address and address for formal documents/notices, clarified by the owner: 1164 Zone 14, Letlhabile, Brits, North West, 0264.
+- Business operating address: 640 Pretorius Street, Arcadia, Pretoria, 0007. Do not substitute this for the formal-document address.
 - No company cancellation fee before service work starts; full advance refund for unperformed service without deducting processing costs.
 - Acknowledge cancellation/refund requests within two business days; initiate approved refunds within five business days, subject to any shorter legal deadline. Provider/bank completion is separate.
 - Owner confirms Information Officer registration has not yet been completed.
