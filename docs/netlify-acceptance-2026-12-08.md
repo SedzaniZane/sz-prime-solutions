@@ -1,0 +1,51 @@
+# Netlify Free acceptance — 8 December 2026
+
+## Scope and budget
+
+Owner constraint: R0 recurring subscriptions. No paid hosting upgrade, domain, add-on, auto-recharge or paid trial is approved. The existing Supabase database and GitHub source remain in place.
+
+Candidate application: https://sz-prime-solutions-sd53.netlify.app
+Owner-created Netlify team: SZ Prime Solutions, Free. The deployed app is private behind Netlify team protection. This is hosting acceptance, not a completed public cutover or live-payment launch.
+
+## Checks and evidence
+
+| Check | Result and evidence |
+| --- | --- |
+| Build | Owner's Netlify log: Next.js 15.5.29 compiled and passed type checks; initial publication was blocked by misclassified public configuration |
+| Public configuration | NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY were initially marked secret; instructed owner to recreate only these two as non-secret variables, retaining secret scanning. Subsequent owner screenshots show a running deployment |
+| Checkout gate | Owner configured BILLING_LIVE_ENABLED=false. No Netlify Yoco, service-role, WhatsApp or AI secrets were requested for this first hosting test |
+| Homepage / staff dashboard | Owner screenshots show the homepage and authenticated admin dashboard reading existing Supabase records |
+| Invoice and credit pages | Owner screenshots show original R5 receipts, R1 sandbox credit, R4 revised charges and collection hold |
+| Credit-note PDF | Owner-supplied fresh PDF reviewed: R1 sandbox credit against the original R5 invoice, with explicit credit-is-not-refund disclosure |
+| Invoice PDF | Owner-supplied fresh PDF reviewed: R5 gross receipts, R1 credit, R4 revised charges, original balance R0 and collection-hold disclosure. An earlier attachment was an old pre-credit export; it was not treated as fresh evidence |
+| Live reconciliation | Owner screenshot: R0 gross receipts and no live payment records |
+| Sandbox reconciliation | Owner screenshot: R35 gross receipts, R1 confirmed simulated refund, R0 awaiting outcome, one row needing review |
+| Manual refund history | Owner screenshot: existing sandbox case remains confirmed with all four requested/approved/processing/confirmed events. No new refund was created |
+| Provider refund inbox | Owner screenshot: inbox loads with zero evidence. Actual provider delivery is not established by an empty inbox |
+| Netlify private gate | Agent browser and owner Incognito screenshots show an invited Netlify account is required |
+| Application signed-out gate | Owner Incognito sequence shows the SZ Prime login page after passing Netlify's gate, before the operations dashboard |
+| Fresh MFA challenge | Owner confirmation pending; screenshots show login and subsequent dashboard but do not show the intervening MFA challenge |
+
+Evidence is owner-operated browser acceptance plus review of supplied exports, except for the independently observed Netlify private gate. Customer screenshots, financial exports, identity documents and certificates are not copied into this public repository.
+
+## Remaining migration and release work
+
+- Confirm the fresh MFA challenge; investigate if password-only sign-in can reach the dashboard for an enrolled staff account.
+- Investigate the one pre-existing sandbox reconciliation exception without deleting history. Gross totals are not external payout matching.
+- Review Netlify's applicable account agreement, DPA, subprocessors and transfer safeguards; retain prior Supabase/GitHub/provider agreement checks. A working free deployment is not a compliance sign-off.
+- Keep the deployment private while access testing is incomplete. Public availability and application access must be reviewed separately.
+- Review canonical application origin, Supabase redirect/recovery URLs and provider callbacks before cutover. No callback, webhook subscription, key transfer or primary-site change was performed in these checks.
+- Public webhook delivery is blocked by Netlify team protection unless an explicitly reviewed routing arrangement is made. Do not point Yoco to this protected candidate and assume delivery works.
+- Validate signed sandbox webhook intake and settlement after any separately reviewed test configuration. Do not copy live payment credentials or enable checkout for this migration test.
+- Finish customer-policy, PAIA, retention and operational launch gates. Policy drafts remain unpublished.
+- Retire or redirect the old business hosting only after successful, reviewed cutover. Vercel Hobby commercial-use limitations remain relevant until the business site is moved.
+
+## References
+
+- Next.js support: https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/
+- Free commercial usage: https://www.netlify.com/platform/
+- Free-plan limits: https://www.netlify.com/pricing/
+- Public Supabase keys: https://supabase.com/docs/guides/getting-started/api-keys
+- Secret flags and scanning: https://docs.netlify.com/build/environment-variables/secrets-controller/
+
+Free-plan allowances can change and can pause service when exhausted; R0 is a constraint, not an unlimited availability promise.

@@ -25,11 +25,14 @@ Completion evidence: the owner supplied the Information Regulator's electronical
 | Provider / workflow | Verified from public sources | Still required for this business |
 | --- | --- | --- |
 | Supabase database/authentication | Published DPA supplements its Terms; includes subprocessors and international-transfer provisions | Verify applicable accepted account terms, subprocessor list and relevant transfer safeguards; EU hosting alone does not establish compliance |
-| Vercel application hosting | Terms restrict Hobby to personal/non-commercial use; published DPA says Pro/Enterprise | Confirm actual team plan and applicable agreement. Connector team reads did not expose billing plan; do not label it verified. If Hobby, resolve commercial-use eligibility and contractual coverage before business launch |
+| Vercel legacy application hosting | Signed-in billing page confirmed Hobby active; Terms restrict Hobby to personal/non-commercial use; published DPA says Pro/Enterprise | No Pro subscription approved. Owner requires R0 recurring cost and is testing Netlify Free; retire/redirect business hosting only after reviewed cutover |
+| Netlify candidate hosting | Owner-created Free team; private app passes the checks recorded in ../netlify-acceptance-2026-12-08.md; official platform page allows commercial use within plan limits | Verify applicable account agreement, DPA, subprocessors and transfer safeguards; complete MFA, callback and public cutover checks before launch |
 | GitHub encrypted database backups | Existing architecture uses encrypted backups | Confirm applicable provider terms, key access, retention and restoration/deletion process; encrypted storage alone is not a complete operator-contract assessment |
 | Yoco, email and WhatsApp | Separate payment/communication channels identified in draft | Review their applicable business terms, data roles, access and retention; no blanket assertion that every provider acts only as an operator |
 
 Do not upgrade a hosting plan, accept a new DPA, migrate data or submit a regulatory declaration without the owner's review of the concrete action and any cost. Commercial hosting eligibility affects the business site and operational use, not only whether real checkout is enabled.
+
+Budget decision: R0 recurring subscriptions. See [Netlify Free acceptance](../netlify-acceptance-2026-12-08.md) for completed hosting checks and outstanding cutover work. No paid upgrade is approved.
 
 ## Remaining publication gates
 
