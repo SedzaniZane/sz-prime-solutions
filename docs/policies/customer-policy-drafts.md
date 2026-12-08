@@ -19,9 +19,9 @@ Proposed service target for owner approval: acknowledge within two business days
 
 ## Privacy notice wording for review
 
-Responsible party: SZ Prime Solutions (Pty) Ltd. Business/privacy contact: szprimesolutions@gmail.com, +27 71 618 8693. Responsible-party address: PUBLICATION BLOCKED pending owner's confirmed address. Information Officer details and registration: verification pending.
+Responsible party: SZ Prime Solutions (Pty) Ltd. Business/privacy contact: szprimesolutions@gmail.com, +27 71 618 8693. Address for formal notices, supplied by the owner on 8 December 2026: 640 Pretorius Street, Arcadia, Pretoria, 0007. Information Officer name and registration: verification pending. The policy remains unpublished while the outstanding particulars and operating commitments are confirmed.
 
-Our staff capture enquiries received by email, phone, WhatsApp or referral. The operational system holds your name, contact method, language, service area, service requirements, quotation, invoice, payment references and job progress. We use this information to respond, quote, coordinate authorised services, account for payments and resolve issues. At least one contact method is needed to respond; unnecessary information should be omitted.
+Our staff capture enquiries received by email, phone, WhatsApp or referral. The operational system holds your name, contact method, language, service area, service requirements, quotation, invoice, payment references and job progress. Financial adjustments may include credit notes, refund/dispute case history and signed provider refund references. We use this information to respond, quote, coordinate authorised services, account for payments and resolve issues. At least one contact method is needed to respond; unnecessary information should be omitted.
 
 Please do not send passwords, authenticator codes, full card numbers or security codes in a service enquiry. Yoco hosts the payment form; the reviewed application stores payment amounts, methods, timestamps and references, rather than card credentials.
 
@@ -35,7 +35,7 @@ Privacy complaints may also be directed to the Information Regulator: POPIACompl
 
 Before this wording is placed on the website or supplied as contractual terms:
 
-1. Confirm the responsible-party address and Information Officer details; verify registration and PAIA manual obligations.
+1. The owner supplied the formal-notice address above. Confirm the Information Officer name and registration and verify PAIA manual obligations. Do not treat an email contact alone as verified Information Officer registration.
 2. Verify the provider/operator contracts and overseas processing arrangements. Do not describe all data as remaining in South Africa.
 3. Approve response targets and the retention schedule in the internal runbook.
 4. Review the wording against the actual booking channel and service. Online and direct-marketing cooling-off rules must be assessed for the relevant transaction; this is not a complete ecommerce terms document.

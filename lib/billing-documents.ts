@@ -1,4 +1,5 @@
 import { billingSettlement, paymentMethodLabel } from "./billing-settlement";
+import { loadInvoiceCredits } from "./credit-notes";
 import { notFound } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 
@@ -70,6 +71,7 @@ export async function loadQuotation(supabase: Client, id: string) {
 export async function loadInvoice(supabase: Client, id: string) {
   const { data: invoice, error } = await supabase.from("invoices").select("*").eq("id", id).single();
   if (error || !invoice) notFound();
+  const creditSummary = await loadInvoiceCredits(supabase,id);
 
   const { data: payments, error: paymentError } = await supabase.from("payments")
     .select("id, amount, paid_at, payment_method, provider, metadata, currency, status")
@@ -98,7 +100,7 @@ export async function loadInvoice(supabase: Client, id: string) {
     .eq("currency", invoice.currency).eq("metadata->>processing_mode", invoice.mode)
     .order("created_at", { ascending: false }).limit(1).maybeSingle();
   if (checkoutError) throw new Error("Unable to load invoice payment options.");
-  const checkoutUrl = pendingCheckout?.checkout_url && Math.round(Number(pendingCheckout.amount) * 100) === balanceCents
+  const checkoutUrl = !creditSummary.creditHold && pendingCheckout?.checkout_url && Math.round(Number(pendingCheckout.amount) * 100) === balanceCents
     ? pendingCheckout.checkout_url as string : null;
-  return { invoice, paidCents, balanceCents, payment, payments, methodLabel, date, dateTime, formatMoney, items, checkoutUrl, hasPendingCheckout: !!pendingCheckout, settlementStatus };
+  return { invoice, paidCents, balanceCents, payment, payments, methodLabel, date, dateTime, formatMoney, items, checkoutUrl, hasPendingCheckout: !!pendingCheckout, settlementStatus, ...creditSummary };
 }

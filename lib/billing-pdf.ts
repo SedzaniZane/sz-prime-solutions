@@ -8,7 +8,7 @@ import { billingPdfFilename } from "./billing-pdf-filename";
 import { billingContact } from "./billing-contact";
 
 type BillingPdf = {
-  title: "Quotation" | "Invoice";
+  title: "Quotation" | "Invoice" | "Credit note";
   reference: string;
   unit: string;
   metadata: [string, string][];
@@ -87,7 +87,7 @@ export async function renderBillingPdf(doc: BillingPdf) {
     page = pdf.addPage([595, 842]);
     y = 790;
     draw(referenceLabel, left, y, 11, true);
-    if (doc.sandbox) draw("SANDBOX INVOICE", right, y, 10, true, true);
+    if (doc.sandbox) draw(doc.title==="Credit note"?"SANDBOX CREDIT NOTE":"SANDBOX INVOICE", right, y, 10, true, true);
     y -= 18;
     line();
     y -= 20;
@@ -105,7 +105,7 @@ export async function renderBillingPdf(doc: BillingPdf) {
   draw("SZ PRIME SOLUTIONS (PTY) LTD", 94, 778, 10, true);
   draw(doc.title, 94, 751, 24, true);
   draw(referenceLabel, right, 778, 11, true, true);
-  if (doc.sandbox) draw("SANDBOX INVOICE", right, 757, 10, true, true);
+  if (doc.sandbox) draw(doc.title==="Credit note"?"SANDBOX CREDIT NOTE":"SANDBOX INVOICE", right, 757, 10, true, true);
   y = 722;
   line();
   y -= 19;
@@ -114,7 +114,7 @@ export async function renderBillingPdf(doc: BillingPdf) {
 
   y -= 14;
   ensureSpace(32);
-  draw(doc.title === "Invoice" ? "BILL TO" : "PREPARED FOR", left, y, 10, true);
+  draw(doc.title === "Quotation" ? "PREPARED FOR" : "BILL TO", left, y, 10, true);
   y -= 17;
   doc.customer.forEach(paragraph);
   y -= 12;

@@ -53,3 +53,17 @@ test('long payment history paginates and retains every payment', async () => {
 });
 // The fixture is also available for the local rendering review.
 module.exports = { fixture };
+test('credit note PDF identifies the original invoice and never presents a refund or collection link',async()=>{
+  const bytes=await renderBillingPdf({...fixture,title:'Credit note',reference:'SZC-TEST-0001',
+    metadata:[['Original invoice','SZI-TEST-0002']],items:[{description:'Sandbox price reduction',quantity:'1.00',unitPrice:'R 1,00',total:'R 1,00'}],
+    totals:[['Credit amount','R 1,00']],payments:undefined,paymentOptions:undefined,checkoutUrl:undefined,
+    note:'This credit reduces invoice charges. It does not confirm a refund.'});
+  const pdf=await PDFDocument.load(bytes);assert.ok(pdf.getPageCount()>=1);
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'sz-credit-pdf-'));
+  try{
+    const filename=path.join(dir,'credit.pdf');fs.writeFileSync(filename,bytes);
+    const result=spawnSync('pdftotext',[filename,'-'],{encoding:'utf8'});if(result.error?.code==='ENOENT')return;
+    assert.equal(result.status,0);for(const text of ['Credit note','SANDBOX CREDIT NOTE','SZI-TEST-0002','Credit amount','does not confirm a refund'])assert.ok(result.stdout.includes(text),text);
+    assert.ok(!result.stdout.includes('Pay with Yoco'));
+  }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
