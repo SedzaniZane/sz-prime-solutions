@@ -26,7 +26,7 @@ After migration `202612080002_payment_adjustment_register.sql` and its matching 
 - Invoice/PDF amounts remain original gross receipt totals with a disclosure that adjustments are separate. This release does not issue credit notes, change the booking status, reopen a cancelled invoice balance or deduct refunds from customer charges. Never use a gross paid badge as proof that no refund exists.
 - No signed refund webhook ingestion, Yoco refund API calls, chargeback feed or automatic payout matching is included in this register. The release gaps below remain live-payment blockers. Test with synthetic sandbox records; do not enable live checkout to test a refund.
 
-Validation uses PostgreSQL through PGlite with synthetic auth fixtures. It checks the migration's limits, history, idempotency, transitions and RLS grants. A rolled-back test against the actual Supabase auth helpers and a browser acceptance test are still required before deploying this migration/application pair.
+Validation uses PostgreSQL through PGlite with synthetic auth fixtures. It checks the migration's limits, history, idempotency, transitions and RLS grants. On 8 December 2026, a rollback-only acceptance test also passed against the actual Supabase admin/MFA helpers, RLS, cumulative limits, retry handling, dispute blocks and terminal outcomes. The migration was then applied and registered as version 202612080002; both register tables started empty. The matching application remains in draft PR #24 until the authenticated browser acceptance test passes. Cloud browser review blocked the protected preview's Vercel account access; no workaround or production promotion was attempted.
 
 ## Cancellation and refund handling
 
