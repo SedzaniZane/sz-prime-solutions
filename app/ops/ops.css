@@ -1145,3 +1145,13 @@ body {
   .invoice-eft-form { font-size: 1rem; }
   .invoice-eft-form input[type="datetime-local"] { max-width: 100%; }
 }
+
+.reconciliation-shell { max-width: 1300px; }
+.reconciliation-notice { border-left: 4px solid #0f4c5c; padding: 1rem; background: #edf4f5; line-height: 1.6; }
+.reconciliation-modes { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+.reconciliation-modes a { padding: .65rem 1rem; border: 1px solid #cad6da; border-radius: 8px; color: #0f4c5c; }
+.reconciliation-modes a[aria-current="page"] { background: #0f4c5c; color: white; }
+.reconciliation-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 1rem; }
+.reconciliation-metrics div { padding: 1rem; border: 1px solid #cad6da; border-radius: 12px; }
+.reconciliation-metrics dd { margin: .6rem 0 0; font-size: 1.5rem; font-weight: 700; }
+.payment-reference { display: block; overflow-wrap: anywhere; margin-bottom: .4rem; }
