@@ -148,3 +148,7 @@ html:has(.website) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bott
 .site-dock a.site-dock-whatsapp { background: #e7f6ed; color: #095837; }
 .site-dock a.site-dock-whatsapp:hover { background: #d2efde; }
 .website .site-skip { z-index: 11; }
+
+.site-service-actions { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.1rem; margin-top: auto; }
+.site-service-detail h1 { max-width: 24ch; margin-block: 1rem; }
+.site-service-detail .site-card { max-width: 40rem; margin-top: 2rem; }

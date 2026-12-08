@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { services as serviceCatalog } from "./services/catalog";
 import { whatsappIcon } from "@/lib/contact-icons";
 
 const home = { href: "/", label: "Home" };
@@ -13,6 +14,8 @@ const pages = [
   { href: "/careers", label: "Careers" },
   { href: "/privacy", label: "Privacy policy" },
 ];
+
+const servicePages = serviceCatalog.map(({ slug, name }) => ({ href: `/services/${slug}`, label: name }));
 
 const icons = {
   home: "M3 10.5 12 3l9 7.5M5.5 9v11h4.25v-6h4.5v6h4.25V9",
@@ -56,8 +59,11 @@ function PageStep({ direction, page }: {
 export default function SiteNavigation({ whatsappUrl }: { whatsappUrl: string | null }) {
   const pathname = usePathname();
   const index = pages.findIndex(({ href }) => href === pathname);
-  const previous = index < 0 ? home : pages[index - 1];
-  const next = index < 0 ? services : pages[index + 1];
+  const serviceIndex = servicePages.findIndex(({ href }) => href === pathname);
+  const previous = serviceIndex >= 0 ? servicePages[serviceIndex - 1] ?? services
+    : index < 0 ? home : pages[index - 1];
+  const next = serviceIndex >= 0 ? servicePages[serviceIndex + 1] ?? services
+    : index < 0 ? services : pages[index + 1];
 
   return (
     <nav className="site-dock" aria-label="Page navigation">

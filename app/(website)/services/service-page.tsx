@@ -1,0 +1,26 @@
+import Link from "next/link";
+import { getService, serviceGroups, type ServiceSlug } from "./catalog";
+import { ServiceEnquiry } from "./enquiry";
+
+export function serviceMetadata(slug: ServiceSlug) {
+  const { name, detail } = getService(slug);
+  return { title: `${name} | SZ Prime Solutions`, description: detail };
+}
+
+export default function ServicePage({ slug }: { slug: ServiceSlug }) {
+  const service = getService(slug);
+  const group = serviceGroups.find(({ services }) => services.some((item) => item.slug === slug));
+
+  return (
+    <article className="site-wrap site-page site-service-detail">
+      <Link href={`/services${group ? `#${group.id}` : ""}`}>All services</Link>
+      <h1>{service.name}</h1>
+      <p className="site-lead">{service.detail}</p>
+      <div className="site-card">
+        <h2>What to include in your enquiry</h2>
+        <p>{service.preparation} We’ll confirm availability and coverage for your location.</p>
+        <ServiceEnquiry service={service} className="site-button" />
+      </div>
+    </article>
+  );
+}
