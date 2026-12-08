@@ -9,16 +9,16 @@ Status: draft; customer policies remain unpublished. No live checkout, paid upgr
 - Business operating address: 640 Pretorius Street, Arcadia, Pretoria, 0007. Do not substitute this for the formal-document address.
 - No company cancellation fee before service work starts; full advance refund for unperformed service without deducting processing costs.
 - Acknowledge cancellation/refund requests within two business days; initiate approved refunds within five business days, subject to any shorter legal deadline. Provider/bank completion is separate.
-- Owner confirms Information Officer registration has not yet been completed.
+- Information Officer registration completed on 8 December 2026; the owner-supplied issued certificate was reviewed privately. No certificate or identity details are committed here.
 
-## Information Officer registration preparation
+## Information Officer registration — completed
 
 Use the official Information Officers service:
 https://eservices.inforegulator.org.za/officers/default.aspx
 
 The service currently lists registration as free. Select New Registration, or check My Organisations first if an existing record is discovered. Use the exact CIPC-registered company name and registration number. The portal asks for organisation type/address and the officer's full legal name, ID, designation, appointment date and contact details. Do not infer legal identity, appointment dates or a company registration number from a trading name. The owner should enter identity details directly in the official portal, review declarations and complete submission. Do not commit identity numbers, registration certificates containing personal details or portal credentials to this public repository. After completion, retain the registration certificate privately and record only verification status/date here.
 
-Naming a privacy contact in the policy is not regulatory registration. PAIA manual and reporting requirements still need review.
+Completion evidence: the owner supplied the Information Regulator's electronically issued certificate, dated 8 December 2026, for SZ PRIME SOLUTIONS and its Information Officer. Its organisation and officer details were checked against the registration context. This is document review, not a separate QR/registry authenticity verification. Retain the original privately. PAIA manual and reporting requirements still need review.
 
 ## Provider evidence review
 
@@ -33,7 +33,7 @@ Do not upgrade a hosting plan, accept a new DPA, migrate data or submit a regula
 
 ## Remaining publication gates
 
-1. Complete and privately verify Information Officer registration; assess PAIA manual/reporting requirements.
+1. Information Officer registration certificate reviewed; assess PAIA manual/reporting requirements. Registration is not a blanket POPIA/PAIA compliance certificate.
 2. Resolve hosting plan eligibility and actual provider agreement/transfer evidence.
 3. Approve the retention schedule and operating ownership; the draft is not an implemented deletion job.
 4. Review applicable booking channels, customer-rights wording and policy delivery before collection/booking.
