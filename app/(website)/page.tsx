@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { billingContact } from "@/lib/billing-contact";
 
@@ -13,15 +14,27 @@ export default function Home() {
   return (
     <>
       <section className="site-hero">
-        <div className="site-wrap">
-          <p className="site-kicker">Based in Pretoria</p>
-          <h1>Practical help for your home and business</h1>
-          <p className="site-lead">Need a clean before you move, help with a property, or support for your business? Tell us what you need and we’ll confirm what we can arrange.</p>
-          <div className="site-actions">
-            <a className="site-button" href={whatsappUrl ?? `mailto:${email}?subject=Quote%20enquiry`}>
-              {whatsappUrl ? "Enquire on WhatsApp" : "Request a quote by email"}
-            </a>
-            <Link className="site-button site-secondary" href="/services">View services</Link>
+        <div className="site-wrap site-hero-inner">
+          <div className="site-hero-copy">
+            <p className="site-kicker">Based in Pretoria</p>
+            <h1>Practical help for your home and business</h1>
+            <p className="site-lead">Need a clean before you move, help with a property, or support for your business? Tell us what you need and we’ll confirm what we can arrange.</p>
+            <div className="site-actions">
+              <a className="site-button" href={whatsappUrl ?? `mailto:${email}?subject=Quote%20enquiry`}>
+                {whatsappUrl ? "Enquire on WhatsApp" : "Request a quote by email"}
+              </a>
+              <Link className="site-button site-secondary" href="/services">View services</Link>
+            </div>
+          </div>
+          <div className="site-hero-art">
+            <Image
+              src="/brand/service-art/services-overview.webp"
+              alt=""
+              width={620}
+              height={480}
+              unoptimized
+              priority
+            />
           </div>
         </div>
       </section>
@@ -29,7 +42,10 @@ export default function Home() {
         <h2 id="services-heading">How we can help</h2>
         <div className="site-grid">
           {categories.map(({ id, name, detail }) => (
-            <article className="site-card" key={id}>
+            <article className={`site-card site-category site-category-${id}`} key={id}>
+              <div className="site-category-art">
+                <Image src={`/brand/service-art/${id}.webp`} width={300} height={300} alt="" unoptimized />
+              </div>
               <h3>{name}</h3>
               <p>{detail}</p>
               <Link href={`/services#${id}`}>Explore {name.toLowerCase()}</Link>

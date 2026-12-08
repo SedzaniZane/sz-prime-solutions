@@ -52,3 +52,50 @@
 }
 
 .site-prose strong { overflow-wrap: anywhere; }
+
+/* Public homepage illustrations are pre-rendered WebP assets. */
+.site-hero {
+  background: radial-gradient(ellipse at 79% 42%, #1c5b66 0%, transparent 53%),
+    linear-gradient(125deg, #0a2630, #0c3e49);
+}
+.site-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3.5vw, 3.5rem);
+  align-items: center;
+}
+.site-hero-copy { position: relative; z-index: 1; }
+.site-hero-art {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #73b8b52c, transparent 69%);
+}
+.site-hero-art img { display: block; width: 100%; height: auto; }
+.site-category {
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px #14202b09;
+  padding: 1rem 1.2rem 1.15rem;
+}
+.site-category-art {
+  margin-bottom: 1.1rem;
+  height: 8.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: .65rem;
+  background: radial-gradient(ellipse at 50% 35%, #fffaf0, #edf2ef 85%);
+}
+.site-category-property .site-category-art {
+  background: radial-gradient(ellipse at 50% 35%, #f7fffe, #dfeeea 85%);
+}
+.site-category-business .site-category-art {
+  background: radial-gradient(ellipse at 50% 35%, #f8fcff, #e4edf4 85%);
+}
+.site-category-art img { display: block; width: 8.4rem; height: auto; }
+.site-category a { text-decoration-thickness: .08em; }
+
+@media (max-width: 760px) {
+  .site-hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .site-hero-art { width: min(100%, 17.5rem); justify-self: center; }
+}
