@@ -28,12 +28,13 @@ export default function QuoteEnquiry({ options, initial, email, whatsappUrl }: {
       <h2 id="prepare-enquiry">Prepare your enquiry</h2>
       <p id="enquiry-help">Add any details that help explain what you need. Then open your draft in WhatsApp or email to review and send it.</p>
       <div className="site-form site-enquiry-fields">
-        <label htmlFor="enquiry-service">Service
+        <div className="site-enquiry-field">
+          <label htmlFor="enquiry-service">Service</label>
           <select id="enquiry-service" value={selection} onChange={(event) => setSelection(event.target.value)}>
             <option value="">Help me choose</option>
             {options.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
           </select>
-        </label>
+        </div>
         <label htmlFor="enquiry-area">Suburb or town (optional)
           <input id="enquiry-area" value={suburb} maxLength={80} autoComplete="off"
             onChange={(event) => setSuburb(event.target.value)} />

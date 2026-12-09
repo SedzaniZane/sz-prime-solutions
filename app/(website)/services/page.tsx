@@ -18,7 +18,7 @@ export default function Services() {
                 <h3>{service.name}</h3>
                 <p>{service.detail}</p>
                 <div className="site-service-actions">
-                  <Link href={`/services/${service.slug}`} aria-label={`View ${service.name} service details`}>View service</Link>
+                  <Link href={`/services/${service.slug}`} aria-label={`View service: ${service.name}`}>View service</Link>
                   <ServiceEnquiry service={service} />
                 </div>
               </article>

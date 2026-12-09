@@ -7,7 +7,8 @@ export function ServiceEnquiry({ service, className }: { service: Service; class
     ? `${whatsappUrl}?text=${encodeURIComponent(`Hello, I’d like to enquire about ${service.name}.`)}`
     : `mailto:${email}?subject=${encodeURIComponent(service.name + " enquiry")}`;
 
-  return <a className={className} href={href} aria-label={`Enquire about ${service.name}`}>
-    {whatsappUrl ? "Enquire on WhatsApp" : "Enquire by email"}
+  const label = whatsappUrl ? "Enquire on WhatsApp" : "Enquire by email";
+  return <a className={className} href={href} aria-label={`${label}: ${service.name}`}>
+    {label}
   </a>;
 }

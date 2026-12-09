@@ -20,7 +20,7 @@ export default async function ContactPage({ searchParams }: {
       <h1>Get a quote</h1>
       <p className="site-lead">Tell us what you need and where. We’ll check availability and discuss the next steps.</p>
       <div className="site-contact-grid">
-        <QuoteEnquiry initial={initial} email={email} whatsappUrl={whatsappUrl}
+        <QuoteEnquiry key={initial} initial={initial} email={email} whatsappUrl={whatsappUrl}
           options={services.map(({ slug, name }) => ({ slug, name }))} />
         <aside className="site-card" aria-labelledby="contact-support">
           <h2 id="contact-support">Already have a request?</h2>

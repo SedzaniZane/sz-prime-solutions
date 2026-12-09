@@ -157,6 +157,7 @@ html:has(.website) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bott
 .site-contact-grid > * { min-width: 0; }
 .site-enquiry-card .site-form { width: 100%; margin-bottom: 0; }
 .site-enquiry-card .site-actions a { margin-top: 0; gap: .5rem; }
+.site-enquiry-field { display: grid; gap: .3rem; }
 .site-enquiry-fields :is(select, textarea) {
   min-width: 0;
   width: 100%;
