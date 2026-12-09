@@ -52,7 +52,7 @@ export default function QuoteEnquiry({ options, initial, email, whatsappUrl }: {
   return (
     <section className="site-card site-enquiry-card" aria-labelledby="prepare-enquiry" aria-describedby="enquiry-help">
       <h2 id="prepare-enquiry">Prepare your enquiry</h2>
-      <p id="enquiry-help">Add any details that help explain what you need. Then open your draft in WhatsApp or email to review and send it.</p>
+      <p id="enquiry-help">Tell us what you need. Review your message in WhatsApp or email before sending.</p>
       <div className="site-form site-enquiry-fields">
         <div className="site-enquiry-field">
           <label htmlFor="enquiry-service">Service</label>
@@ -62,7 +62,7 @@ export default function QuoteEnquiry({ options, initial, email, whatsappUrl }: {
           </select>
         </div>
         <label htmlFor="enquiry-area">Suburb or town (optional)
-          <input id="enquiry-area" value={suburb} maxLength={80} autoComplete="off"
+          <input id="enquiry-area" value={suburb} maxLength={80} autoComplete="off" placeholder="Arcadia, Pretoria"
             onChange={(event) => setSuburb(event.target.value)} />
         </label>
         <div className="site-enquiry-field">
@@ -73,7 +73,7 @@ export default function QuoteEnquiry({ options, initial, email, whatsappUrl }: {
               setPin(event.target.value);
               setLocationStatus("");
             }} />
-          <p id="enquiry-pin-help">Add the service location. The pin is included in your draft for you to review before sending.</p>
+          <p id="enquiry-pin-help">Add a pin for the place where you need the service.</p>
           <div className="site-location-actions">
             <button type="button" onClick={useCurrentLocation} disabled={locating}>Use my current location</button>
             {mapsPin && <a href={mapsPin} target="_blank" rel="noreferrer">Check pin in Google Maps</a>}
@@ -81,7 +81,7 @@ export default function QuoteEnquiry({ options, initial, email, whatsappUrl }: {
           <span role="status">{invalidPin ? "Use a Google Maps share link. This pin won’t be included in your draft." : locationStatus}</span>
         </div>
         <label htmlFor="enquiry-details">What do you need? (optional)
-          <textarea id="enquiry-details" value={details} maxLength={300} rows={4}
+          <textarea id="enquiry-details" value={details} maxLength={300} rows={4} placeholder="A deep clean for a two-bedroom flat."
             onChange={(event) => setDetails(event.target.value)} />
         </label>
       </div>

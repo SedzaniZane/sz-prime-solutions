@@ -81,9 +81,6 @@ export default async function NewRequestPage({
         <div className="form-topbar">
           <div>
             <h1>Add service request</h1>
-            <p>
-              Enter the customer’s contact details and the service they need.
-            </p>
           </div>
           <Link href="/ops#requests" className="button-link secondary-action">Back to service requests</Link>
         </div>
@@ -94,14 +91,13 @@ export default async function NewRequestPage({
           <fieldset>
             <legend>Customer contact details</legend>
             <p className="fieldset-help">
-              Enter the customer's information, not the staff member's. At least one contact method
-              (mobile number or email address) is required.
+              Add a mobile number or email so we can get back to the customer.
             </p>
 
             <div className="form-grid">
               <label>
                 Customer full name *
-                <input name="full_name" required autoComplete="name" placeholder="e.g. Naledi Mokoena" />
+                <input name="full_name" required autoComplete="name" />
               </label>
 
               <label>
@@ -111,11 +107,10 @@ export default async function NewRequestPage({
                   type="tel"
                   inputMode="tel"
                   autoComplete="tel"
-                  placeholder="e.g. 082 123 4567"
+                  placeholder="082 123 4567"
                   pattern="[+0-9()\s-]{10,20}"
                   title="Enter a South African mobile number such as 082 123 4567 or +27 82 123 4567"
                 />
-                <span className="field-hint">We store valid South African mobile numbers in +27 format.</span>
               </label>
 
               <label>
@@ -125,13 +120,11 @@ export default async function NewRequestPage({
                   type="email"
                   inputMode="email"
                   autoComplete="email"
-                  placeholder="e.g. customer@example.com"
                 />
-                <span className="field-hint">The browser and server both validate the email format.</span>
               </label>
 
               <label>
-                Customer preferred language
+                Preferred language
                 <select name="preferred_language" defaultValue="English">
                   <option>English</option>
                   <option>Tshivenda</option>
@@ -150,14 +143,9 @@ export default async function NewRequestPage({
 
           <fieldset>
             <legend>Request details</legend>
-            <p className="fieldset-help">
-              Select the SZ Prime unit that should handle the enquiry and describe the actual
-              service required.
-            </p>
-
             <div className="form-grid">
               <label>
-                Assigned business unit *
+                Business unit *
                 <select name="unit" defaultValue="pristine_cleaning" required>
                   {units.map(([value, label]) => (
                     <option value={value} key={value}>{label}</option>
@@ -170,15 +158,12 @@ export default async function NewRequestPage({
                 <input
                   name="service_type"
                   required
-                  placeholder="e.g. Move-out cleaning"
+                  placeholder="Move-out cleaning"
                 />
-                <span className="field-hint">
-                  Use a short service name. Put the customer's full explanation below.
-                </span>
               </label>
 
               <label>
-                Requested service date / time
+                Preferred date and time
                 <input name="preferred_date" type="datetime-local" />
               </label>
 
@@ -196,11 +181,11 @@ export default async function NewRequestPage({
               </label>
 
               <label className="form-span-2">
-                Customer request notes
+                What does the customer need?
                 <textarea
                   name="description"
                   rows={5}
-                  placeholder="e.g. Customer is moving out of a two-bedroom flat and needs a full move-out clean before key handover."
+                  placeholder="Two-bedroom flat. Clean before key handover."
                 />
               </label>
             </div>

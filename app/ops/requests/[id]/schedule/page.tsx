@@ -178,7 +178,7 @@ export default async function ScheduleJobPage({
                 <textarea
                   name="operational_notes"
                   rows={5}
-                  placeholder="Access instructions, equipment or customer timing"
+                  placeholder="Use the side entrance. Ask for the caretaker."
                 />
               </label>
             </div>
