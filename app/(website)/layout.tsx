@@ -2,10 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { billingContact } from "@/lib/billing-contact";
 import SiteNavigation from "./site-navigation";
+import SocialLinks, { businessWhatsAppUrl } from "./social-links";
 import "./website.css";
 
 export default function WebsiteLayout({ children }: { children: React.ReactNode }) {
-  const { email, whatsappUrl } = billingContact();
+  const { email } = billingContact();
 
   return (
     <div className="website">
@@ -34,11 +35,11 @@ export default function WebsiteLayout({ children }: { children: React.ReactNode 
         </nav>
         <nav aria-label="Help and access">
           <a href={`mailto:${email}`}>Email us</a>
-          {whatsappUrl && <a href={whatsappUrl}>WhatsApp</a>}
           <Link href="/login">Staff sign in</Link>
         </nav>
+        <SocialLinks />
       </footer>
-      <SiteNavigation whatsappUrl={whatsappUrl} />
+      <SiteNavigation whatsappUrl={businessWhatsAppUrl} />
     </div>
   );
 }

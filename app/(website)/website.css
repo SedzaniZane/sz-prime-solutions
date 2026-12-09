@@ -41,6 +41,8 @@
 .site-footer nav { display: flex; align-items: flex-start; flex-direction: column; }
 .site-footer nav a { padding-block: .45rem; min-height: 44px; }
 .site-footer p { margin-block: .25rem; }
+.site-social-links a { display: inline-flex; align-items: center; gap: .55rem; }
+.site-social-links svg { flex: none; }
 .site-form { display: grid; gap: 1rem; width: min(100%, 26rem); margin-block: 1.25rem; }
 .site-form label { display: grid; gap: .3rem; font-weight: 650; }
 .site-form input { width: 100%; min-height: 48px; border: 1px solid #889ca3; border-radius: .55rem; padding: .6rem .75rem; font: inherit; }
