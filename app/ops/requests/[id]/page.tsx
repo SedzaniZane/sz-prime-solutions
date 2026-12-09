@@ -291,7 +291,7 @@ export default async function RequestDetailPage({
                   </label>
 
                   <label>
-                    Requested service date / time
+                    Preferred date and time
                     <input
                       name="preferred_date"
                       type="datetime-local"
@@ -300,7 +300,7 @@ export default async function RequestDetailPage({
                   </label>
 
                   <label className="form-span-2">
-                    Customer request notes
+                    What does the customer need?
                     <textarea name="description" rows={5} defaultValue={request.description ?? ""} />
                   </label>
                 </div>
@@ -406,7 +406,7 @@ export default async function RequestDetailPage({
             <section className="detail-card" id="customer-follow-up">
               <p className="eyebrow">CUSTOMER NOTES &amp; FOLLOW-UP</p>
               <form action={addNoteAction} className="note-form">
-                <textarea name="note" rows={4} placeholder="Add an internal customer note..." />
+                <textarea name="note" rows={4} placeholder="What did you agree with the customer?" />
                 <button type="submit">Add note</button>
               </form>
 

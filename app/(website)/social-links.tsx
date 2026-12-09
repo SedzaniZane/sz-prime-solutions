@@ -23,16 +23,21 @@ const socialLinks = [
 
 export default function SocialLinks() {
   return (
-    <nav aria-label="Social media and WhatsApp" className="site-social-links">
-      {socialLinks.map(({ label, href, icon }) => (
-        <a key={label} href={href}>
-          <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-            <path d={icon} />
-          </svg>
-          {label}
-        </a>
-      ))}
+    <nav aria-labelledby="site-social-heading" className="site-social-links">
+      <h2 id="site-social-heading">Connect with us on Socials</h2>
+      <ul>
+        {socialLinks.map(({ label, href, icon }) => (
+          <li key={label}>
+            <a href={href}>
+              <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <path d={icon} />
+              </svg>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }
