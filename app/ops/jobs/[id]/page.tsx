@@ -1,3 +1,4 @@
+import { googleMapsDirections } from "@/lib/google-maps";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
@@ -160,6 +161,9 @@ export default async function JobPage({
                 <div><dt>Start</dt><dd>{new Date(job.scheduled_start).toLocaleString("en-ZA")}</dd></div>
                 <div><dt>End</dt><dd>{job.scheduled_end ? new Date(job.scheduled_end).toLocaleString("en-ZA") : "Not set"}</dd></div>
                 <div><dt>Location</dt><dd>{customer?.location_text ?? "Not captured"}</dd></div>
+                {customer?.location_text?.trim() && (
+                  <div><dt>Directions</dt><dd><a href={googleMapsDirections(customer.location_text)} target="_blank" rel="noreferrer">Open in Google Maps</a></dd></div>
+                )}
                 <div><dt>Fulfilment</dt><dd>{job.fulfilment_type === "partner" ? "Plug-Connect partner" : "Internal team"}</dd></div>
                 <div><dt>Assigned to</dt><dd>{job.fulfilment_type === "partner" ? partner?.business_name ?? "Partner" : staffName ?? "Not assigned"}</dd></div>
               </dl>

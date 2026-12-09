@@ -330,7 +330,7 @@ export default async function QuotationPage({
       </section>}
 
 
-      <section className="approval-panel no-print">
+      <section className="approval-panel no-print" id="customer-approval">
         <div>
           <h2>Customer response</h2>
           <p>Current status: <strong>{String(quote.approval_status).replaceAll("_", " ")}</strong></p>

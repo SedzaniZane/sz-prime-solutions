@@ -1,3 +1,4 @@
+import { googleMapsSearch } from "@/lib/google-maps";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
@@ -103,6 +104,9 @@ export default async function ScheduleJobPage({
               {customer?.full_name ?? "Customer"} · {request.service_type}
               {customer?.location_text ? ` · ${customer.location_text}` : ""}
             </p>
+            {customer?.location_text?.trim() && (
+              <a href={googleMapsSearch(customer.location_text)} target="_blank" rel="noreferrer">Check location in Google Maps</a>
+            )}
           </div>
           <Link href={`/ops/requests/${id}`} className="button-link secondary-action">Back to service request</Link>
         </div>

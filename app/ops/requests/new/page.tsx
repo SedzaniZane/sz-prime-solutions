@@ -1,3 +1,4 @@
+import CustomerLocationField from "../../customer-location-field";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
@@ -143,10 +144,7 @@ export default async function NewRequestPage({
                 </select>
               </label>
 
-              <label className="form-span-2">
-                Customer suburb / area
-                <input name="location_text" placeholder="e.g. Arcadia, Pretoria" />
-              </label>
+              <CustomerLocationField />
             </div>
           </fieldset>
 
