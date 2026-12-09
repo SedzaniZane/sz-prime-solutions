@@ -2,36 +2,142 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
+import { clientAccountsEnabled, clientCallbackUrl, clientGoogleEnabled, clientSignupEnabled } from "./settings";
 
-export async function signIn(_previous: string | null, form: FormData) {
-  if (process.env.CLIENT_ACCOUNTS_ENABLED !== "true") {
-    return "Client sign-in is currently unavailable. Please contact us for help.";
-  }
+type AuthMessage = { kind: "error" | "success"; text: string } | null;
+type AuthError = { status?: number; code?: string };
 
-  const email = form.get("email");
-  const password = form.get("password");
-  if (typeof email !== "string" || !email.trim() || typeof password !== "string" || !password) {
-    return "Enter your email address and password.";
+const unavailable = "Client sign-in is currently unavailable. Please contact us for help.";
+
+function error(text: string): AuthMessage {
+  return { kind: "error", text };
+}
+
+function failure(problem: AuthError, fallback: string): AuthMessage {
+  if (problem.status === 429 || problem.code === "over_email_send_rate_limit") {
+    return error("Too many attempts. Wait a few minutes and try again.");
   }
+  return error((problem.status ?? 0) >= 500 ? "Account access is temporarily unavailable. Try again shortly." : fallback);
+}
+
+function field(form: FormData, name: string) {
+  const value = form.get(name);
+  return typeof value === "string" ? value : "";
+}
+
+function emailAddress(form: FormData) {
+  const email = field(form, "email").trim();
+  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : "";
+}
+
+function newPassword(form: FormData) {
+  const password = field(form, "password");
+  const length = new TextEncoder().encode(password).length;
+  return password.length >= 12 && length <= 72 && password === field(form, "confirmation") ? password : "";
+}
+
+const passwordHint = "Enter matching passwords with at least 12 characters and no more than 72 bytes.";
+
+export async function signIn(_previous: AuthMessage, form: FormData): Promise<AuthMessage> {
+  if (!clientAccountsEnabled()) return error(unavailable);
+  const email = emailAddress(form);
+  const password = field(form, "password");
+  if (!email || !password || password.length > 256) return error("Enter your email address and password.");
 
   try {
     const client = await createClient();
-    const { error } = await client.auth.signInWithPassword({ email: email.trim(), password });
-    if (error) {
-      if (error.status === 429) return "Too many attempts. Wait a few minutes before trying again.";
-      if (error.status && error.status >= 500) return "Sign-in is temporarily unavailable. Try again shortly.";
-      return "We couldn’t sign you in. Check your details or contact us for help.";
-    }
+    const result = await client.auth.signInWithPassword({ email, password });
+    if (result.error) return failure(result.error, "We couldn’t sign you in. Check your details and confirm your email if you recently signed up.");
   } catch {
-    return "Sign-in is temporarily unavailable. Try again shortly.";
+    return error("Sign-in is temporarily unavailable. Try again shortly.");
   }
 
   redirect("/account");
 }
 
+export async function signUp(_previous: AuthMessage, form: FormData): Promise<AuthMessage> {
+  if (!clientSignupEnabled()) return error("Online registration is currently unavailable. Please contact us for help.");
+  const name = field(form, "name").trim();
+  const email = emailAddress(form);
+  const password = newPassword(form);
+  if (!name || name.length > 100 || !email) return error("Enter your name and a valid email address.");
+  if (!password) return error(passwordHint);
+
+  try {
+    const client = await createClient();
+    const result = await client.auth.signUp({
+      email,
+      password,
+      options: { emailRedirectTo: clientCallbackUrl(), data: { full_name: name } },
+    });
+    if (result.error && !["user_already_exists", "email_exists"].includes(result.error.code ?? "")) {
+      return failure(result.error, "We couldn’t start registration. Check your details or contact us for help.");
+    }
+    if (result.data.session) await client.auth.signOut({ scope: "local" });
+  } catch {
+    return error("Registration is temporarily unavailable. Try again shortly.");
+  }
+
+  return { kind: "success", text: "If this address can be registered, you’ll receive a confirmation email. Open the link in the browser you used to sign up. If you already have an account, sign in or reset your password." };
+}
+
+export async function signInWithGoogle(_previous: AuthMessage, _form: FormData): Promise<AuthMessage> {
+  if (!clientGoogleEnabled()) return error("Google sign-in is currently unavailable.");
+  let url: string;
+  try {
+    const client = await createClient();
+    const result = await client.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: clientCallbackUrl() },
+    });
+    if (result.error || !result.data.url) return error("Google sign-in couldn’t start. Try signing in with email.");
+    url = result.data.url;
+  } catch {
+    return error("Google sign-in couldn’t start. Try signing in with email.");
+  }
+  redirect(url);
+}
+
+export async function sendPasswordReset(_previous: AuthMessage, form: FormData): Promise<AuthMessage> {
+  if (!clientAccountsEnabled()) return error(unavailable);
+  const email = emailAddress(form);
+  if (!email) return error("Enter a valid email address.");
+
+  try {
+    const client = await createClient();
+    const callback = new URL(clientCallbackUrl());
+    callback.searchParams.set("intent", "recovery");
+    const { error: problem } = await client.auth.resetPasswordForEmail(email, { redirectTo: callback.href });
+    if (problem && (problem.status === 429 || (problem.status ?? 0) >= 500)) {
+      return failure(problem, "We couldn’t start password recovery. Try again shortly.");
+    }
+  } catch {
+    return error("Password recovery is temporarily unavailable. Try again shortly.");
+  }
+
+  return { kind: "success", text: "If this address has an account, you’ll receive a reset link. Open it in the same browser you used to request it." };
+}
+
+export async function updatePassword(_previous: AuthMessage, form: FormData): Promise<AuthMessage> {
+  if (!clientAccountsEnabled()) return error(unavailable);
+  const password = newPassword(form);
+  if (!password) return error(passwordHint);
+
+  try {
+    const client = await createClient();
+    const { data: { user } } = await client.auth.getUser();
+    if (!user) return error("Your recovery session expired. Request a new password reset link.");
+    const result = await client.auth.updateUser({ password });
+    if (result.error) return failure(result.error, "We couldn’t update your password. Try a different password or request a new reset link.");
+  } catch {
+    return error("We couldn’t update your password. Try again shortly.");
+  }
+  redirect("/account");
+}
+
 export async function signOut() {
   const client = await createClient();
-  const { error } = await client.auth.signOut({ scope: "local" });
-  if (error) throw new Error("Client sign-out failed");
+  const { error: problem } = await client.auth.signOut({ scope: "local" });
+  if (problem) throw new Error("Client sign-out failed");
   redirect("/account");
 }

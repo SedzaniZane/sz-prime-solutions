@@ -1,0 +1,57 @@
+.client-auth {
+  max-width: 33rem;
+  margin-inline: auto;
+}
+
+.client-account-heading,
+.client-account-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+}
+
+.client-account-heading {
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+
+.client-account-heading,
+.client-account-help {
+  margin-bottom: 1.25rem;
+}
+
+.client-account-help {
+  border-top: 1px solid #dfe7e9;
+  padding-top: 1rem;
+  margin-top: 1.5rem;
+}
+
+.client-account-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.client-account-grid h2,
+.client-invoices h2 {
+  font-size: 1.25rem;
+}
+
+.client-form-hint,
+.client-invoices p {
+  margin: 0;
+}
+
+.client-invoices {
+  display: grid;
+  gap: .75rem;
+  list-style: none;
+  padding: 0;
+}
+
+.client-invoices li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  overflow-wrap: anywhere;
+}

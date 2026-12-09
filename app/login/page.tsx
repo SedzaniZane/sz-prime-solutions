@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import "./login.css";
@@ -75,6 +76,8 @@ export default function LoginPage() {
 
           {message && <p role="alert" className="login-message">{message}</p>}
         </form>
+
+        <p className="login-client-link">Looking for your invoices or services? <Link href="/account">Client account</Link></p>
       </section>
     </main>
   );
