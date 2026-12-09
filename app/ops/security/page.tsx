@@ -44,7 +44,7 @@ export default function SecuritySettings() {
     } finally {setBusy(false);}
   }
   return <main className="login-shell"><section className="login-card">
-    <p className="login-eyebrow">ACCOUNT SECURITY</p><h1>Protect staff access</h1>
+    <h1>Account security</h1>
     {enabled ? <p>Authenticator protection is enabled.</p> : <><p>Add SZ Prime Operations to your authenticator app, then confirm a code to activate it. Keep secure access to your authenticator backup; account recovery requires the administrator.</p>
       {!enrollment && <button disabled={busy||!ready} onClick={enroll}>{busy?'Preparing…':'Set up authenticator'}</button>}
       {enrollment && <><p>Scan this QR code in your authenticator. Keep the QR and setup key private.</p>
@@ -54,6 +54,6 @@ export default function SecuritySettings() {
         <form onSubmit={verify}><label>Six-digit authenticator code<input autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} value={code} onChange={e=>setCode(e.target.value)} required/></label>
         <button disabled={busy}>{busy?'Verifying…':'Enable authenticator'}</button></form></>}
     </>}
-    <p role="status">{message}</p><Link href="/ops">Back to Operations</Link>
+    <p role="status">{message}</p><Link href="/ops">Back to overview</Link>
   </section></main>;
 }

@@ -103,7 +103,7 @@ export default async function InvoicePage({ params, searchParams }: {
 
         {(payments ?? []).length > 0 && <section className="quote-footer invoice-payment-summary" aria-label="Payment breakdown">
           <h2>Original payments received</h2>
-          <p>These are gross receipts against the original invoice. Any refunds, disputes or credit adjustments are recorded separately and are not deducted here.</p>
+          <p>Amounts shown are gross receipts. Refunds, disputes and credits appear in separate records.</p>
           <ul className="invoice-payment-list">{payments!.map((entry) => <li key={entry.id}>
             <div><strong>{paymentMethodLabel(entry.payment_method, entry.provider)}</strong><strong>{formatMoney(entry.amount)}</strong></div>
             {entry.paid_at && <time dateTime={entry.paid_at}>{dateTime.format(new Date(entry.paid_at))} SAST</time>}

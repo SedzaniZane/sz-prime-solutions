@@ -18,6 +18,7 @@ const unitCategories: Record<string, string> = {
 const unitKeys = Object.keys(unitLabels);
 
 function titleCase(value: string) {
+  if (value === "whatsapp") return "WhatsApp";
   return value
     .replaceAll("_", " ")
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
@@ -63,10 +64,10 @@ export default async function OperationsPage() {
   ]);
 
   const metrics = [
-    { label: "Open leads", value: openLeads ?? 0, detail: "New or qualified opportunities" },
-    { label: "Awaiting quotes", value: awaitingQuotes ?? 0, detail: "Requests ready for a quote" },
+    { label: "Open requests", value: openLeads ?? 0, detail: "New or qualified service requests" },
+    { label: "Ready to quote", value: awaitingQuotes ?? 0, detail: "Qualified service requests" },
     { label: "Active jobs", value: activeJobs ?? 0, detail: "Scheduled or currently in progress" },
-    { label: "Pending checkouts", value: pendingPayments ?? 0, detail: "Yoco checkouts awaiting confirmation" },
+    { label: "Pending payments", value: pendingPayments ?? 0, detail: "Waiting for Yoco confirmation" },
   ];
 
   const unitActivity = unitKeys.map((key) => {
@@ -90,20 +91,18 @@ export default async function OperationsPage() {
     <main className="ops-shell">
       <aside className="sidebar">
         <div>
-          <Image src="/brand/sz-shield.webp" width={48} height={52} className="billing-shield" alt="" />
+          <Image src="/brand/sz-shield.webp" width={48} height={52} alt="" />
           <p className="brand-kicker">SZ PRIME SOLUTIONS</p>
           <h1>Operations</h1>
         </div>
 
-        <nav>
-          <a className="active" href="#overview">Overview</a>
+        <nav aria-label="Operations">
+          <a href="#overview">Overview</a>
           <a href="#requests">Service requests</a>
           <Link href="/ops/jobs">Jobs</Link>
           <a href="#units">Business units</a>
-          <a href="#requests">Quotations</a>
           <Link href="/ops/invoices">Invoices</Link>
-          <Link href="/ops/invoices">Payments</Link>
-          {profile?.role === "admin" && <Link href="/ops/reconciliation">Reconciliation</Link>}
+          {profile?.role === "admin" && <Link href="/ops/reconciliation">Payment reconciliation</Link>}
         </nav>
 
         <div className="sidebar-note">
@@ -115,11 +114,12 @@ export default async function OperationsPage() {
       <section className="ops-content">
         <header className="ops-header" id="overview">
           <div>
-            <p className="eyebrow">SZ PRIME SOLUTIONS</p>
-            <h2>Operations overview</h2>
+            <h2>Overview</h2>
           </div>
-          <a className="new-request" href="/ops/security">Account security</a>
-          <a className="new-request" href="/">Public site</a>
+          <nav className="ops-utility-links" aria-label="Account and website">
+            <Link href="/ops/security">Account security</Link>
+            <Link href="/">Home Page</Link>
+          </nav>
         </header>
 
         {!isStaff && (
@@ -146,7 +146,6 @@ export default async function OperationsPage() {
         <section className="ops-panel" id="requests">
           <div className="panel-heading">
             <div>
-              <p className="eyebrow">CUSTOMER FLOW</p>
               <h3>Recent service requests</h3>
             </div>
             <a className="new-request" href="/ops/requests/new">Add request</a>
@@ -166,7 +165,7 @@ export default async function OperationsPage() {
               <tbody>
                 {(recentRequests ?? []).length === 0 ? (
                   <tr>
-                    <td colSpan={5}>No visible service requests yet.</td>
+                    <td colSpan={5}>No service requests to display.</td>
                   </tr>
                 ) : (
                   (recentRequests ?? []).map((request: any) => (
@@ -187,8 +186,7 @@ export default async function OperationsPage() {
         <section className="ops-panel" id="units">
           <div className="panel-heading">
             <div>
-              <p className="eyebrow">ECOSYSTEM</p>
-              <h3>Business-unit pulse</h3>
+              <h3>Active requests by business unit</h3>
             </div>
           </div>
           <div className="unit-grid">

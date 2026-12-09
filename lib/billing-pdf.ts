@@ -36,8 +36,10 @@ export async function renderBillingPdf(doc: BillingPdf) {
   const ink = rgb(0.09, 0.17, 0.23);
   const muted = rgb(0.31, 0.37, 0.41);
   const rule = rgb(0.81, 0.85, 0.87);
-  const left = 44;
-  const right = 551;
+  const left = 38;
+  const right = 557;
+  const lineHeight = 13;
+  const sandboxLabel = doc.title === "Credit note" ? "SANDBOX CREDIT NOTE" : "SANDBOX INVOICE";
   let page = pdf.addPage([595, 842]);
   let y = 790;
 
@@ -87,7 +89,7 @@ export async function renderBillingPdf(doc: BillingPdf) {
     page = pdf.addPage([595, 842]);
     y = 790;
     draw(referenceLabel, left, y, 11, true);
-    if (doc.sandbox) draw(doc.title==="Credit note"?"SANDBOX CREDIT NOTE":"SANDBOX INVOICE", right, y, 10, true, true);
+    if (doc.sandbox) draw(sandboxLabel, right, y, 10, true, true);
     y -= 18;
     line();
     y -= 20;
@@ -95,9 +97,9 @@ export async function renderBillingPdf(doc: BillingPdf) {
 
   function paragraph(value: string) {
     for (const row of wrap(value, right - left)) {
-      ensureSpace(15);
+      ensureSpace(lineHeight);
       draw(row, left, y);
-      y -= 15;
+      y -= lineHeight;
     }
   }
 
@@ -105,23 +107,36 @@ export async function renderBillingPdf(doc: BillingPdf) {
   draw("SZ PRIME SOLUTIONS (PTY) LTD", 94, 778, 10, true);
   draw(doc.title, 94, 751, 24, true);
   draw(referenceLabel, right, 778, 11, true, true);
-  if (doc.sandbox) draw(doc.title==="Credit note"?"SANDBOX CREDIT NOTE":"SANDBOX INVOICE", right, 757, 10, true, true);
-  y = 722;
+  if (doc.sandbox) draw(sandboxLabel, right, 757, 10, true, true);
+  y = 733;
   line();
-  y -= 19;
+  y -= 16;
   paragraph(doc.unit);
   for (const [label, value] of doc.metadata) paragraph(label + ": " + value);
 
-  y -= 14;
-  ensureSpace(32);
-  draw(doc.title === "Quotation" ? "PREPARED FOR" : "BILL TO", left, y, 10, true);
-  y -= 17;
-  doc.customer.forEach(paragraph);
-  y -= 12;
-  ensureSpace(32);
-  draw("SERVICE", left, y, 10, true);
-  y -= 17;
-  doc.service.forEach(paragraph);
+  const customerHeading = doc.title === "Quotation" ? "PREPARED FOR" : "BILL TO";
+  const serviceX = 310;
+  const customerRows = doc.customer.flatMap(value => wrap(value, serviceX - left - 22));
+  const serviceRows = doc.service.flatMap(value => wrap(value, right - serviceX));
+  const detailsHeight = 16 + Math.max(customerRows.length, serviceRows.length) * lineHeight;
+  y -= 9;
+  if (y - detailsHeight >= 50) {
+    draw(customerHeading, left, y, 10, true);
+    draw("SERVICE", serviceX, y, 10, true);
+    customerRows.forEach((row, index) => draw(row, left, y - 16 - index * lineHeight));
+    serviceRows.forEach((row, index) => draw(row, serviceX, y - 16 - index * lineHeight));
+    y -= detailsHeight;
+  } else {
+    ensureSpace(29);
+    draw(customerHeading, left, y, 10, true);
+    y -= 16;
+    doc.customer.forEach(paragraph);
+    y -= 8;
+    ensureSpace(29);
+    draw("SERVICE", left, y, 10, true);
+    y -= 16;
+    doc.service.forEach(paragraph);
+  }
 
   function tableHeader() {
     line();
@@ -130,64 +145,64 @@ export async function renderBillingPdf(doc: BillingPdf) {
     draw("Quantity", 360, y, 10, true, true);
     draw("Unit price", 452, y, 10, true, true);
     draw("Line total", right, y, 10, true, true);
-    y -= 20;
+    y -= 17;
   }
 
-  y -= 17;
-  ensureSpace(62);
+  y -= 9;
+  ensureSpace(52);
   tableHeader();
 
   for (const item of doc.items) {
     const previousPage = page;
-    ensureSpace(25);
+    ensureSpace(lineHeight);
     if (page !== previousPage) tableHeader();
     draw(item.quantity, 360, y, 10, false, true);
     draw(item.unitPrice, 452, y, 10, false, true);
     draw(item.total, right, y, 10, true, true);
     for (const row of wrap(item.description, 275)) {
       const descriptionPage = page;
-      ensureSpace(15);
+      ensureSpace(lineHeight);
       if (page !== descriptionPage) tableHeader();
       draw(row, left, y);
-      y -= 15;
+      y -= lineHeight;
     }
-    y -= 7;
+    y -= 5;
   }
 
-  y -= 9;
-  ensureSpace(doc.totals.length * 21 + 15);
+  y -= 5;
+  ensureSpace(doc.totals.length * 17 + 16);
   line();
-  y -= 20;
+  y -= 16;
   doc.totals.forEach(([label, value], index) => {
     const last = index === doc.totals.length - 1;
     draw(label, 312, y, last ? 13 : 10, last);
     draw(value, right, y, last ? 13 : 10, true, true);
-    y -= 21;
+    y -= 17;
   });
   if (doc.note) {
-    y -= 12;
+    y -= 5;
     paragraph(doc.note);
   }
 
   if (doc.payments?.length) {
     function paymentHeading() {
-      line(); y -= 18;
-      draw("PAYMENT BREAKDOWN", left, y, 10, true); y -= 20;
+      line(); y -= 15;
+      draw("PAYMENT BREAKDOWN", left, y, 10, true); y -= 16;
     }
-    y -= 12;
-    ensureSpace(75);
+    y -= 8;
+    ensureSpace(62);
     paymentHeading();
     for (const payment of doc.payments) {
       const referenceLines = payment.reference ? wrap("Reference: " + payment.reference, right - left).length : 0;
       const previousPage = page;
-      ensureSpace(45 + referenceLines * 15);
+      ensureSpace(31 + referenceLines * lineHeight);
       if (page !== previousPage) paymentHeading();
       draw(payment.method, left, y, 10, true);
       draw(payment.amount, right, y, 10, true, true);
-      y -= 16;
+      y -= lineHeight;
       paragraph("Received: " + payment.receivedAt);
       if (payment.reference) paragraph("Reference: " + payment.reference);
-      y -= 10;
+      y -= 5;
     }
   }
 
@@ -218,22 +233,21 @@ export async function renderBillingPdf(doc: BillingPdf) {
   }
 
   const { email, whatsapp, whatsappUrl } = billingContact();
-  y -= 15;
-  ensureSpace(whatsappUrl ? 125 : 50);
+  y -= 9;
+  ensureSpace(whatsappUrl ? 85 : 36);
   line();
-  y -= 18;
-  draw("QUERIES AND MORE INFORMATION", left, y, 10, true);
-  linkedText("Email: " + email, "mailto:" + email, left, y - 17);
+  y -= 15;
+  draw("CONTACT & SUPPORT", left, y, 10, true);
+  linkedText("Email: " + email, "mailto:" + email, left, y - 15);
 
   if (whatsapp && whatsappUrl) {
-    page.drawSvgPath(phoneIcon, { x: left, y: y - 24, scale: 0.53, borderWidth: 0.8, borderColor: muted });
-    linkedText("Contact phone: " + whatsapp, "tel:" + whatsapp, left + 17, y - 34);
-    page.drawSvgPath(whatsappIcon, { x: left, y: y - 41, scale: 0.53, borderWidth: 0.8, borderColor: rgb(0.05, 0.42, 0.29) });
-    linkedText("WhatsApp: " + whatsappUrl, whatsappUrl, left + 17, y - 51);
+    page.drawSvgPath(phoneIcon, { x: left, y: y - 20, scale: 0.53, borderWidth: 0.8, borderColor: muted });
+    linkedText("Contact phone: " + whatsapp, "tel:" + whatsapp, left + 17, y - 30);
+    page.drawSvgPath(whatsappIcon, { x: left, y: y - 35, scale: 0.53, borderWidth: 0.8, borderColor: rgb(0.05, 0.42, 0.29) });
+    linkedText("WhatsApp: " + whatsappUrl, whatsappUrl, left + 17, y - 45);
     const qr = await pdf.embedPng(await QRCode.toBuffer(whatsappUrl, { margin: 4, scale: 6 }));
-    page.drawRectangle({ x: right - 139, y: y - 98, width: 139, height: 110, borderColor: rule, borderWidth: 0.7 });
-    page.drawImage(qr, { x: right - 109, y: y - 73, width: 79, height: 79 });
-    draw("Scan to chat with support", right - 12, y - 88, 10, true, true);
+    page.drawImage(qr, { x: right - 89, y: y - 57, width: 60, height: 60 });
+    linkedText("Chat on WhatsApp", whatsappUrl, right - 101, y - 68);
   }
 
   const pages = pdf.getPages();

@@ -79,14 +79,12 @@ export default async function NewRequestPage({
       <section className="ops-form-shell">
         <div className="form-topbar">
           <div>
-            <p className="eyebrow">STAFF CUSTOMER INTAKE</p>
-            <h1>Capture a new customer request</h1>
+            <h1>Add service request</h1>
             <p>
-              This is an internal SZ Prime staff form. Record the customer's contact details,
-              then capture the service they are requesting.
+              Enter the customer’s contact details and the service they need.
             </p>
           </div>
-          <Link href="/ops" className="button-link">Back to Operations</Link>
+          <Link href="/ops#requests" className="button-link secondary-action">Back to service requests</Link>
         </div>
 
         {error && <div className="form-error">{error}</div>}
