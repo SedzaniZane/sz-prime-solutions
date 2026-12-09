@@ -1,5 +1,11 @@
 # SZ Prime Solutions — Project Memory
 
+## Website preview checkpoint — 9 December 2026 (SAST)
+
+- The customer website is being reviewed in [PR #35](https://github.com/SedzaniZane/sz-prime-solutions/pull/35). It keeps the master brand, groups the seven canonical units, and provides service pages, quote preparation, direct enquiries and a distinct client sign-in entry.
+- Vercel is the recorded legacy host. The Netlify candidate is used for preview review. Custom-domain cutover and launch checks remain tracked separately in [PR #33](https://github.com/SedzaniZane/sz-prime-solutions/pull/33).
+- Use the [roadmap](roadmap.md#website-release-checkpoint--9-december-2026-sast) for the current delivery sequence and [DESIGN.md](../DESIGN.md) for public interface conventions. The platform history below records earlier implementation milestones.
+
 ## Canonical company structure
 
 **Parent company:** SZ Prime Solutions (Pty) Ltd

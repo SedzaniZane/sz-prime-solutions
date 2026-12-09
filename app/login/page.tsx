@@ -15,11 +15,21 @@ export default function LoginPage() {
     setLoading(true);
     setMessage("");
 
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
 
-    if (error) {
-      setMessage("Unable to sign in. Check your details and try again.");
+      if (error) {
+        setMessage(error.status === 429
+          ? "Too many sign-in attempts. Wait a few minutes and try again."
+          : error.status && error.status >= 500
+            ? "Sign-in is temporarily unavailable. Try again shortly."
+            : "Check your email address and password, then try again.");
+        setLoading(false);
+        return;
+      }
+    } catch {
+      setMessage("Sign-in is temporarily unavailable. Try again shortly.");
       setLoading(false);
       return;
     }
@@ -59,11 +69,11 @@ export default function LoginPage() {
             />
           </label>
 
-          <button type="submit" disabled={loading}>
+          <button type="submit" disabled={loading} aria-live="polite">
             {loading ? "Signing in..." : "Sign in"}
           </button>
 
-          {message && <p className="login-message">{message}</p>}
+          {message && <p role="alert" className="login-message">{message}</p>}
         </form>
       </section>
     </main>
