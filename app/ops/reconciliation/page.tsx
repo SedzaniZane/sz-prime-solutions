@@ -46,8 +46,8 @@ export default async function ReconciliationPage({ searchParams }: { searchParam
   const date = new Intl.DateTimeFormat("en-ZA", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Johannesburg" });
   const timestamp = (value: string | null) => value && Number.isFinite(Date.parse(value)) ? `${date.format(new Date(value))} SAST` : "Not recorded";
   return <main className="ops-form-page"><section className="ops-form-shell reconciliation-shell">
-    <div className="form-topbar"><div><p className="eyebrow">FINANCE REVIEW</p><h1>Payment reconciliation</h1></div>
-      <Link href="/ops" className="button-link secondary-action">Back to operations</Link></div>
+    <div className="form-topbar"><div><h1>Payment reconciliation</h1></div>
+      <Link href="/ops" className="button-link secondary-action">Back to overview</Link></div>
     <nav className="reconciliation-modes" aria-label="Payment environment">
       <Link href="?mode=live" aria-current={mode === "live" ? "page" : undefined}>Live payments</Link>
       <Link href="?mode=test" aria-current={mode === "test" ? "page" : undefined}>Sandbox payments</Link>

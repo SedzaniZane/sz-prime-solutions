@@ -184,13 +184,12 @@ export default async function QuotationPage({
     <main className="quote-document-page">
       <section className="quote-toolbar no-print">
         <div>
-          <p className="eyebrow">QUOTATION</p>
           <strong>Quotation No: {quote.quotation_number}</strong>
           <span className="quote-toolbar-status">{creditHold?"Credit issued · collection on hold":quoteStatus}</span>
         </div>
         <div className="quote-toolbar-actions">
           <Link href={`/ops/requests/${quote.service_request_id}`} className="button-link secondary-action">
-            Back to request
+            Back to service request
           </Link>
           {invoice ? (
             <Link href={`/ops/invoices/${invoice.id}`} className="button-link secondary-action">View invoice</Link>
@@ -204,7 +203,7 @@ export default async function QuotationPage({
       </section>
 
       {error && <div className="form-error no-print">{error}</div>}
-      {saved && <div className="form-success no-print">Customer approval status updated.</div>}
+      {saved && <div className="form-success no-print">Customer response saved.</div>}
       {creditHold && invoice && <p className="quote-payment-notice">Credit notes adjust the original invoice charges. Further collection is on hold.
         <Link href={`/ops/invoices/${invoice.id}/credits`}> Review invoice credits</Link> and refund records.</p>}
       {paidPayment ? (
@@ -308,12 +307,11 @@ export default async function QuotationPage({
 
       {!fullyPaid && !creditHold && <section className="approval-panel no-print">
         <div>
-          <p className="eyebrow">PAYMENT</p>
-          <h2>Payment request</h2>
+          <h2>Request payment</h2>
           <p>
             {quote.approval_status === "accepted"
-              ? "Create or reopen a secure Yoco checkout for this accepted quotation."
-              : "Customer acceptance is required before requesting payment."}
+              ? "Open Yoco checkout for this quotation."
+              : "Record the customer’s acceptance to enable payment."}
           </p>
           {(payments ?? []).length > 0 && (
             <p>
@@ -332,16 +330,15 @@ export default async function QuotationPage({
       </section>}
 
 
-      <section className="approval-panel no-print">
+      <section className="approval-panel no-print" id="customer-approval">
         <div>
-          <p className="eyebrow">CUSTOMER APPROVAL</p>
-          <h2>Record the customer response</h2>
+          <h2>Customer response</h2>
           <p>Current status: <strong>{String(quote.approval_status).replaceAll("_", " ")}</strong></p>
         </div>
 
         <form action={approvalAction} className="approval-form">
-          <select name="approval_status" defaultValue={quote.approval_status === "not_requested" ? "pending" : quote.approval_status}>
-            <option value="pending">Pending customer response</option>
+          <select name="approval_status" aria-label="Customer response" defaultValue={quote.approval_status === "not_requested" ? "pending" : quote.approval_status}>
+            <option value="pending">Awaiting response</option>
             <option value="accepted">Accepted</option>
             <option value="declined">Declined</option>
           </select>

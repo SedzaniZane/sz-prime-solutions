@@ -105,7 +105,6 @@ export default async function NewQuotationPage({
       <section className="ops-form-shell">
         <div className="form-topbar">
           <div>
-            <p className="eyebrow">COMMERCIAL</p>
             <h1>Create quotation</h1>
             <p>{customer?.full_name ?? "Customer"} · {request.service_type}</p>
           </div>

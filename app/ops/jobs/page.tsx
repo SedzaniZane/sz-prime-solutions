@@ -32,11 +32,10 @@ export default async function JobsPage() {
       <section className="request-detail-shell">
         <div className="form-topbar">
           <div>
-            <p className="eyebrow">JOB OPERATIONS</p>
-            <h1>Scheduled work</h1>
+            <h1>Jobs</h1>
             <p>Track paid requests from scheduling through fulfilment and completion.</p>
           </div>
-          <Link href="/ops" className="button-link">Back to Operations</Link>
+          <Link href="/ops" className="button-link secondary-action">Back to overview</Link>
         </div>
 
         <section className="ops-panel jobs-panel">

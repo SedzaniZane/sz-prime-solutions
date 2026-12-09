@@ -41,6 +41,39 @@
 .site-footer nav { display: flex; align-items: flex-start; flex-direction: column; }
 .site-footer nav a { padding-block: .45rem; min-height: 44px; }
 .site-footer p { margin-block: .25rem; }
+.site-footer .site-social-links {
+  grid-column: 1 / -1;
+  align-items: stretch;
+  gap: .65rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.website .site-social-links h2 { margin: 0; font-size: 1.05rem; }
+.site-social-links ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-footer .site-social-links a {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  height: 100%;
+  padding: .45rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: white;
+  font-weight: 650;
+  text-decoration: none;
+}
+.site-social-links a:hover { background: #e7f0f1; }
+.site-social-links svg { flex: none; }
+@media (max-width: 700px) {
+  .site-social-links ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .site-form { display: grid; gap: 1rem; width: min(100%, 26rem); margin-block: 1.25rem; }
 .site-form label { display: grid; gap: .3rem; font-weight: 650; }
 .site-form input { width: 100%; min-height: 48px; border: 1px solid #889ca3; border-radius: .55rem; padding: .6rem .75rem; font: inherit; }
@@ -175,3 +208,26 @@ html:has(.website) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bott
 @media (max-width: 760px) {
   .site-contact-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.site-location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+
+.site-location-actions button {
+  min-height: 44px;
+  padding: .45rem .75rem;
+  border: 1px solid #889ca3;
+  border-radius: .55rem;
+  background: white;
+  color: #0f4c5c;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.site-location-actions button:disabled { cursor: wait; }
+.site-enquiry-field > p { margin: 0; font-size: .9rem; }
+.site-enquiry-field > [role="status"]:empty { display: none; }

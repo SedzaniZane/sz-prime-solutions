@@ -1,3 +1,4 @@
+import { googleMapsDirections } from "@/lib/google-maps";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
@@ -141,7 +142,7 @@ export default async function JobPage({
       <section className="request-detail-shell">
         <div className="form-topbar">
           <div>
-            <p className="eyebrow">JOB MANAGEMENT</p>
+            <p className="eyebrow">JOB DETAILS</p>
             <h1>{request?.service_type ?? "Scheduled job"}</h1>
             <p>{customer?.full_name ?? "Customer"} · {String(job.status).replaceAll("_", " ")}</p>
           </div>
@@ -149,8 +150,8 @@ export default async function JobPage({
         </div>
 
         {error && <div className="form-error">{error}</div>}
-        {scheduled && <div className="form-success">Job scheduled successfully.</div>}
-        {saved && <div className="form-success">Job updated successfully.</div>}
+        {scheduled && <div className="form-success">Job scheduled.</div>}
+        {saved && <div className="form-success">Job updated.</div>}
 
         <div className="detail-grid">
           <section className="detail-main">
@@ -160,6 +161,9 @@ export default async function JobPage({
                 <div><dt>Start</dt><dd>{new Date(job.scheduled_start).toLocaleString("en-ZA")}</dd></div>
                 <div><dt>End</dt><dd>{job.scheduled_end ? new Date(job.scheduled_end).toLocaleString("en-ZA") : "Not set"}</dd></div>
                 <div><dt>Location</dt><dd>{customer?.location_text ?? "Not captured"}</dd></div>
+                {customer?.location_text?.trim() && (
+                  <div><dt>Directions</dt><dd><a href={googleMapsDirections(customer.location_text)} target="_blank" rel="noreferrer">Open in Google Maps</a></dd></div>
+                )}
                 <div><dt>Fulfilment</dt><dd>{job.fulfilment_type === "partner" ? "Plug-Connect partner" : "Internal team"}</dd></div>
                 <div><dt>Assigned to</dt><dd>{job.fulfilment_type === "partner" ? partner?.business_name ?? "Partner" : staffName ?? "Not assigned"}</dd></div>
               </dl>
@@ -180,14 +184,14 @@ export default async function JobPage({
                   </label>
 
                   <label className="form-span-2">
-                    Operational notes
+                    Job notes
                     <textarea name="operational_notes" rows={6} defaultValue={job.operational_notes ?? ""} />
                   </label>
                 </div>
               </fieldset>
 
               <div className="form-actions">
-                <button type="submit">Save job update</button>
+                <button type="submit">Save changes</button>
               </div>
             </form>
           </section>
@@ -202,7 +206,7 @@ export default async function JobPage({
             </section>
 
             <section className="detail-card">
-              <p className="eyebrow">TIMESTAMPS</p>
+              <p className="eyebrow">JOB TIMELINE</p>
               <dl>
                 <div><dt>Created</dt><dd>{new Date(job.created_at).toLocaleString("en-ZA")}</dd></div>
                 <div><dt>Started</dt><dd>{job.started_at ? new Date(job.started_at).toLocaleString("en-ZA") : "Not started"}</dd></div>
