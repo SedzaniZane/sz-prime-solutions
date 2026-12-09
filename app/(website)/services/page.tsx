@@ -2,7 +2,7 @@ import Link from "next/link";
 import { serviceGroups } from "./catalog";
 import { ServiceEnquiry } from "./enquiry";
 
-export const metadata = { title: "Services | SZ Prime Solutions" };
+export const metadata = { title: "Services | SZ Prime Solutions", alternates: { canonical: "/services" } };
 
 export default function Services() {
   return (

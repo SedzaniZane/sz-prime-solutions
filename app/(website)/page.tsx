@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { billingContact } from "@/lib/billing-contact";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 const categories = [
   { id: "home", name: "Home & moving", detail: "Cleaning, move-in and move-out support, and accommodation enquiries." },
   { id: "property", name: "Property & facilities", detail: "Facilities support and help finding a service provider." },

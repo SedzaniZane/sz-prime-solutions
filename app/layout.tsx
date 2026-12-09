@@ -1,10 +1,12 @@
 import "./globals.css";
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
+import { siteOrigin } from "@/lib/site-url";
 
 // Dynamic rendering is required so every HTML response gets fresh CSP nonces.
 export const dynamic = "force-dynamic";
 
-export const metadata = {
+export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin),
   title: "SZ Prime Solutions",
   description: "Enquire about cleaning, moving, property and business support from SZ Prime Solutions in Pretoria.",
 };

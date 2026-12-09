@@ -4,6 +4,7 @@ import { services } from "../services/catalog";
 import QuoteEnquiry from "./quote-enquiry";
 
 export const metadata = {
+  alternates: { canonical: "/contact" },
   title: "Get a quote or contact us | SZ Prime Solutions",
   description: "Prepare a service enquiry in WhatsApp or email, or get help with an existing SZ Prime Solutions request.",
 };

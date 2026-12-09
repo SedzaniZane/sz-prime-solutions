@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export const metadata = { title: "About | SZ Prime Solutions" };
+export const metadata = { title: "About | SZ Prime Solutions", alternates: { canonical: "/about" } };
 
 export default function About() {
   return (

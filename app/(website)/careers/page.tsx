@@ -1,6 +1,6 @@
 import { billingContact } from "@/lib/billing-contact";
 
-export const metadata = { title: "Careers | SZ Prime Solutions" };
+export const metadata = { title: "Careers | SZ Prime Solutions", alternates: { canonical: "/careers" } };
 
 export default function Careers() {
   const { email } = billingContact();

@@ -4,7 +4,11 @@ import { ServiceEnquiry } from "./enquiry";
 
 export function serviceMetadata(slug: ServiceSlug) {
   const { name, detail } = getService(slug);
-  return { title: `${name} | SZ Prime Solutions`, description: detail };
+  return {
+    title: `${name} | SZ Prime Solutions`,
+    description: detail,
+    alternates: { canonical: `/services/${slug}` },
+  };
 }
 
 export default function ServicePage({ slug }: { slug: ServiceSlug }) {

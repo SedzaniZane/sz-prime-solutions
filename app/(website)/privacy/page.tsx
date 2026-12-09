@@ -1,4 +1,4 @@
-export const metadata = { title: "Privacy policy | SZ Prime Solutions" };
+export const metadata = { title: "Privacy policy | SZ Prime Solutions", alternates: { canonical: "/privacy" } };
 
 export default function Privacy() {
   return (
