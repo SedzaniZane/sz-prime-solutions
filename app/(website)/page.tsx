@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { billingContact } from "@/lib/billing-contact";
+import { businessWhatsAppUrl } from "./social-links";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -11,7 +12,7 @@ const categories = [
 ];
 
 export default function Home() {
-  const { email, whatsappUrl } = billingContact();
+  const { email } = billingContact();
 
   return (
     <>
@@ -22,8 +23,8 @@ export default function Home() {
             <h1>Practical help for your home and business</h1>
             <p className="site-lead">Need a clean before you move, help with a property, or support for your business? Tell us what you need and we’ll confirm what we can arrange.</p>
             <div className="site-actions">
-              <a className="site-button" href={whatsappUrl ?? `mailto:${email}?subject=Quote%20enquiry`}>
-                {whatsappUrl ? "Enquire on WhatsApp" : "Request a quote by email"}
+              <a className="site-button" href={businessWhatsAppUrl}>
+                Enquire on WhatsApp
               </a>
               <Link className="site-button site-secondary" href="/contact">Prepare an enquiry</Link>
             </div>
@@ -67,7 +68,7 @@ export default function Home() {
         <h2>Get in touch</h2>
         <p>Ask for a quote or get help with an existing request.</p>
         <div className="site-actions">
-          {whatsappUrl && <a className="site-button" href={whatsappUrl}>Message us on WhatsApp</a>}
+          <a className="site-button" href={businessWhatsAppUrl}>Message us on WhatsApp</a>
           <Link href="/contact">Prepare an enquiry</Link>
           <a href={`mailto:${email}`}>{email}</a>
         </div>
