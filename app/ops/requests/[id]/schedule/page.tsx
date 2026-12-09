@@ -98,14 +98,13 @@ export default async function ScheduleJobPage({
       <section className="ops-form-shell">
         <div className="form-topbar">
           <div>
-            <p className="eyebrow">JOB SCHEDULING</p>
-            <h1>Schedule fulfilment</h1>
+            <h1>Schedule job</h1>
             <p>
               {customer?.full_name ?? "Customer"} · {request.service_type}
               {customer?.location_text ? ` · ${customer.location_text}` : ""}
             </p>
           </div>
-          <Link href={`/ops/requests/${id}`} className="button-link">Back to request</Link>
+          <Link href={`/ops/requests/${id}`} className="button-link secondary-action">Back to service request</Link>
         </div>
 
         {error && <div className="form-error">{error}</div>}
@@ -134,22 +133,19 @@ export default async function ScheduleJobPage({
           </fieldset>
 
           <fieldset>
-            <legend>Fulfilment</legend>
-            <p className="fieldset-help">
-              Choose whether SZ Prime handles the job internally or assigns it through SZ Prime Plug-Connect.
-            </p>
+            <legend>Job assignment</legend>
 
             <div className="form-grid">
               <label>
-                Fulfilment type *
+                Who will do the job?
                 <select name="fulfilment_type" defaultValue="internal">
-                  <option value="internal">Internal SZ Prime team</option>
+                  <option value="internal">SZ Prime team</option>
                   <option value="partner">Plug-Connect partner</option>
                 </select>
               </label>
 
               <label>
-                Internal staff member
+                Staff member
                 <select name="assigned_staff_user_id" defaultValue="">
                   <option value="">Not assigned yet</option>
                   {(staff ?? []).map((member) => (
@@ -163,7 +159,7 @@ export default async function ScheduleJobPage({
               <label className="form-span-2">
                 Plug-Connect partner
                 <select name="partner_id" defaultValue="">
-                  <option value="">Select only for partner fulfilment</option>
+                  <option value="">Choose a partner</option>
                   {(partners ?? []).map((partner) => (
                     <option value={partner.id} key={partner.id}>
                       {partner.business_name}
@@ -174,11 +170,11 @@ export default async function ScheduleJobPage({
               </label>
 
               <label className="form-span-2">
-                Operational notes
+                Job notes
                 <textarea
                   name="operational_notes"
                   rows={5}
-                  placeholder="Access instructions, items/equipment required, team notes, customer timing requirements, etc."
+                  placeholder="Access instructions, equipment or customer timing"
                 />
               </label>
             </div>

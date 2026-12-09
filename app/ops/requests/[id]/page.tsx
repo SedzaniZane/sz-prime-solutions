@@ -205,12 +205,12 @@ export default async function RequestDetailPage({
               {customer.full_name} · {labelForUnit(request.unit)} · {labelForStatus(request.status)}
             </p>
           </div>
-          <Link href="/ops" className="button-link">Back to Operations</Link>
+          <Link href="/ops#requests" className="button-link secondary-action">Back to service requests</Link>
         </div>
 
         {error && <div className="form-error">{error}</div>}
-        {saved && <div className="form-success">Changes saved successfully.</div>}
-        {quote_created && <div className="form-success">Quotation created successfully.</div>}
+        {saved && <div className="form-success">Request updated.</div>}
+        {quote_created && <div className="form-success">Quotation created.</div>}
 
         <div className="detail-grid">
           <section className="detail-main">
@@ -304,10 +304,10 @@ export default async function RequestDetailPage({
 
           <aside className="detail-side">
             <section className="detail-card">
-              <p className="eyebrow">REQUEST SNAPSHOT</p>
+              <p className="eyebrow">REQUEST DETAILS</p>
               <dl>
                 <div><dt>Status</dt><dd>{labelForStatus(request.status)}</dd></div>
-                <div><dt>Source</dt><dd>{request.source ?? "Unknown"}</dd></div>
+                <div><dt>Source</dt><dd>{request.source === "whatsapp" ? "WhatsApp" : request.source ?? "Unknown"}</dd></div>
                 <div><dt>Created</dt><dd>{new Date(request.created_at).toLocaleString("en-ZA")}</dd></div>
                 <div><dt>Updated</dt><dd>{new Date(request.updated_at).toLocaleString("en-ZA")}</dd></div>
               </dl>
@@ -318,7 +318,6 @@ export default async function RequestDetailPage({
             <section className="detail-card">
               <div className="detail-card-heading">
                 <div>
-                  <p className="eyebrow">FULFILMENT</p>
                   <h3>Job scheduling</h3>
                 </div>
                 {job ? (
@@ -342,7 +341,7 @@ export default async function RequestDetailPage({
                 <p className="empty-copy">
                   {request.status === "paid"
                     ? "Payment is confirmed. This request is ready to schedule."
-                    : "Scheduling becomes available after the request reaches Paid status."}
+                    : "Schedule the job once payment is confirmed."}
                 </p>
               )}
             </section>
@@ -350,17 +349,16 @@ export default async function RequestDetailPage({
             <section className="detail-card">
               <div className="detail-card-heading">
                 <div>
-                  <p className="eyebrow">QUOTATIONS</p>
-                  <h3>Commercial offers</h3>
+                  <h3>Quotations</h3>
                 </div>
                 <Link href={`/ops/requests/${id}/quotation/new`} className="mini-action">
-                  Create quote
+                  Create quotation
                 </Link>
               </div>
 
               <div className="timeline-list">
                 {(quotations ?? []).length === 0 ? (
-                  <p className="empty-copy">No quotations created yet.</p>
+                  <p className="empty-copy">No quotations yet.</p>
                 ) : (
                   (quotations ?? []).map((quote) => (
                     <article key={quote.id} className="quote-item">

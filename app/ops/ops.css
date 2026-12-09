@@ -11,7 +11,8 @@
 .sidebar {
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
   background: #0c3540;
   color: white;
   padding: 32px 24px;
@@ -28,6 +29,15 @@
   color: #8cc7ce;
 }
 
+.sidebar > div:first-child {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+}
+
+.sidebar > div:first-child img { grid-row: span 2; }
+.sidebar .brand-kicker { align-self: end; }
 .sidebar h1 { margin: 0; font-size: 1.75rem; }
 
 .sidebar nav { display: grid; gap: 8px; }
@@ -41,7 +51,7 @@
 }
 
 .sidebar nav a:hover,
-.sidebar nav a.active {
+.sidebar nav a:focus-visible {
   color: white;
   background: rgba(255,255,255,.09);
 }
@@ -70,10 +80,31 @@
   margin-bottom: 32px;
 }
 
+.ops-utility-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ops-utility-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #cad6da;
+  border-radius: 10px;
+  background: white;
+  color: #0f4c5c;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.ops-utility-links a:hover { background: #e7f0f2; }
+
 .ops-header h2 {
   font-size: clamp(2rem, 4vw, 3.7rem);
   max-width: 860px;
-  margin-bottom: 0;
+  margin: 0;
 }
 
 .new-request,
@@ -239,6 +270,7 @@ td { font-size: .94rem; }
 
 .ops-form-page {
   min-height: 100vh;
+  overflow-wrap: anywhere;
   background: #f2f5f5;
   color: #16212a;
   padding: 42px 20px 70px;
@@ -283,10 +315,12 @@ td { font-size: .94rem; }
 
 .request-form {
   display: grid;
+  min-width: 0;
   gap: 18px;
 }
 
 .request-form fieldset {
+  min-width: 0;
   border: 1px solid #dfe7e9;
   border-radius: 24px;
   background: white;
@@ -308,6 +342,7 @@ td { font-size: .94rem; }
 
 .request-form label {
   display: grid;
+  min-width: 0;
   gap: 7px;
   font-size: .9rem;
   font-weight: 750;
@@ -317,6 +352,7 @@ td { font-size: .94rem; }
 .request-form select,
 .request-form textarea {
   width: 100%;
+  min-width: 0;
   border: 1px solid #cad6da;
   border-radius: 12px;
   background: white;
@@ -379,7 +415,7 @@ td { font-size: .94rem; }
   }
 
   .form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .form-span-2 {
@@ -634,8 +670,8 @@ body {
   }
 
   .sidebar {
-    padding: 20px 16px;
-    gap: 20px;
+    padding: 14px 16px;
+    gap: 12px;
   }
 
   .sidebar nav {
@@ -644,9 +680,21 @@ body {
   }
 
   .sidebar nav a {
-    padding: 9px 10px;
-    font-size: .9rem;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 7px 8px;
+    font-size: .875rem;
   }
+
+  .sidebar-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding-top: 9px;
+  }
+
+  .sidebar-note p { margin: 0; }
 
   .ops-content {
     width: 100%;
@@ -747,6 +795,7 @@ body {
 
 .quote-document-page {
   min-height: 100vh;
+  overflow-wrap: anywhere;
   background: #eef2f3;
   color: #16212a;
   padding: 28px 18px 60px;
@@ -893,12 +942,12 @@ body {
 .quote-brand-header,
 .quote-customer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 28px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 20px;
 }
 
 .quote-brand-header {
-  padding-bottom: 24px;
+  padding-bottom: 16px;
   border-bottom: 2px solid #0f4c5c;
 }
 
@@ -931,7 +980,7 @@ body {
 }
 
 .quote-customer-grid {
-  padding: 28px 0;
+  padding: 18px 0;
 }
 
 .quote-customer-grid h2 {
@@ -963,9 +1012,9 @@ body {
 
 .quote-totals {
   width: min(420px, 100%);
-  margin: 24px 0 0 auto;
+  margin: 16px 0 0 auto;
   display: grid;
-  gap: 10px;
+  gap: 3px;
 }
 
 .quote-totals div {
@@ -984,8 +1033,8 @@ body {
 }
 
 .quote-footer {
-  margin-top: 34px;
-  padding-top: 18px;
+  margin-top: 20px;
+  padding-top: 12px;
   border-top: 1px solid #edf1f2;
   color: #687681;
   font-size: .88rem;
@@ -1036,8 +1085,34 @@ body {
     align-items: stretch;
   }
 
+  .quote-toolbar-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .quote-toolbar-actions a,
+  .quote-toolbar-actions button {
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px;
+    font-size: .875rem;
+  }
+
+  .quote-toolbar-actions .quote-pdf-button { grid-column: 1 / -1; }
+
+  .quote-items-table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .quote-items-table th:first-child { width: 40%; }
+  .quote-items-table th:nth-child(2) { width: 14%; }
+  .quote-items-table th,
+  .quote-items-table td { padding: 8px 4px; font-size: .78rem; }
+
   .quote-document {
-    padding: 22px 18px;
+    padding: 16px 12px;
     border-radius: 16px;
   }
 

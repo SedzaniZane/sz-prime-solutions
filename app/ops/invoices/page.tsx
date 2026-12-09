@@ -23,7 +23,7 @@ export default async function InvoicesPage() {
       <section className="ops-form-shell">
         <div className="form-topbar">
           <h1>Invoices</h1>
-          <Link href="/ops" className="button-link secondary-action">Back to operations</Link>
+          <Link href="/ops" className="button-link secondary-action">Back to overview</Link>
         </div>
         <div className="table-wrap">
           <table className="mobile-card-table">

@@ -141,7 +141,7 @@ export default async function JobPage({
       <section className="request-detail-shell">
         <div className="form-topbar">
           <div>
-            <p className="eyebrow">JOB MANAGEMENT</p>
+            <p className="eyebrow">JOB DETAILS</p>
             <h1>{request?.service_type ?? "Scheduled job"}</h1>
             <p>{customer?.full_name ?? "Customer"} · {String(job.status).replaceAll("_", " ")}</p>
           </div>
@@ -149,8 +149,8 @@ export default async function JobPage({
         </div>
 
         {error && <div className="form-error">{error}</div>}
-        {scheduled && <div className="form-success">Job scheduled successfully.</div>}
-        {saved && <div className="form-success">Job updated successfully.</div>}
+        {scheduled && <div className="form-success">Job scheduled.</div>}
+        {saved && <div className="form-success">Job updated.</div>}
 
         <div className="detail-grid">
           <section className="detail-main">
@@ -180,14 +180,14 @@ export default async function JobPage({
                   </label>
 
                   <label className="form-span-2">
-                    Operational notes
+                    Job notes
                     <textarea name="operational_notes" rows={6} defaultValue={job.operational_notes ?? ""} />
                   </label>
                 </div>
               </fieldset>
 
               <div className="form-actions">
-                <button type="submit">Save job update</button>
+                <button type="submit">Save changes</button>
               </div>
             </form>
           </section>
@@ -202,7 +202,7 @@ export default async function JobPage({
             </section>
 
             <section className="detail-card">
-              <p className="eyebrow">TIMESTAMPS</p>
+              <p className="eyebrow">JOB TIMELINE</p>
               <dl>
                 <div><dt>Created</dt><dd>{new Date(job.created_at).toLocaleString("en-ZA")}</dd></div>
                 <div><dt>Started</dt><dd>{job.started_at ? new Date(job.started_at).toLocaleString("en-ZA") : "Not started"}</dd></div>

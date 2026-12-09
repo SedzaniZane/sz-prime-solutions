@@ -67,3 +67,57 @@ test('credit note PDF identifies the original invoice and never presents a refun
     assert.ok(!result.stdout.includes('Pay with Yoco'));
   }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+test('short quotations and invoices fit on one page with contact links', async () => {
+  const pilot = {
+    ...fixture,
+    customer: ['Customer name: Test Customer', 'Customer email: customer@example.com', 'Customer location: Pretoria'],
+    service: ['Move-out clean'],
+    items: [
+      { description: 'Move-out clean', quantity: '1.00', unitPrice: 'R 15,00', total: 'R 15,00' },
+      { description: 'Cleaning add-on', quantity: '1.00', unitPrice: 'R 5,00', total: 'R 5,00' },
+    ],
+  };
+  const documents = [
+    {
+      ...pilot,
+      title: 'Quotation',
+      reference: 'SZQ-TEST-0004',
+      sandbox: false,
+      metadata: [['Date', '09 Dec 2026'], ['Valid until', '31 Jan 2027'], ['Currency', 'ZAR']],
+      payments: undefined,
+      totals: [['Subtotal', 'R 20,00'], ['Additional fees', 'R 20,00'], ['Total', 'R 40,00']],
+      note: 'We confirm the schedule after customer approval and any required payment.',
+    },
+    {
+      ...pilot,
+      metadata: [['Issue date', '09 Dec 2026'], ['Quotation No', 'SZQ-TEST-0004'], ['Currency', 'ZAR']],
+      totals: [
+        ['Subtotal', 'R 20,00'], ['Additional fees', 'R 20,00'], ['Invoice total', 'R 40,00'],
+        ['Gross payments received', 'R 40,00'], ['Balance due', 'R 0,00'],
+      ],
+      note: 'Original gross payments received. Refunds, disputes and credit adjustments are recorded separately and are not deducted here.',
+      payments: [{ method: 'Apple Pay', amount: 'R 40,00', receivedAt: '09 Dec 2026, 12:53:36 SAST' }],
+    },
+    {
+      ...pilot,
+      sandbox: false,
+      payments: undefined,
+      note: undefined,
+      checkoutUrl: 'https://example.com/checkout',
+      paymentOptions: {
+        yocoRequestUrl: 'mailto:billing@example.com',
+        eft: [
+          ['Account holder', 'Sample Company'], ['Bank', 'Sample Bank'], ['Account number', '1234567890'],
+          ['Branch code', '123456'], ['Payment reference', 'SZI-TEST-0002'],
+        ],
+      },
+      totals: [['Subtotal', 'R 20,00'], ['Invoice total', 'R 20,00'], ['Balance due', 'R 20,00']],
+    },
+  ];
+  for (const document of documents) {
+    const pdf = await PDFDocument.load(await renderBillingPdf(document));
+    assert.equal(pdf.getPageCount(), 1, document.title);
+    assert.ok(pdf.getPages()[0].node.Annots().size() >= 4, document.title);
+  }
+});
