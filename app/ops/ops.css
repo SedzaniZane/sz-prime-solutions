@@ -1230,3 +1230,47 @@ body {
 .reconciliation-metrics div { padding: 1rem; border: 1px solid #cad6da; border-radius: 12px; }
 .reconciliation-metrics dd { margin: .6rem 0 0; font-size: 1.5rem; font-weight: 700; }
 .payment-reference { display: block; overflow-wrap: anywhere; margin-bottom: .4rem; }
+
+.ops-location-field {
+  display: grid;
+  gap: .5rem;
+}
+
+.request-progress { margin-bottom: 18px; }
+.request-progress h2 { margin: 0 0 .75rem; font-size: 1.2rem; }
+.request-stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .4rem;
+}
+.request-stages li {
+  background: #f2f5f5;
+  border: 1px solid #dfe7e9;
+  border-radius: .5rem;
+  padding: .45rem .3rem;
+  text-align: center;
+  font-size: .88rem;
+}
+.request-stages [aria-current="step"] {
+  background: #0f4c5c;
+  color: white;
+  border-color: #0f4c5c;
+  font-weight: 750;
+}
+.request-next-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem 1rem;
+  margin-top: .85rem;
+}
+.request-next-action p { margin: 0; }
+.request-next-action .mini-action { min-height: 44px; white-space: normal; }
+
+@media (max-width: 700px) {
+  .request-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

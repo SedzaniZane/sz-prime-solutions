@@ -1,3 +1,6 @@
+import { requestWorkflow } from "@/lib/request-workflow";
+import RequestProgress from "../../request-progress";
+import CustomerLocationField from "../../customer-location-field";
 import { billingMode, quotationStatus } from "@/lib/billing-settlement";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -184,12 +187,20 @@ export default async function RequestDetailPage({
 
   const [{ data: quotePayments, error: paymentError }, { data: invoices, error: invoiceError }] = await Promise.all([
     supabase.from("payments").select("quotation_id, amount, currency, status, metadata").eq("service_request_id", id).eq("status", "paid"),
-    supabase.from("invoices").select("quotation_id, mode").in("quotation_id", (quotations ?? []).map(quote => quote.id)),
+    supabase.from("invoices").select("id, quotation_id, mode").in("quotation_id", (quotations ?? []).map(quote => quote.id)),
   ]);
   if (paymentError || invoiceError) throw new Error("Unable to verify quotation settlement.");
   const quoteLabel = (quote: NonNullable<typeof quotations>[number]) => quotationStatus(quote,
     invoices?.find(invoice => invoice.quotation_id === quote.id)?.mode ?? billingMode(process.env.YOCO_SECRET_KEY),
     (quotePayments ?? []).filter(payment => payment.quotation_id === quote.id));
+
+  const workflow = requestWorkflow({
+    requestId: id,
+    status: request.status,
+    quotes: (quotations ?? []).map(quote => ({ id: quote.id, progress: quoteLabel(quote) })),
+    jobId: job?.id,
+    invoiceIdByQuote: Object.fromEntries((invoices ?? []).map(invoice => [invoice.quotation_id, invoice.id])),
+  });
 
   const addNoteAction = addNote.bind(null, id, customer.id);
   const updateAction = updateRequest.bind(null, id);
@@ -211,6 +222,8 @@ export default async function RequestDetailPage({
         {error && <div className="form-error">{error}</div>}
         {saved && <div className="form-success">Request updated.</div>}
         {quote_created && <div className="form-success">Quotation created.</div>}
+
+        <RequestProgress workflow={workflow} />
 
         <div className="detail-grid">
           <section className="detail-main">
@@ -247,14 +260,11 @@ export default async function RequestDetailPage({
                     </select>
                   </label>
 
-                  <label className="form-span-2">
-                    Customer suburb / area
-                    <input name="location_text" defaultValue={customer.location_text ?? ""} />
-                  </label>
+                  <CustomerLocationField initialLocation={customer.location_text ?? ""} />
                 </div>
               </fieldset>
 
-              <fieldset>
+              <fieldset id="request-management">
                 <legend>Request management</legend>
                 <div className="form-grid">
                   <label>
@@ -318,37 +328,6 @@ export default async function RequestDetailPage({
             <section className="detail-card">
               <div className="detail-card-heading">
                 <div>
-                  <h3>Job scheduling</h3>
-                </div>
-                {job ? (
-                  <Link href={`/ops/jobs/${job.id}`} className="mini-action">Manage job</Link>
-                ) : request.status === "paid" ? (
-                  <Link href={`/ops/requests/${id}/schedule`} className="mini-action">Schedule job</Link>
-                ) : null}
-              </div>
-
-              {job ? (
-                <div className="timeline-list">
-                  <article>
-                    <strong>{String(job.status).replaceAll("_", " ")}</strong>
-                    <p>{new Date(job.scheduled_start).toLocaleString("en-ZA")}</p>
-                    <small>
-                      {job.fulfilment_type === "partner" ? "Plug-Connect partner" : "Internal SZ Prime team"}
-                    </small>
-                  </article>
-                </div>
-              ) : (
-                <p className="empty-copy">
-                  {request.status === "paid"
-                    ? "Payment is confirmed. This request is ready to schedule."
-                    : "Schedule the job once payment is confirmed."}
-                </p>
-              )}
-            </section>
-
-            <section className="detail-card">
-              <div className="detail-card-heading">
-                <div>
                   <h3>Quotations</h3>
                 </div>
                 <Link href={`/ops/requests/${id}/quotation/new`} className="mini-action">
@@ -394,7 +373,38 @@ export default async function RequestDetailPage({
             </section>
 
             <section className="detail-card">
-              <p className="eyebrow">INTERNAL NOTES</p>
+              <div className="detail-card-heading">
+                <div>
+                  <h3>Job scheduling</h3>
+                </div>
+                {job ? (
+                  <Link href={`/ops/jobs/${job.id}`} className="mini-action">Manage job</Link>
+                ) : request.status === "paid" ? (
+                  <Link href={`/ops/requests/${id}/schedule`} className="mini-action">Schedule job</Link>
+                ) : null}
+              </div>
+
+              {job ? (
+                <div className="timeline-list">
+                  <article>
+                    <strong>{String(job.status).replaceAll("_", " ")}</strong>
+                    <p>{new Date(job.scheduled_start).toLocaleString("en-ZA")}</p>
+                    <small>
+                      {job.fulfilment_type === "partner" ? "Plug-Connect partner" : "Internal SZ Prime team"}
+                    </small>
+                  </article>
+                </div>
+              ) : (
+                <p className="empty-copy">
+                  {request.status === "paid"
+                    ? "Payment is confirmed. This request is ready to schedule."
+                    : "Schedule the job once payment is confirmed."}
+                </p>
+              )}
+            </section>
+
+            <section className="detail-card" id="customer-follow-up">
+              <p className="eyebrow">CUSTOMER NOTES &amp; FOLLOW-UP</p>
               <form action={addNoteAction} className="note-form">
                 <textarea name="note" rows={4} placeholder="Add an internal customer note..." />
                 <button type="submit">Add note</button>

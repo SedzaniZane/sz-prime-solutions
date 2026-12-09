@@ -177,3 +177,26 @@ html:has(.website) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bott
 @media (max-width: 760px) {
   .site-contact-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.site-location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+
+.site-location-actions button {
+  min-height: 44px;
+  padding: .45rem .75rem;
+  border: 1px solid #889ca3;
+  border-radius: .55rem;
+  background: white;
+  color: #0f4c5c;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.site-location-actions button:disabled { cursor: wait; }
+.site-enquiry-field > p { margin: 0; font-size: .9rem; }
+.site-enquiry-field > [role="status"]:empty { display: none; }
