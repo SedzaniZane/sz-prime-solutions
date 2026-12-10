@@ -14,6 +14,9 @@ export default async function ClientProfile() {
     "title,gender,mobile_phone,alternate_phone,address_line_1,address_line_2,city,province,postal_code,birthday_month,birthday_day,birthday_email,marketing_email",
   ).eq("user_id", user.id).maybeSingle();
 
+  const signupPhone = user.user_metadata?.mobile_phone;
+  const initialPhone = typeof signupPhone === "string" && /^\+[1-9][0-9]{6,14}$/.test(signupPhone) ? signupPhone : null;
+
   return (
     <div className="site-card client-profile">
       <Link href="/account">Back to your account</Link>
@@ -23,7 +26,7 @@ export default async function ClientProfile() {
       <p><Link href="/privacy">Privacy information</Link></p>
       {error
         ? <p role="alert">We couldn’t load your profile. Please try again later.</p>
-        : <ProfileForm initial={data ?? {}} />}
+        : <ProfileForm initial={data ?? { mobile_phone: initialPhone }} />}
     </div>
   );
 }

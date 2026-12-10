@@ -176,3 +176,19 @@
 .client-verification-success {
   margin-block: 1rem 1.5rem;
 }
+
+.client-auth .site-form select {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+.client-auth .site-form .client-resend-email {
+  background: transparent;
+  border: 1px solid currentColor;
+  color: #214654;
+}

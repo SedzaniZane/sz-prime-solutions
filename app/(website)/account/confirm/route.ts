@@ -3,7 +3,7 @@ import { createClient } from "@/utils/supabase/server";
 import { isRecoveryToken, recoveryTokenCookie } from "../reset-request";
 import { clientAccountsEnabled, clientCallbackUrl } from "../settings";
 
-import { signupCheckPath, signupEmailCookie, signupSuccessPath } from "../signup-confirmation";
+import { signupCheckPath, signupEmailCookie, signupSuccessPath, signupTokenCookie } from "../signup-confirmation";
 
 export async function GET(request: NextRequest) {
   const callback = clientCallbackUrl();
@@ -30,6 +30,20 @@ export async function GET(request: NextRequest) {
   }
 
   const invalidLink = intent === "signup" ? `${signupCheckPath}?notice=invalid-link` : "/account?notice=invalid-link";
+  if (intent === "signup" && token !== null) {
+    if (!isRecoveryToken(token)) return go(invalidLink);
+    const response = go(`${signupCheckPath}?notice=confirm-link`);
+    response.headers.set("Cache-Control", "no-store");
+    response.cookies.set(signupTokenCookie, token, {
+      httpOnly: true,
+      secure: new URL(callback).protocol === "https:",
+      sameSite: "lax",
+      path: signupCheckPath,
+      maxAge: 3600,
+    });
+    return response;
+  }
+
   const code = request.nextUrl.searchParams.get("code");
   if (!code) return go(invalidLink);
 

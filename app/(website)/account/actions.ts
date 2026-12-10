@@ -6,7 +6,9 @@ import { createClient } from "@/utils/supabase/server";
 import { activeResetDeadline, isRecoveryToken, recoveryTokenCookie, resetCooldownCookie, resetCooldownSeconds, resetRequestMessage } from "./reset-request";
 import { clientAccountsEnabled, clientCallbackUrl, clientGoogleEnabled, clientSignupEnabled } from "./settings";
 
-import { signupCheckPath, signupEmailCookie, signupSuccessPath } from "./signup-confirmation";
+import { signupCheckPath, signupEmailCookie, signupSuccessPath, signupTokenCookie } from "./signup-confirmation";
+import { isAccountEmail, isAccountPassword, passwordHint } from "./credentials";
+import { accountPhone } from "./phone";
 
 type AuthMessage = { kind: "error" | "success"; text: string; retryAt?: number } | null;
 type AuthError = { status?: number; code?: string };
@@ -30,17 +32,14 @@ function field(form: FormData, name: string) {
 }
 
 function emailAddress(form: FormData) {
-  const email = field(form, "email").trim();
-  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : "";
+  const email = field(form, "email").trim().toLowerCase();
+  return isAccountEmail(email) ? email : "";
 }
 
 function newPassword(form: FormData) {
   const password = field(form, "password");
-  const length = new TextEncoder().encode(password).length;
-  return password.length >= 12 && length <= 72 && password === field(form, "confirmation") ? password : "";
+  return isAccountPassword(password) && password === field(form, "confirmation") ? password : "";
 }
-
-const passwordHint = "Enter matching passwords with at least 12 characters and no more than 72 bytes.";
 
 export async function signIn(_previous: AuthMessage, form: FormData): Promise<AuthMessage> {
   if (!clientAccountsEnabled()) return error(unavailable);
@@ -69,6 +68,9 @@ export async function signUp(_previous: AuthMessage, form: FormData): Promise<Au
     return error("Enter the same email address in both fields.");
   }
   if (!password) return error(passwordHint);
+  const rawPhone = field(form, "mobile_phone").trim();
+  const phone = accountPhone(rawPhone, field(form, "phone_region"));
+  if (rawPhone && !phone) return error("Enter a valid cell phone number for the selected country or region.");
 
   try {
     const client = await createClient();
@@ -77,7 +79,7 @@ export async function signUp(_previous: AuthMessage, form: FormData): Promise<Au
     const result = await client.auth.signUp({
       email,
       password,
-      options: { emailRedirectTo: callback.href, data: { full_name: name } },
+      options: { emailRedirectTo: callback.href, data: { full_name: name, ...(phone ? { mobile_phone: phone } : {}) } },
     });
     if (result.error && !["user_already_exists", "email_exists"].includes(result.error.code ?? "")) {
       return failure(result.error, "We couldn’t start registration. Check your details or contact us for help.");
@@ -114,6 +116,51 @@ export async function verifySignupCode(_previous: AuthMessage, form: FormData): 
   }
 
   (await cookies()).set(signupEmailCookie, "", { path: signupCheckPath, maxAge: 0 });
+  redirect(signupSuccessPath);
+}
+
+export async function resendSignupEmail(_previous: AuthMessage, form: FormData): Promise<AuthMessage> {
+  if (!clientSignupEnabled()) return error("Online registration is currently unavailable.");
+  const email = emailAddress(form);
+  if (!email) return error("Enter the email address you used to sign up.");
+
+  try {
+    const client = await createClient();
+    const callback = new URL(clientCallbackUrl());
+    callback.searchParams.set("intent", "signup");
+    const { error: problem } = await client.auth.resend({
+      type: "signup",
+      email,
+      options: { emailRedirectTo: callback.href },
+    });
+    if (problem && (problem.status === 429 || (problem.status ?? 0) >= 500)) {
+      return failure(problem, "We couldn’t send another confirmation email. Try again shortly.");
+    }
+  } catch {
+    return error("We couldn’t send another confirmation email. Try again shortly.");
+  }
+  return { kind: "success", text: "If this email is awaiting verification, we’ll send another message. If you already verified it, you can sign in." };
+}
+
+export async function verifySignupLink(_previous: AuthMessage, _form: FormData): Promise<AuthMessage> {
+  if (!clientAccountsEnabled()) return error(unavailable);
+  const cookieStore = await cookies();
+  const token = cookieStore.get(signupTokenCookie)?.value;
+  if (!isRecoveryToken(token)) redirect(`${signupCheckPath}?notice=invalid-link`);
+
+  try {
+    const client = await createClient();
+    const { data, error: problem } = await client.auth.verifyOtp({ token_hash: token, type: "email" });
+    if (problem && (problem.status === 429 || (problem.status ?? 0) >= 500)) {
+      return failure(problem, "We couldn’t verify the link. Try again shortly.");
+    }
+    if (!data.session || !data.user?.email_confirmed_at) return error("That link has expired or was already used. Try the code from your email.");
+  } catch {
+    return error("We couldn’t verify the link. Try again shortly.");
+  }
+
+  cookieStore.set(signupTokenCookie, "", { path: signupCheckPath, maxAge: 0 });
+  cookieStore.set(signupEmailCookie, "", { path: signupCheckPath, maxAge: 0 });
   redirect(signupSuccessPath);
 }
 

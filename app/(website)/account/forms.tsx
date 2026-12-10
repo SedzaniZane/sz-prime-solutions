@@ -2,8 +2,11 @@
 
 import { useActionState, useEffect, useId, useState } from "react";
 import { useFormStatus } from "react-dom";
-import { sendPasswordReset, signIn, signInWithGoogle, signOut, signUp, updatePassword, verifySignupCode } from "./actions";
+import { sendPasswordReset, signIn, signInWithGoogle, signOut, signUp, updatePassword, verifySignupCode, resendSignupEmail, verifySignupLink } from "./actions";
 import { resetCooldownSeconds, resetRequestMessage } from "./reset-request";
+
+import { emailPattern, isAccountPassword, passwordRules } from "./credentials";
+import { defaultPhoneRegion, phoneRegions } from "./phone";
 
 type FormKind = "signin" | "signup" | "reset" | "google";
 const forms = {
@@ -43,7 +46,7 @@ function PasswordField({ label, name, isNew = false, description, invalid, onInp
       <div className="client-password-input">
         <input id={id} name={name} type={visible ? "text" : "password"}
           autoComplete={isNew ? "new-password" : "current-password"}
-          minLength={isNew ? 12 : undefined} aria-describedby={description} aria-invalid={invalid}
+          minLength={isNew ? 8 : undefined} aria-describedby={description} aria-invalid={invalid}
           spellCheck={false} autoCapitalize="none" required
           onInput={(event) => onInput?.(event.currentTarget.value)} />
         <button type="button" className="client-password-toggle" aria-controls={id}
@@ -65,18 +68,38 @@ function NewPasswordFields() {
   const matchId = useId();
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
-  const withinLimit = new TextEncoder().encode(password).length <= 72;
+  const validPassword = isAccountPassword(password);
   const matches = confirmation === password;
   return (
     <>
       <PasswordField label="New password" name="password" isNew description={rulesId}
-        invalid={password !== "" && (password.length < 12 || !withinLimit)} onInput={setPassword} />
-      <p id={rulesId} className="client-form-hint">Use at least 12 characters and no more than 72 bytes.</p>
+        invalid={password !== "" && !validPassword} onInput={setPassword} />
+      <p id={rulesId} className="client-form-hint">{passwordRules}</p>
       <PasswordField label="Confirm new password" name="confirmation" isNew description={matchId}
         invalid={confirmation !== "" && !matches} onInput={setConfirmation} />
       <p id={matchId} aria-live="polite" className={confirmation && !matches ? "site-form-error" : "client-form-hint"}>
         {confirmation ? (matches ? "Passwords match." : "Passwords don’t match.") : "Enter the same password again."}
       </p>
+    </>
+  );
+}
+
+function SignupPhoneFields() {
+  const [region, setRegion] = useState(defaultPhoneRegion);
+  return (
+    <>
+      <label>Country or region
+        <select name="phone_region" autoComplete="tel-country-code" value={region}
+          onChange={(event) => setRegion(event.target.value)}>
+          {phoneRegions.map((item) => (
+            <option key={item.region} value={item.region}>{item.name} ({item.diallingCode})</option>
+          ))}
+        </select>
+      </label>
+      <label>Cell phone number (optional)
+        <input name="mobile_phone" type="tel" autoComplete="tel-national" maxLength={40} />
+      </label>
+      <p className="client-form-hint">We use this number for service contact. Account verification is sent by email.</p>
     </>
   );
 }
@@ -90,12 +113,13 @@ export function AccountForm({ kind }: { kind: FormKind }) {
     <form action={action} className="site-form">
       {kind === "signup" && <label>Your name<input name="name" autoComplete="name" maxLength={100} required /></label>}
       {kind !== "reset" && kind !== "google" && (
-        <label>Email address<input name="email" type="email" autoComplete="username" maxLength={254} required /></label>
+        <label>Email address<input name="email" type="email" pattern={emailPattern} autoComplete="username" maxLength={254} required /></label>
       )}
       {kind === "signup" && (
-        <label>Confirm email address<input name="email_confirmation" type="email" autoComplete="off"
+        <label>Confirm email address<input name="email_confirmation" type="email" pattern={emailPattern} autoComplete="off"
           maxLength={254} required /></label>
       )}
+      {kind === "signup" && <SignupPhoneFields />}
       {kind === "signin" && (
         <PasswordField label="Password" name="password" />
       )}
@@ -108,20 +132,40 @@ export function AccountForm({ kind }: { kind: FormKind }) {
 }
 
 export function SignupCodeForm({ initialEmail }: { initialEmail: string }) {
-  const [message, action] = useActionState(verifySignupCode, null);
+  const [message, action, verifying] = useActionState(verifySignupCode, null);
+  const [resendMessage, resendAction, resending] = useActionState(resendSignupEmail, null);
   const [email, setEmail] = useState(initialEmail);
+  const [operation, setOperation] = useState<"verify" | "resend">("verify");
+  const feedback = operation === "resend" ? resendMessage : message;
 
   return (
     <form action={action} className="site-form">
       <label>Email address
-        <input name="email" type="email" autoComplete="email" maxLength={254}
+        <input name="email" type="email" pattern={emailPattern} autoComplete="email" maxLength={254}
           value={email} onChange={(event) => setEmail(event.target.value)} required />
       </label>
       <label>Verification code
         <input name="token" type="text" inputMode="numeric" autoComplete="one-time-code"
           pattern="[0-9]{6,10}" minLength={6} maxLength={10} required />
       </label>
-      <Submit label="Verify email" busy="Verifying email…" />
+      <button type="submit" className="site-button" disabled={verifying || resending} onClick={() => setOperation("verify")}>
+        {verifying ? "Verifying email…" : "Verify email"}
+      </button>
+      <button type="submit" className="site-button client-resend-email" formAction={resendAction} formNoValidate
+        disabled={resending || verifying} onClick={() => setOperation("resend")}>
+        {resending ? "Requesting email…" : "Resend confirmation email"}
+      </button>
+      {feedback && <p className={feedback.kind === "error" ? "site-form-error" : "client-form-hint"}
+        role={feedback.kind === "error" ? "alert" : "status"}>{feedback.text}</p>}
+    </form>
+  );
+}
+
+export function SignupLinkForm() {
+  const [message, action] = useActionState(verifySignupLink, null);
+  return (
+    <form action={action} className="site-form">
+      <Submit label="Confirm email address" busy="Confirming email…" />
       {message && <p className="site-form-error" role="alert">{message.text}</p>}
     </form>
   );
@@ -153,7 +197,7 @@ export function PasswordResetRequestForm({ initialRetryAt }: { initialRetryAt: n
   return (
     <form action={action} className="site-form">
       <label>Email address
-        <input name="email" type="email" autoComplete="username" maxLength={254}
+        <input name="email" type="email" pattern={emailPattern} autoComplete="username" maxLength={254}
           value={email} onChange={(event) => setEmail(event.target.value)} required />
       </label>
       <button className="site-button" type="submit" disabled={pending || seconds > 0}>{label}</button>
