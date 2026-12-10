@@ -8,7 +8,7 @@ export default function ClientSignup() {
   return (
     <div className="site-card client-auth">
       <h1>Create your client account</h1>
-      <p>Use an email address you can access. We’ll send you a confirmation link.</p>
+      <p>Use an email address you can access. We’ll send you a confirmation link. You can add contact details and email preferences after signing in.</p>
       <AccountForm kind="signup" />
       {clientGoogleEnabled() && <AccountForm kind="google" />}
       <p>Already registered? <Link href="/account">Sign in</Link></p>

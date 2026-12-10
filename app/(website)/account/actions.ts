@@ -63,6 +63,9 @@ export async function signUp(_previous: AuthMessage, form: FormData): Promise<Au
   const email = emailAddress(form);
   const password = newPassword(form);
   if (!name || name.length > 100 || !email) return error("Enter your name and a valid email address.");
+  if (email.toLowerCase() !== field(form, "email_confirmation").trim().toLowerCase()) {
+    return error("Enter the same email address in both fields.");
+  }
   if (!password) return error(passwordHint);
 
   try {

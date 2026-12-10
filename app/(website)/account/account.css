@@ -89,3 +89,64 @@
   width: 1.35rem;
   height: 1.35rem;
 }
+
+.client-profile {
+  max-width: 50rem;
+  margin-inline: auto;
+}
+
+.client-profile > a {
+  margin: 0 0 .75rem;
+}
+
+.client-profile-form {
+  width: 100%;
+}
+
+.client-profile-form fieldset {
+  display: grid;
+  min-width: 0;
+  gap: .75rem;
+  border: 1px solid #dfe7e9;
+  border-radius: .6rem;
+  padding: .75rem;
+}
+
+.client-profile-form legend {
+  padding-inline: .25rem;
+  font-weight: 700;
+}
+
+.client-profile-fields {
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.client-profile-form select {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #889ca3;
+  border-radius: .55rem;
+  padding: .6rem .75rem;
+  color: inherit;
+  background: white;
+  font: inherit;
+}
+
+.client-profile-form .client-profile-check {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  min-height: 44px;
+  padding-block: .4rem;
+}
+
+.client-profile-form input[type="checkbox"] {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+  margin: .12rem 0 0;
+  accent-color: #214654;
+}

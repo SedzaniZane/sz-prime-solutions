@@ -5,6 +5,7 @@ import { AccountForm, SignOutForm } from "./forms";
 import { clientAccountsEnabled, clientGoogleEnabled, clientSignupEnabled } from "./settings";
 
 const accountLinks = [
+  { href: "/account/profile", label: "Profile and preferences", description: "Manage your contact details, service address and email choices." },
   { href: "/account/invoices", label: "Invoices", description: "See invoices linked to your client account." },
   { href: "/contact", label: "Request a service", description: "Tell us what you need and prepare an enquiry." },
   { href: "/services", label: "Browse services", description: "Explore cleaning, moving, property and business services." },

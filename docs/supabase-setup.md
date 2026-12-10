@@ -50,3 +50,11 @@ The client portal reuses the project configured by the two public Supabase varia
 5. To link an existing customer, a database administrator must verify the account holder against the intended CRM record and insert the specific Auth user UUID and CRM customer UUID into `public.client_customer_links` using a trusted admin connection. Never auto-link by email. Review and remove a link before changing which customer record an account represents. Use a synthetic live-mode fixture solely in the isolated database to test what clients can see.
 
 The dashboard links to the existing website enquiry flow and shows the original totals of linked invoices. Clients can request an invoice copy by email. Staff PDFs, outstanding balances, payment records and internal customer notes stay in Operations.
+
+### Client profile and email choices
+
+Apply `202612100001_client_profiles.sql` after the client invoice migration and verify it in staging before opening the client portal. Registration keeps the name and verified email in Supabase Auth. After signing in, clients can store optional profile, contact and service-address details. Account profiles belong to the verified Auth user and are independent of staff-managed customer records and invoice links.
+
+The profile has separate unchecked email preferences for SZ Promos and birthday greetings. The birthday setting retains only month and day when enabled. Changes produce access-restricted events with the wording version and time. Review the published privacy wording and the electronic direct-marketing consent text before any mailing. Signup, login, invoice and other account emails stay independent of those choices.
+
+Birthday and promotional sends are planned. For a birthday sender, confirm staff use a separate opt-in from the staff directory and that client greetings use current consent and the verified email. Use Johannesburg dates, define the 29 February behaviour, and prevent duplicate sends when a job is retried. Keep mailing inactive until these behaviours and unsubscribe handling have been tested.

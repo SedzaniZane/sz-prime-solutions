@@ -85,6 +85,10 @@ export function AccountForm({ kind }: { kind: FormKind }) {
       {kind !== "reset" && kind !== "google" && (
         <label>Email address<input name="email" type="email" autoComplete="username" maxLength={254} required /></label>
       )}
+      {kind === "signup" && (
+        <label>Confirm email address<input name="email_confirmation" type="email" autoComplete="off"
+          maxLength={254} required /></label>
+      )}
       {kind === "signin" && (
         <PasswordField label="Password" name="password" />
       )}
