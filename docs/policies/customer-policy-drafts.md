@@ -25,9 +25,11 @@ Our staff capture enquiries received by email, phone, WhatsApp or referral. The 
 
 Please do not send passwords, authenticator codes, full card numbers or security codes in a service enquiry. Yoco hosts the payment form; the reviewed application stores payment amounts, methods, timestamps and references, rather than card credentials.
 
-Service staff and assigned providers should receive only the details needed for their task. Database/authentication services use Supabase; website hosting uses Vercel; encrypted backup automation uses GitHub. Email and WhatsApp are separate communication channels. Some processing takes place outside South Africa, including the currently configured EU database. Provider contracts, subprocessors and transfer safeguards require confirmation before publication.
+Service staff and assigned providers should receive only the details needed for their task. Database/authentication services use Supabase; website hosting uses Netlify; encrypted backup automation uses GitHub. Email and WhatsApp are separate communication channels. Some processing takes place outside South Africa, including the currently configured EU database. Provider contracts, subprocessors and transfer safeguards require confirmation before publication.
 
-We retain records for operational, accounting and dispute purposes, then review them for deletion or de-identification. Contact us to request access, correction, objection or deletion, subject to lawful recordkeeping needs. A deletion request does not automatically erase an accounting record. No automated deletion schedule is currently implemented. We do not treat a service enquiry as permission for unrelated marketing.
+We keep completed service records for up to five years after service closure where they are still needed for support or dispute resolution. Remove or de-identify unnecessary information sooner. Apply the statutory accounting and tax periods and honour documented holds where applicable. Contact us to request access, correction, objection or deletion, subject to lawful recordkeeping needs.
+
+The proposed client portal process sends a reminder after three years without a sign-in and allows 30 days for a response before account closure is considered. Follow the [retention schedule and account closure checks](../payment-operations-runbook.md#data-handling-and-retention-proposal). Activate the reminder and closure process before publishing it as a live service commitment. A service enquiry gives us the details we need to respond. Obtain a separate lawful basis for any unrelated marketing.
 
 Privacy complaints may also be directed to the Information Regulator: POPIAComplaints@inforegulator.org.za, 010 023 5200; current process: https://inforegulator.org.za/contact-us/.
 
@@ -37,7 +39,7 @@ Before this wording is placed on the website or supplied as contractual terms:
 
 1. The owner supplied the formal-notice address above. The owner confirmed Sedzani Ndouvhada as the privacy contact and the business email above. The issued Information Officer registration certificate was reviewed on 8 December 2026. Assess PAIA manual and reporting obligations; registration alone does not establish full compliance.
 2. Verify the provider/operator contracts and overseas processing arrangements. Do not describe all data as remaining in South Africa.
-3. The owner approved the two/five-business-day service targets above. Approve the retention schedule in the internal runbook.
+3. The owner approved the two/five-business-day service targets above. Assign the retention schedule to an owner and test the inactive-account reminder and closure process before activation.
 4. Review the wording against the actual booking channel and service. Online and direct-marketing cooling-off rules must be assessed for the relevant transaction; this is not a complete ecommerce terms document.
 5. Publish a version/date and provide the notice before collecting information. Link approved terms from the quote/booking flow and retain the version supplied to the customer. Do not infer consent merely from a staff checkbox.
 

@@ -19,8 +19,14 @@ export default function Privacy() {
       <p>Where account access is available, we use your contact and account information to verify access, send account emails and show your account records. Supabase provides authentication and may set session cookies to keep you signed in. You can remove these in your browser settings, which can sign you out.</p>
       <p>The website uses Netlify for hosting. When you follow an external link to WhatsApp, Google Maps, social media or a payment provider such as Yoco, that service handles your visit under its own privacy terms. Some technology providers may process information outside South Africa.</p>
 
-      <h2>Keeping information and exercising your rights</h2>
-      <p>We keep records for as long as needed to handle your enquiry or service, meet applicable legal and accounting requirements, or resolve disputes. You can ask for access, a correction or deletion, object where applicable, or withdraw consent where we rely on it. Some records may need to be kept by law.</p>
+      <h2>How long we keep information</h2>
+      <p>We keep information only for as long as we need it. We may keep records from a completed service for up to five years after the service closes where we still need them for support or to resolve a dispute. We remove or de-identify unnecessary information sooner. Accounting and tax records follow their applicable legal periods and records may be kept longer where a legal obligation or an open dispute requires it.</p>
+
+      <h2>Inactive client accounts</h2>
+      <p>We plan to email clients after three years without signing in, before reviewing their account for closure. The reminder will explain how to keep the account. Closing an account ends portal access. We may still need to retain invoices and other records for legal, accounting or dispute purposes.</p>
+
+      <h2>Your privacy rights</h2>
+      <p>You can ask for access, a correction or deletion, object where applicable, or withdraw consent where we rely on it.</p>
       <p>Contact our Information Officer, Sedzani Ndouvhada, at <a href={privacyEmail}>szprimesolutions@gmail.com</a>. The company’s address for formal notices is 1164 Zone 14, Letlhabile, Brits, North West, 0264.</p>
       <p>You can also submit a privacy complaint to the <a href="https://inforegulator.org.za/contact-us/">Information Regulator of South Africa</a>.</p>
     </article>

@@ -86,17 +86,21 @@ No real refund, bank transfer or provider configuration change was performed dur
 
 ## Data handling and retention proposal
 
-These are proposed review targets, not an active deletion job:
+This schedule is for owner-led review. The inactive-account reminder and closure steps are proposed and require a tested process before rollout.
 
 | Record | Proposed treatment | Review trigger |
 | --- | --- | --- |
 | Unconverted enquiries | Remove/de-identify unnecessary contact and free-text details after 12 months without activity, unless a documented purpose/hold remains | Monthly owner review |
+| Completed service records | Keep up to five years from service closure if needed for follow-up, support or disputes. Remove or de-identify earlier when the purpose ends. Apply the accounting schedule or a documented hold where it governs specific records. | Service closure and annual review |
+| Client portal account | Send a service email at three years without a successful client sign-in. Use account creation where a client has never signed in. Give 30 days to sign in or contact support before considering closure. | Monthly review once the reminder workflow is in place |
 | Access instructions and sensitive job notes | Remove door/access codes immediately after use; review other non-accounting notes after 90 days | Job close and monthly review |
 | Invoices, payments, refunds and supporting evidence | Restricted accounting record set; use current financial year plus seven completed financial years as a baseline, with accountant confirmation and longer holds where required | Annual financial close |
 | Marketing preferences | Keep minimal proof of permission/opt-out; no cross-unit marketing based solely on an enquiry | New campaign and objection |
 | Encrypted operational backups | Existing seven-day rolling recovery copy; not the statutory accounting archive | Backup/restore review |
 
 Company accounting retention and tax-return retention have different clocks. SARS describes five years from return submission in the ordinary filed-return case; open returns, audits/disputes and other duties can change the end date. Confirm the applicable longest period before deletion. Foreign electronic accounting storage needs accountant review of SARS authorisation requirements; the EU-hosted database and GitHub backups are not themselves proof of compliant accounting archiving. Maintain an accessible, protected company accounting archive in South Africa as required.
+
+Before closing an inactive portal account, confirm that the notice was sent, check for a subsequent sign-in or reply, and check for open jobs, balances, disputes and applicable holds. Escalate failed delivery for manual review. Verify that portal access can be removed independently of invoices and required records. Keep a minimal record of the notice and decision. Test these checks and repeat-run behaviour before enabling a scheduled process.
 
 For an access/correction/deletion request, verify identity proportionately, inventory live CRM rows, invoice snapshots, notes, emails, WhatsApp and exports, and document purpose/holds. Delete or de-identify only after approval of the exact record set; current customer foreign keys can cascade into operational history. Preserve legally required financial evidence under restricted access. Record a minimal suppression/deletion register; after restoring a backup, reapply approved deletions/restrictions before reopening access. Do not promise immediate erasure from all backups.
 
