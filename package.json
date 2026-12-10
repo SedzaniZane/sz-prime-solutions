@@ -13,7 +13,7 @@
     "@supabase/ssr": "^0.5.2",
     "@supabase/supabase-js": "^2.47.10",
     "libphonenumber-js": "1.13.18",
-    "next": "15.5.29",
+    "next": "16.5.1",
     "pdf-lib": "1.17.1",
     "qrcode": "1.5.4",
     "react": "^19.0.0",
