@@ -3,10 +3,10 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { PasswordResetRequestForm } from "../forms";
 import { activeResetDeadline, resetCooldownCookie } from "../reset-request";
-import { clientAccountsEnabled } from "../settings";
+import { clientRecoveryEnabled } from "../settings";
 
 export default async function ForgotPassword({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {
-  if (!clientAccountsEnabled()) redirect("/account");
+  if (!clientRecoveryEnabled()) redirect("/account");
   const initialRetryAt = activeResetDeadline((await cookies()).get(resetCooldownCookie)?.value);
   const { notice } = await searchParams;
   return (

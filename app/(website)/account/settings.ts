@@ -11,6 +11,9 @@ export function clientSignupEnabled() {
     process.env.NEXT_PUBLIC_SUPABASE_URL === stagingSupabaseUrl;
   return clientAccountsEnabled() && (process.env.CLIENT_SIGNUP_ENABLED === "true" || stagingSignup);
 }
+export const clientRecoveryEnabled = () => clientAccountsEnabled() &&
+  (clientSignupEnabled() || process.env.CLIENT_RECOVERY_ENABLED === "true");
+
 export const clientGoogleEnabled = () => clientAccountsEnabled() &&
   process.env.CLIENT_SIGNUP_ENABLED === "true" && process.env.CLIENT_GOOGLE_ENABLED === "true";
 

@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import { activeResetDeadline, isRecoveryToken, recoveryTokenCookie, resetCooldownCookie, resetCooldownSeconds, resetRequestMessage } from "./reset-request";
-import { clientAccountsEnabled, clientCallbackUrl, clientGoogleEnabled, clientSignupEnabled } from "./settings";
+import { clientAccountsEnabled, clientCallbackUrl, clientGoogleEnabled, clientRecoveryEnabled, clientSignupEnabled } from "./settings";
 
 import { signupCheckPath, signupEmailCookie, signupSuccessPath, signupTokenCookie } from "./signup-confirmation";
 import { isAccountEmail, isAccountPassword, passwordHint } from "./credentials";
@@ -185,7 +185,7 @@ export async function signInWithGoogle(_previous: AuthMessage, _form: FormData):
 }
 
 export async function sendPasswordReset(_previous: AuthMessage, form: FormData): Promise<AuthMessage> {
-  if (!clientAccountsEnabled()) return error(unavailable);
+  if (!clientRecoveryEnabled()) return error(unavailable);
   const email = emailAddress(form);
   if (!email) return error("Enter a valid email address.");
 

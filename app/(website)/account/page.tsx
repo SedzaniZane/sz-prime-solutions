@@ -2,7 +2,7 @@ import Link from "next/link";
 import { billingContact } from "@/lib/billing-contact";
 import { getVerifiedClient } from "./client-user";
 import { AccountForm, SignOutForm } from "./forms";
-import { clientAccountsEnabled, clientGoogleEnabled } from "./settings";
+import { clientAccountsEnabled, clientGoogleEnabled, clientRecoveryEnabled, clientSignupEnabled } from "./settings";
 
 const accountLinks = [
   { href: "/account/profile", label: "Profile and preferences", description: "Manage your contact details, service address and email choices." },
@@ -59,14 +59,16 @@ export default async function Account({ searchParams }: {
       {enabled ? (
         <>
           {notice === "invalid-link" && <p role="alert" className="site-form-error">
-            We couldn’t use that link. Try signing in, or request a fresh password reset link.
+            We couldn’t use that link. Try signing in or contact us for help.
           </p>}
           <p>Sign in to view your invoices and access SZ Prime services.</p>
           <AccountForm kind="signin" />
           {clientGoogleEnabled() && <AccountForm kind="google" />}
           <div className="client-account-links client-signin-options">
-            <Link className="client-create-account" href="/account/signup">Create account</Link>
-            <Link href="/account/forgot-password">Forgot your password?</Link>
+            {clientSignupEnabled() ? <Link className="client-create-account" href="/account/signup">Create account</Link> : (
+              <Link className="client-create-account" href="/contact">Request a quote</Link>
+            )}
+            {clientRecoveryEnabled() && <Link href="/account/forgot-password">Forgot your password?</Link>}
           </div>
         </>
       ) : (

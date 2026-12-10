@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SignupCodeForm, SignupLinkForm } from "../forms";
-import { clientAccountsEnabled } from "../settings";
+import { clientAccountsEnabled, clientRecoveryEnabled } from "../settings";
 import { signupEmailCookie, signupTokenCookie } from "../signup-confirmation";
 
 export default async function CheckSignupEmail({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {
@@ -26,7 +26,7 @@ export default async function CheckSignupEmail({ searchParams }: { searchParams:
       <div className="client-account-links">
         <Link href="/account/signup">Back to account creation</Link>
         <Link href="/account">Already confirmed? Sign in</Link>
-        <Link href="/account/forgot-password">Reset your password</Link>
+        {clientRecoveryEnabled() && <Link href="/account/forgot-password">Reset your password</Link>}
       </div>
     </div>
   );
