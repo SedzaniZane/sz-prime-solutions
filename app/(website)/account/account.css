@@ -172,3 +172,7 @@
   flex-direction: column;
   align-items: flex-start;
 }
+
+.client-verification-success {
+  margin-block: 1rem 1.5rem;
+}

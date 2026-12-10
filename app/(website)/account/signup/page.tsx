@@ -9,7 +9,7 @@ export default function ClientSignup() {
       <h1>Create your client account</h1>
       {signupEnabled ? (
         <>
-          <p>Use an email address you can access. We’ll send you a confirmation link. You can add contact details and email preferences after signing in.</p>
+          <p>Use an email address you can access. We’ll email you a confirmation link and code. You can add contact details and email preferences after signing in.</p>
           <AccountForm kind="signup" />
           {clientGoogleEnabled() && <AccountForm kind="google" />}
         </>

@@ -19,6 +19,8 @@ export default async function Account({ searchParams }: {
   const enabled = clientAccountsEnabled();
   const user = enabled ? (await (await createClient()).auth.getUser()).data.user : null;
 
+  const { notice } = await searchParams;
+
   if (user) {
     const fullName = user.user_metadata.full_name ?? user.user_metadata.name;
     const name = typeof fullName === "string" ? fullName.trim().slice(0, 100) : "";
@@ -31,6 +33,13 @@ export default async function Account({ searchParams }: {
           </div>
           <SignOutForm />
         </div>
+        {notice === "email-confirmed" && user.email_confirmed_at && (
+          <div className="site-card client-verification-success" role="status">
+            <h2>Thanks for confirming your email</h2>
+            <p>Your client account is ready. You can add your contact details and preferences whenever you’re ready.</p>
+            <Link href="/account/profile">Complete your profile</Link>
+          </div>
+        )}
         <div className="site-grid client-account-grid">
           {accountLinks.map(({ href, label, description }) => (
             <article className="site-card" key={label}>
@@ -43,7 +52,6 @@ export default async function Account({ searchParams }: {
     );
   }
 
-  const { notice } = await searchParams;
   return (
     <div className="site-card client-auth">
       <h1>Client sign in</h1>

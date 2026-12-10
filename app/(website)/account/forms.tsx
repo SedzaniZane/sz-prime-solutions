@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useId, useState } from "react";
 import { useFormStatus } from "react-dom";
-import { sendPasswordReset, signIn, signInWithGoogle, signOut, signUp, updatePassword } from "./actions";
+import { sendPasswordReset, signIn, signInWithGoogle, signOut, signUp, updatePassword, verifySignupCode } from "./actions";
 import { resetCooldownSeconds, resetRequestMessage } from "./reset-request";
 
 type FormKind = "signin" | "signup" | "reset" | "google";
@@ -103,6 +103,26 @@ export function AccountForm({ kind }: { kind: FormKind }) {
       <Submit label={label} busy={busy} showPersonIcon={kind === "signin"} />
       {message && <p role={message.kind === "error" ? "alert" : "status"}
         className={message.kind === "error" ? "site-form-error" : "client-form-hint"}>{message.text}</p>}
+    </form>
+  );
+}
+
+export function SignupCodeForm({ initialEmail }: { initialEmail: string }) {
+  const [message, action] = useActionState(verifySignupCode, null);
+  const [email, setEmail] = useState(initialEmail);
+
+  return (
+    <form action={action} className="site-form">
+      <label>Email address
+        <input name="email" type="email" autoComplete="email" maxLength={254}
+          value={email} onChange={(event) => setEmail(event.target.value)} required />
+      </label>
+      <label>Verification code
+        <input name="token" type="text" inputMode="numeric" autoComplete="one-time-code"
+          pattern="[0-9]{6,10}" minLength={6} maxLength={10} required />
+      </label>
+      <Submit label="Verify email" busy="Verifying email…" />
+      {message && <p className="site-form-error" role="alert">{message.text}</p>}
     </form>
   );
 }

@@ -3,12 +3,15 @@ import { createClient } from "@/utils/supabase/server";
 import { isRecoveryToken, recoveryTokenCookie } from "../reset-request";
 import { clientAccountsEnabled, clientCallbackUrl } from "../settings";
 
+import { signupCheckPath, signupEmailCookie, signupSuccessPath } from "../signup-confirmation";
+
 export async function GET(request: NextRequest) {
   const callback = clientCallbackUrl();
   const go = (path: string) => NextResponse.redirect(new URL(path, callback));
   if (!clientAccountsEnabled()) return go("/account");
 
-  const recovery = request.nextUrl.searchParams.get("intent") === "recovery";
+  const intent = request.nextUrl.searchParams.get("intent");
+  const recovery = intent === "recovery";
   const token = request.nextUrl.searchParams.get("token_hash");
   if (recovery && token !== null) {
     if (!isRecoveryToken(token)) return go("/account/forgot-password?notice=invalid-link");
@@ -26,17 +29,23 @@ export async function GET(request: NextRequest) {
     return response;
   }
 
+  const invalidLink = intent === "signup" ? `${signupCheckPath}?notice=invalid-link` : "/account?notice=invalid-link";
   const code = request.nextUrl.searchParams.get("code");
-  if (!code) return go("/account?notice=invalid-link");
+  if (!code) return go(invalidLink);
 
   try {
     const client = await createClient();
     const { data, error } = await client.auth.exchangeCodeForSession(code);
-    if (error || !data.user) return go("/account?notice=invalid-link");
+    if (error || !data.user) return go(invalidLink);
+    if (intent === "signup" && data.user.email_confirmed_at) {
+      const response = go(signupSuccessPath);
+      response.cookies.set(signupEmailCookie, "", { path: signupCheckPath, maxAge: 0 });
+      return response;
+    }
     return go(recovery
       ? "/account/reset-password"
       : "/account");
   } catch {
-    return go("/account?notice=invalid-link");
+    return go(invalidLink);
   }
 }

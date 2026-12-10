@@ -6,6 +6,8 @@ import { createClient } from "@/utils/supabase/server";
 import { activeResetDeadline, isRecoveryToken, recoveryTokenCookie, resetCooldownCookie, resetCooldownSeconds, resetRequestMessage } from "./reset-request";
 import { clientAccountsEnabled, clientCallbackUrl, clientGoogleEnabled, clientSignupEnabled } from "./settings";
 
+import { signupCheckPath, signupEmailCookie, signupSuccessPath } from "./signup-confirmation";
+
 type AuthMessage = { kind: "error" | "success"; text: string; retryAt?: number } | null;
 type AuthError = { status?: number; code?: string };
 
@@ -70,10 +72,12 @@ export async function signUp(_previous: AuthMessage, form: FormData): Promise<Au
 
   try {
     const client = await createClient();
+    const callback = new URL(clientCallbackUrl());
+    callback.searchParams.set("intent", "signup");
     const result = await client.auth.signUp({
       email,
       password,
-      options: { emailRedirectTo: clientCallbackUrl(), data: { full_name: name } },
+      options: { emailRedirectTo: callback.href, data: { full_name: name } },
     });
     if (result.error && !["user_already_exists", "email_exists"].includes(result.error.code ?? "")) {
       return failure(result.error, "We couldn’t start registration. Check your details or contact us for help.");
@@ -83,7 +87,34 @@ export async function signUp(_previous: AuthMessage, form: FormData): Promise<Au
     return error("Registration is temporarily unavailable. Try again shortly.");
   }
 
-  return { kind: "success", text: "If this address can be registered, you’ll receive a confirmation email. Open the link in the browser you used to sign up. If you already have an account, sign in or reset your password." };
+  (await cookies()).set(signupEmailCookie, email, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: signupCheckPath,
+    maxAge: 3600,
+  });
+  redirect(signupCheckPath);
+}
+
+export async function verifySignupCode(_previous: AuthMessage, form: FormData): Promise<AuthMessage> {
+  if (!clientAccountsEnabled()) return error(unavailable);
+
+  const email = emailAddress(form);
+  const token = field(form, "token").trim();
+  if (!email || !/^[0-9]{6,10}$/.test(token)) return error("Enter your email address and the code from your confirmation email.");
+
+  try {
+    const client = await createClient();
+    const { data, error: problem } = await client.auth.verifyOtp({ email, token, type: "email" });
+    if (problem) return failure(problem, "That code is invalid or has expired. Check your email and try again.");
+    if (!data.session || !data.user?.email_confirmed_at) return error("We couldn’t verify your email address.");
+  } catch {
+    return error("Email verification is temporarily unavailable. Try again shortly.");
+  }
+
+  (await cookies()).set(signupEmailCookie, "", { path: signupCheckPath, maxAge: 0 });
+  redirect(signupSuccessPath);
 }
 
 export async function signInWithGoogle(_previous: AuthMessage, _form: FormData): Promise<AuthMessage> {
