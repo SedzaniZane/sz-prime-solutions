@@ -280,3 +280,22 @@ html:has(.website) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bott
 }
 
 .site-privacy h2 { margin-top: 2rem; }
+
+.privacy-notice-dialog {
+  box-sizing: border-box;
+  width: min(52rem, calc(100% - 1rem));
+  max-height: calc(100dvh - 1rem);
+  border: 1px solid #dce7e9;
+  border-radius: .65rem;
+  background: #fff;
+  padding: .9rem;
+  color: #1b2630;
+  box-shadow: 0 1.5rem 4rem #17252a40;
+}
+
+.privacy-notice-dialog::backdrop { background: #17252a99; }
+.privacy-notice-bar { display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
+.website .privacy-notice-bar h2 { font-size: 1.2rem; margin: 0; }
+.privacy-notice-dialog button { min-height: 44px; padding: .35rem .75rem; cursor: pointer; }
+.website .privacy-notice-dialog > a { display: inline-flex; align-items: center; min-height: 44px; }
+.privacy-notice-dialog iframe { display: block; width: 100%; height: min(74dvh, 50rem); border: 1px solid #dce7e9; }

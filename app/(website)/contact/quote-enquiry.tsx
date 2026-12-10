@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import PrivacyNoticeLink from "../privacy-notice-link";
 
 import { useState } from "react";
 import { googleMapsCoordinates, googleMapsPin } from "@/lib/google-maps";
@@ -54,7 +54,7 @@ export default function QuoteEnquiry({ options, initial, email, whatsappUrl }: {
   return (
     <section className="site-card site-enquiry-card" aria-labelledby="prepare-enquiry" aria-describedby="enquiry-help">
       <h2 id="prepare-enquiry">Prepare your enquiry</h2>
-      <p id="enquiry-help">Tell us what you need. Review your message in WhatsApp or email before sending. <Link href="/privacy">How we use your information</Link></p>
+      <p id="enquiry-help">Tell us what you need. Review your message in WhatsApp or email before sending. <PrivacyNoticeLink>How we use your information</PrivacyNoticeLink></p>
       <div className="site-form site-enquiry-fields">
         <div className="site-enquiry-field">
           <label htmlFor="enquiry-service">Service</label>

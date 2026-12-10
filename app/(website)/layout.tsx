@@ -3,6 +3,7 @@ import Link from "next/link";
 import { billingContact } from "@/lib/billing-contact";
 import SiteNavigation, { MainNavigation } from "./site-navigation";
 import { serviceGroups } from "./services/catalog";
+import PrivacyNoticeLink from "./privacy-notice-link";
 import SocialLinks, { businessWhatsAppUrl } from "./social-links";
 import "./website.css";
 
@@ -32,7 +33,7 @@ export default function WebsiteLayout({ children }: { children: React.ReactNode 
           <h2>Company</h2>
           <Link href="/about">About</Link>
           <Link href="/careers">Careers</Link>
-          <Link href="/privacy">Privacy & cookies</Link>
+          <PrivacyNoticeLink>Privacy &amp; cookies</PrivacyNoticeLink>
         </nav>
         <nav aria-label="Help and access">
           <h2>Help & access</h2>
