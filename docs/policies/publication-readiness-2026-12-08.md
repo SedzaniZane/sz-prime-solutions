@@ -38,7 +38,7 @@ Budget decision: R0 recurring subscriptions. See [Netlify Free acceptance](../ne
 
 1. Information Officer registration certificate reviewed; assess PAIA manual/reporting requirements. Registration is not a blanket POPIA/PAIA compliance certificate.
 2. Resolve hosting plan eligibility and actual provider agreement/transfer evidence.
-3. Approve the retention schedule and operating ownership; the draft is not an implemented deletion job.
+3. Assign an owner to the [retention schedule](../payment-operations-runbook.md#data-handling-and-retention-proposal). Confirm the accounting and tax review dates and test the proposed inactive-account notice and closure checks before launch.
 4. Review applicable booking channels, customer-rights wording and policy delivery before collection/booking.
 5. Publish dated/versioned policies and retain the version supplied to each customer only after the above checks.
 
