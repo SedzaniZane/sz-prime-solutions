@@ -9,6 +9,7 @@ import { clientAccountsEnabled, clientCallbackUrl, clientGoogleEnabled, clientSi
 import { signupCheckPath, signupEmailCookie, signupSuccessPath, signupTokenCookie } from "./signup-confirmation";
 import { isAccountEmail, isAccountPassword, passwordHint } from "./credentials";
 import { accountPhone } from "./phone";
+import { sendClientWelcomeEmail } from "./welcome-email";
 
 type AuthMessage = { kind: "error" | "success"; text: string; retryAt?: number } | null;
 type AuthError = { status?: number; code?: string };
@@ -111,6 +112,7 @@ export async function verifySignupCode(_previous: AuthMessage, form: FormData): 
     const { data, error: problem } = await client.auth.verifyOtp({ email, token, type: "email" });
     if (problem) return failure(problem, "That code is invalid or has expired. Check your email and try again.");
     if (!data.session || !data.user?.email_confirmed_at) return error("We couldn’t verify your email address.");
+    await sendClientWelcomeEmail(data.user);
   } catch {
     return error("Email verification is temporarily unavailable. Try again shortly.");
   }
@@ -155,6 +157,7 @@ export async function verifySignupLink(_previous: AuthMessage, _form: FormData):
       return failure(problem, "We couldn’t verify the link. Try again shortly.");
     }
     if (!data.session || !data.user?.email_confirmed_at) return error("That link has expired or was already used. Try the code from your email.");
+    await sendClientWelcomeEmail(data.user);
   } catch {
     return error("We couldn’t verify the link. Try again shortly.");
   }

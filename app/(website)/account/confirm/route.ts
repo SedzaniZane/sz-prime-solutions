@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { isRecoveryToken, recoveryTokenCookie } from "../reset-request";
 import { clientAccountsEnabled, clientCallbackUrl } from "../settings";
+import { sendClientWelcomeEmail } from "../welcome-email";
 
 import { signupCheckPath, signupEmailCookie, signupSuccessPath, signupTokenCookie } from "../signup-confirmation";
 
@@ -52,6 +53,7 @@ export async function GET(request: NextRequest) {
     const { data, error } = await client.auth.exchangeCodeForSession(code);
     if (error || !data.user) return go(invalidLink);
     if (intent === "signup" && data.user.email_confirmed_at) {
+      await sendClientWelcomeEmail(data.user);
       const response = go(signupSuccessPath);
       response.cookies.set(signupEmailCookie, "", { path: signupCheckPath, maxAge: 0 });
       return response;
