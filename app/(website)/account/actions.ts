@@ -3,7 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
-import { activeResetDeadline, resetCooldownCookie, resetCooldownSeconds, resetRequestMessage } from "./reset-request";
+import { activeResetDeadline, isRecoveryToken, recoveryTokenCookie, resetCooldownCookie, resetCooldownSeconds, resetRequestMessage } from "./reset-request";
 import { clientAccountsEnabled, clientCallbackUrl, clientGoogleEnabled, clientSignupEnabled } from "./settings";
 
 type AuthMessage = { kind: "error" | "success"; text: string; retryAt?: number } | null;
@@ -139,15 +139,36 @@ export async function updatePassword(_previous: AuthMessage, form: FormData): Pr
   const password = newPassword(form);
   if (!password) return error(passwordHint);
 
+  const cookieStore = await cookies();
+  const recoveryToken = cookieStore.get(recoveryTokenCookie)?.value;
+  if (recoveryToken && !isRecoveryToken(recoveryToken)) {
+    redirect("/account/forgot-password?notice=invalid-link");
+  }
+
+  let rejected = false;
   try {
     const client = await createClient();
-    const { data: { user } } = await client.auth.getUser();
-    if (!user) return error("Your recovery session expired. Request a new password reset link.");
-    const result = await client.auth.updateUser({ password });
-    if (result.error) return failure(result.error, "We couldn’t update your password. Try a different password or request a new reset link.");
+    if (isRecoveryToken(recoveryToken)) {
+      const { data, error: problem } = await client.auth.verifyOtp({ token_hash: recoveryToken, type: "recovery" });
+      if (problem && ((problem.status ?? 0) >= 500 || problem.status === 429)) {
+        return failure(problem, "We couldn’t verify the reset link. Try again shortly.");
+      }
+      rejected = !data.session;
+      cookieStore.set(recoveryTokenCookie, "", { path: "/account/reset-password", maxAge: 0 });
+    } else {
+      const { data: { user } } = await client.auth.getUser();
+      rejected = !user;
+    }
+
+    if (!rejected) {
+      const result = await client.auth.updateUser({ password });
+      if (result.error) return failure(result.error, "We couldn’t update your password. Try a different password or request a new reset link.");
+    }
   } catch {
     return error("We couldn’t update your password. Try again shortly.");
   }
+
+  if (rejected) redirect("/account/forgot-password?notice=invalid-link");
   redirect("/account");
 }
 

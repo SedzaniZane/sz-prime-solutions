@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useId, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { sendPasswordReset, signIn, signInWithGoogle, signOut, signUp, updatePassword } from "./actions";
 import { resetCooldownSeconds, resetRequestMessage } from "./reset-request";
@@ -20,6 +20,60 @@ function Submit({ label, busy }: { label: string; busy: string }) {
   </button>;
 }
 
+function PasswordField({ label, name, isNew = false, description, invalid, onInput }: {
+  label: string;
+  name: string;
+  isNew?: boolean;
+  description?: string;
+  invalid?: boolean;
+  onInput?: (value: string) => void;
+}) {
+  const id = useId();
+  const [visible, setVisible] = useState(false);
+  return (
+    <div className="client-password-field">
+      <label htmlFor={id}>{label}</label>
+      <div className="client-password-input">
+        <input id={id} name={name} type={visible ? "text" : "password"}
+          autoComplete={isNew ? "new-password" : "current-password"}
+          minLength={isNew ? 12 : undefined} aria-describedby={description} aria-invalid={invalid}
+          spellCheck={false} autoCapitalize="none" required
+          onInput={(event) => onInput?.(event.currentTarget.value)} />
+        <button type="button" className="client-password-toggle" aria-controls={id}
+          aria-label={(visible ? "Hide " : "Show ") + label.toLowerCase()}
+          onClick={() => setVisible(!visible)}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+            <circle cx="12" cy="12" r="2.5" />
+            {visible && <path d="m3 3 18 18" />}
+          </svg>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function NewPasswordFields() {
+  const rulesId = useId();
+  const matchId = useId();
+  const [password, setPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
+  const withinLimit = new TextEncoder().encode(password).length <= 72;
+  const matches = confirmation === password;
+  return (
+    <>
+      <PasswordField label="New password" name="password" isNew description={rulesId}
+        invalid={password !== "" && (password.length < 12 || !withinLimit)} onInput={setPassword} />
+      <p id={rulesId} className="client-form-hint">Use at least 12 characters and no more than 72 bytes.</p>
+      <PasswordField label="Confirm new password" name="confirmation" isNew description={matchId}
+        invalid={confirmation !== "" && !matches} onInput={setConfirmation} />
+      <p id={matchId} aria-live="polite" className={confirmation && !matches ? "site-form-error" : "client-form-hint"}>
+        {confirmation ? (matches ? "Passwords match." : "Passwords don’t match.") : "Enter the same password again."}
+      </p>
+    </>
+  );
+}
+
 export function AccountForm({ kind }: { kind: FormKind }) {
   const { run, label, busy } = forms[kind];
   const [message, action] = useActionState(run, null);
@@ -32,15 +86,9 @@ export function AccountForm({ kind }: { kind: FormKind }) {
         <label>Email address<input name="email" type="email" autoComplete="username" maxLength={254} required /></label>
       )}
       {kind === "signin" && (
-        <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>
+        <PasswordField label="Password" name="password" />
       )}
-      {passwordChange && (
-        <>
-          <label>New password<input name="password" type="password" autoComplete="new-password" minLength={12} required /></label>
-          <label>Confirm password<input name="confirmation" type="password" autoComplete="new-password" minLength={12} required /></label>
-          <p className="client-form-hint">Use at least 12 characters.</p>
-        </>
-      )}
+      {passwordChange && <NewPasswordFields />}
       <Submit label={label} busy={busy} />
       {message && <p role={message.kind === "error" ? "alert" : "status"}
         className={message.kind === "error" ? "site-form-error" : "client-form-hint"}>{message.text}</p>}
