@@ -47,7 +47,7 @@ One customer relationship, multiple specialised service pathways under one SZ Pr
 - Customer-reviewed WhatsApp and email drafts for public enquiries
 - Yoco Checkout and signed webhooks for sandbox payment workflows
 
-Vercel is the legacy host. Inventory public redirects, staff links, Supabase callbacks and provider endpoints before retiring it. Make or n8n, the WhatsApp Business Platform and AI services are future integrations.
+Yoco returns to the production domain by default. Set the server-side `APP_URL` to the HTTPS preview origin for sandbox checkout acceptance. Vercel is the legacy host. Inventory public redirects, staff links, Supabase callbacks and provider endpoints before retiring it. Make or n8n, the WhatsApp Business Platform and AI services are future integrations.
 
 ## Productisation model
 1. Solve an internal SZ Prime problem.
