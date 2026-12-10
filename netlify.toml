@@ -1,0 +1,3 @@
+# The HTTPS origin is a public URL and may appear in the application bundle.
+[context.production.environment]
+  SECRETS_SCAN_OMIT_KEYS = "CLIENT_AUTH_ORIGIN"
