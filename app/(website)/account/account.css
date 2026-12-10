@@ -1,0 +1,194 @@
+.client-auth {
+  max-width: 33rem;
+  margin-inline: auto;
+}
+
+.client-account-heading,
+.client-account-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+}
+
+.client-account-heading {
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+
+.client-account-heading,
+.client-account-help {
+  margin-bottom: 1.25rem;
+}
+
+.client-account-help {
+  border-top: 1px solid #dfe7e9;
+  padding-top: 1rem;
+  margin-top: 1.5rem;
+}
+
+.client-account-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.client-account-grid h2,
+.client-invoices h2 {
+  font-size: 1.25rem;
+}
+
+.client-form-hint,
+.client-invoices p {
+  margin: 0;
+}
+
+.client-invoices {
+  display: grid;
+  gap: .75rem;
+  list-style: none;
+  padding: 0;
+}
+
+.client-invoices li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  overflow-wrap: anywhere;
+}
+
+.client-password-field {
+  display: grid;
+  gap: .35rem;
+}
+
+.client-password-input {
+  position: relative;
+}
+
+.client-password-input input {
+  padding-inline-end: 3.25rem;
+}
+
+.client-password-toggle {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: .25rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: #214654;
+  background: transparent;
+  border: 0;
+  border-radius: .4rem;
+  cursor: pointer;
+}
+
+.client-password-toggle svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.client-profile {
+  max-width: 50rem;
+  margin-inline: auto;
+}
+
+.client-profile > a {
+  margin: 0 0 .75rem;
+}
+
+.client-profile-form {
+  width: 100%;
+}
+
+.client-profile-form fieldset {
+  display: grid;
+  min-width: 0;
+  gap: .75rem;
+  border: 1px solid #dfe7e9;
+  border-radius: .6rem;
+  padding: .75rem;
+}
+
+.client-profile-form legend {
+  padding-inline: .25rem;
+  font-weight: 700;
+}
+
+.client-profile-fields {
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.client-profile-form select {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #889ca3;
+  border-radius: .55rem;
+  padding: .6rem .75rem;
+  color: inherit;
+  background: white;
+  font: inherit;
+}
+
+.client-profile-form .client-profile-check {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  min-height: 44px;
+  padding-block: .4rem;
+}
+
+.client-profile-form input[type="checkbox"] {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+  margin: .12rem 0 0;
+  accent-color: #214654;
+}
+
+.client-submit-icon {
+  flex: none;
+  margin-inline-end: .45rem;
+  vertical-align: middle;
+}
+
+.website a.client-create-account {
+  border: 1px solid #214654;
+  border-radius: .4rem;
+  padding: .45rem .8rem;
+  text-decoration: none;
+}
+
+.website a.client-create-account:hover {
+  background: #edf4f5;
+}
+
+.client-signin-options {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.client-verification-success {
+  margin-block: 1rem 1.5rem;
+}
+
+.client-auth .site-form select {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+.client-auth .site-form .client-resend-email {
+  background: transparent;
+  border: 1px solid currentColor;
+  color: #214654;
+}

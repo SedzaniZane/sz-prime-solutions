@@ -68,3 +68,6 @@
 
 .login-card button:disabled { opacity: .65; }
 .login-message { margin: 0; color: #9a3d3d; font-size: .9rem; }
+
+.login-client-link { border-top: 1px solid #dfe7e9; margin: 1.5rem 0 0; padding-top: 1rem; }
+.login-client-link a { color: #0f4c5c; font-weight: 700; }
