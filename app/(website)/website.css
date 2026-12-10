@@ -10,7 +10,7 @@
 .site-brand { display: flex; align-items: center; gap: .7rem; font-weight: 800; text-decoration: none; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: .25rem .6rem; }
 .site-header nav a { display: inline-flex; min-height: 44px; align-items: center; padding: .35rem .65rem; border-radius: .5rem; text-decoration: none; font-weight: 650; }
-.site-header nav a:hover, .site-account-link { background: #e7f0f1; }
+.site-header nav .site-account-link { background: #e7f0f1; }
 .site-hero { background: #0b3440; color: white; padding-block: clamp(2.5rem, 7vw, 5.5rem); }
 .website h1 { font-size: clamp(2.15rem, 6vw, 4.65rem); line-height: 1.09; max-width: 16ch; margin-bottom: 1rem; overflow-wrap: anywhere; }
 .website h2 { font-size: clamp(1.55rem, 3vw, 2.3rem); margin-bottom: 1.25rem; }
@@ -86,7 +86,7 @@
 
 .site-prose strong { overflow-wrap: anywhere; }
 
-/* Public homepage illustrations are pre-rendered WebP assets. */
+/* Public illustrations are pre-rendered WebP assets. */
 .site-hero {
   background: radial-gradient(ellipse at 79% 42%, #1c5b66 0%, transparent 53%),
     linear-gradient(125deg, #0a2630, #0c3e49);
@@ -157,8 +157,7 @@ html:has(.website) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bott
   max-width: 32rem;
   margin-inline: auto;
 }
-.site-dock a,
-.site-dock button {
+.site-dock a {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -175,9 +174,7 @@ html:has(.website) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bott
   overflow-wrap: anywhere;
   text-align: center;
 }
-.site-dock a:hover,
-.site-dock a[aria-current="page"] { background: #e7f0f1; }
-.site-dock button:disabled { color: #65757b; }
+.site-dock a:hover { background: #e7f0f1; }
 .site-dock a.site-dock-whatsapp { background: #e7f6ed; color: #095837; }
 .site-dock a.site-dock-whatsapp:hover { background: #d2efde; }
 .website .site-skip { z-index: 11; }
@@ -231,3 +228,55 @@ html:has(.website) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bott
 .site-location-actions button:disabled { cursor: wait; }
 .site-enquiry-field > p { margin: 0; font-size: .9rem; }
 .site-enquiry-field > [role="status"]:empty { display: none; }
+
+.site-header nav a:hover,
+.site-header nav a[aria-current],
+.site-header nav .site-account-link[aria-current],
+.site-dock a[aria-current] {
+  background: #d8ebed;
+  text-decoration: underline;
+}
+
+.site-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem .7rem;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  list-style: none;
+  font-size: .9rem;
+}
+
+.site-breadcrumbs li + li::before {
+  content: "/";
+  margin-right: .7rem;
+  color: #556971;
+}
+
+.site-breadcrumbs li[aria-current] { font-weight: 700; }
+.site-category[id] { scroll-margin-top: 1rem; }
+.site-audiences { background: #e7f0f1; }
+.site-audiences a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.site-section-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem clamp(1.5rem, 5vw, 3.25rem);
+}
+
+.site-section-intro .site-category-art { margin-bottom: 0; height: 11rem; }
+.site-section-intro .site-category-art img { width: min(100%, 10.5rem); }
+.site-about-art { background: #e5eff0; border-radius: .85rem; }
+.site-about-art img { display: block; width: 100%; height: auto; }
+.website .site-footer nav h2 { font-size: 1.05rem; margin: 0 0 .3rem; }
+.website .site-card h2 { font-size: clamp(1.25rem, 2.5vw, 1.6rem); }
+@media (max-width: 640px) {
+  .site-section-intro { grid-template-columns: minmax(0, 1fr); }
+  .site-about-art { max-width: 20rem; }
+}
+@media (max-width: 520px) {
+  .site-header nav .site-account-link { grid-column: 1 / -1; }
+}
+
+.site-privacy h2 { margin-top: 2rem; }

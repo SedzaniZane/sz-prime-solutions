@@ -2,14 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { billingContact } from "@/lib/billing-contact";
 import { businessWhatsAppUrl } from "./social-links";
+import { GroupCards } from "./services/group-cards";
 
 export const metadata = { alternates: { canonical: "/" } };
-
-const categories = [
-  { id: "home", name: "Home & moving", detail: "Cleaning, move-in and move-out support, and accommodation enquiries." },
-  { id: "property", name: "Property & facilities", detail: "Facilities support and help finding a service provider." },
-  { id: "business", name: "Business & technology", detail: "Websites, automation and practical support for small businesses." },
-];
 
 export default function Home() {
   const { email } = billingContact();
@@ -21,12 +16,10 @@ export default function Home() {
           <div className="site-hero-copy">
             <p className="site-kicker">Based in Pretoria</p>
             <h1>Practical help for your home and business</h1>
-            <p className="site-lead">Need a clean before you move, help with a property, or support for your business? Tell us what you need and we’ll confirm what we can arrange.</p>
+            <p className="site-lead">SZ Prime Solutions is a Pretoria-based company that coordinates cleaning, moves, property support and business services. Start with one enquiry and we’ll help you work out what can be arranged.</p>
             <div className="site-actions">
-              <a className="site-button" href={businessWhatsAppUrl}>
-                Enquire on WhatsApp
-              </a>
-              <Link className="site-button site-secondary" href="/contact">Prepare an enquiry</Link>
+              <Link className="site-button" href="/services">Explore services</Link>
+              <Link className="site-button site-secondary" href="/contact">Get a quote</Link>
             </div>
           </div>
           <div className="site-hero-art">
@@ -43,17 +36,17 @@ export default function Home() {
       </section>
       <section className="site-wrap site-section" aria-labelledby="services-heading">
         <h2 id="services-heading">How we can help</h2>
-        <div className="site-grid">
-          {categories.map(({ id, name, detail }) => (
-            <article className={`site-card site-category site-category-${id}`} key={id}>
-              <div className="site-category-art">
-                <Image src={`/brand/service-art/${id}.webp`} width={300} height={300} alt="" unoptimized />
-              </div>
-              <h3>{name}</h3>
-              <p>{detail}</p>
-              <Link href={`/services#${id}`}>Explore {name.toLowerCase()}</Link>
-            </article>
-          ))}
+        <GroupCards />
+      </section>
+      <section className="site-audiences" aria-labelledby="audience-heading">
+        <div className="site-wrap site-section">
+          <h2 id="audience-heading">Who we help</h2>
+          <div className="site-grid">
+            <div><h3>Households and renters</h3><p>Tenants, students and young professionals looking for cleaning, moving or accommodation support.</p></div>
+            <div><h3>Property clients</h3><p>Landlords, property managers and offices that need help preparing or maintaining spaces.</p></div>
+            <div><h3>Small businesses</h3><p>Owners who need a website, clearer processes, or tools to automate repeat work.</p></div>
+          </div>
+          <Link href="/about">Read our story</Link>
         </div>
       </section>
       <section className="site-wrap site-section site-process" id="how-it-works">

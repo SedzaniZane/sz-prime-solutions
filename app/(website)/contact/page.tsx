@@ -1,3 +1,4 @@
+import Breadcrumbs from "../breadcrumbs";
 import Link from "next/link";
 import { billingContact } from "@/lib/billing-contact";
 import { services } from "../services/catalog";
@@ -18,6 +19,7 @@ export default async function ContactPage({ searchParams }: {
 
   return (
     <div className="site-wrap site-page">
+      <Breadcrumbs current="Contact" />
       <h1>Get a quote</h1>
       <p className="site-lead">Tell us what you need and where. We’ll check availability and discuss the next steps.</p>
       <div className="site-contact-grid">

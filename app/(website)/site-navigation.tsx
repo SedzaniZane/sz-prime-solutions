@@ -2,82 +2,65 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { services as serviceCatalog } from "./services/catalog";
 import { whatsappIcon } from "@/lib/contact-icons";
 
-const home = { href: "/", label: "Home" };
-const services = { href: "/services", label: "Services" };
-const pages = [
-  home,
-  services,
-  { href: "/contact", label: "Contact" },
+const primaryLinks = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
-  { href: "/careers", label: "Careers" },
-  { href: "/privacy", label: "Privacy policy" },
+  { href: "/contact", label: "Contact" },
+  { href: "/account/access", label: "Sign up or log in" },
 ];
 
-const servicePages = serviceCatalog.map(({ slug, name }) => ({ href: `/services/${slug}`, label: name }));
+function linkState(pathname: string, href: string) {
+  if (pathname === href) return "page";
+  const section = href === "/account/access" ? "/account" : href;
+  if (section !== "/" && (pathname === section || pathname.startsWith(`${section}/`))) return "location";
+}
 
-const icons = {
-  home: "M3 10.5 12 3l9 7.5M5.5 9v11h4.25v-6h4.5v6h4.25V9",
-  back: "M20 12H4m7-7-7 7 7 7",
-  next: "M4 12h16m-7-7 7 7-7 7",
-  whatsapp: whatsappIcon,
-};
-
-function Icon({ name }: { name: keyof typeof icons }) {
+export function MainNavigation() {
+  const pathname = usePathname();
   return (
-    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"
-      stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d={icons[name]} />
-    </svg>
+    <nav aria-label="Main navigation">
+      {primaryLinks.map(({ href, label }) => (
+        <Link key={href} href={href} aria-current={linkState(pathname, href)}
+          className={href === "/account/access" ? "site-account-link" : undefined}>
+          {label}
+        </Link>
+      ))}
+    </nav>
   );
 }
 
-function PageStep({ direction, page }: {
-  direction: "back" | "next";
-  page: (typeof pages)[number] | undefined;
-}) {
-  const label = direction === "back" ? "Back" : "Next";
-  if (!page) {
-    return (
-      <button type="button" disabled>
-        <Icon name={direction} />
-        <span>{label}</span>
-      </button>
-    );
-  }
+const dockLinks = [
+  { href: "/", label: "Home", icon: "M3 10.5 12 3l9 7.5M5.5 9v11h4.25v-6h4.5v6h4.25V9" },
+  { href: "/services", label: "Services", icon: "M4 7h16M4 12h16M4 17h16" },
+  { href: "/account/access", label: "Account", icon: "M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" },
+];
 
+function Icon({ path }: { path: string }) {
   return (
-    <Link href={page.href} rel={direction === "back" ? "prev" : "next"}
-      aria-label={`${label}: ${page.label}`} title={page.label}>
-      <Icon name={direction} />
-      <span>{label}</span>
-    </Link>
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d={path} />
+    </svg>
   );
 }
 
 export default function SiteNavigation({ whatsappUrl }: { whatsappUrl: string | null }) {
   const pathname = usePathname();
-  const index = pages.findIndex(({ href }) => href === pathname);
-  const serviceIndex = servicePages.findIndex(({ href }) => href === pathname);
-  const previous = serviceIndex >= 0 ? servicePages[serviceIndex - 1] ?? services
-    : index < 0 ? home : pages[index - 1];
-  const next = serviceIndex >= 0 ? servicePages[serviceIndex + 1] ?? services
-    : index < 0 ? services : pages[index + 1];
-
   return (
-    <nav className="site-dock" aria-label="Page navigation">
+    <nav className="site-dock" aria-label="Quick links">
       <div className="site-dock-inner">
-        <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>
-          <Icon name="home" />
-          <span>Home</span>
-        </Link>
-        <PageStep direction="back" page={previous} />
-        <PageStep direction="next" page={next} />
+        {dockLinks.map(({ href, label, icon }) => (
+          <Link key={href} href={href} aria-current={linkState(pathname, href)}>
+            <Icon path={icon} />
+            <span>{label}</span>
+          </Link>
+        ))}
         {whatsappUrl && (
           <a className="site-dock-whatsapp" href={whatsappUrl} aria-label="WhatsApp SZ Prime Solutions">
-            <Icon name="whatsapp" />
+            <Icon path={whatsappIcon} />
             <span>WhatsApp</span>
           </a>
         )}

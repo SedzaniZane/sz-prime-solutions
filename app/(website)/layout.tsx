@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { billingContact } from "@/lib/billing-contact";
-import SiteNavigation from "./site-navigation";
+import SiteNavigation, { MainNavigation } from "./site-navigation";
+import { serviceGroups } from "./services/catalog";
 import SocialLinks, { businessWhatsAppUrl } from "./social-links";
 import "./website.css";
 
@@ -17,25 +18,27 @@ export default function WebsiteLayout({ children }: { children: React.ReactNode 
             <Image src="/brand/sz-shield.webp" width={36} height={39} alt="" />
             <span>SZ Prime Solutions</span>
           </Link>
-          <nav aria-label="Main navigation">
-            <Link href="/services">Services</Link>
-            <Link href="/#how-it-works">How it works</Link>
-            <Link href="/contact">Contact</Link>
-            <Link className="site-account-link" href="/account">Client account</Link>
-          </nav>
+          <MainNavigation />
         </div>
       </header>
       <main id="main-content" tabIndex={-1}>{children}</main>
       <footer className="site-wrap site-footer">
         <div><strong>SZ Prime Solutions (Pty) Ltd</strong><p>Based in Pretoria, South Africa</p></div>
+        <nav aria-label="Service areas">
+          <h2>Services</h2>
+          {serviceGroups.map(({ slug, title }) => <Link key={slug} href={`/services/${slug}`}>{title}</Link>)}
+        </nav>
         <nav aria-label="Company links">
+          <h2>Company</h2>
           <Link href="/about">About</Link>
           <Link href="/careers">Careers</Link>
-          <Link href="/privacy">Privacy policy</Link>
+          <Link href="/privacy">Privacy & cookies</Link>
         </nav>
         <nav aria-label="Help and access">
+          <h2>Help & access</h2>
+          <Link href="/#how-it-works">How it works</Link>
           <a href={`mailto:${email}`}>Email us</a>
-          <Link href="/login">Staff sign in</Link>
+          <Link href="/account/access">Account options</Link>
         </nav>
         <SocialLinks />
       </footer>
