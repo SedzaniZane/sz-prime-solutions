@@ -53,11 +53,15 @@ export async function GET() {
   page.drawImage(shield, { x: left, y: 731, width: 43, height: 47 });
   page.drawText("SZ PRIME SOLUTIONS (PTY) LTD", { x: 110, y: 765, font: bold, size: 11, color: accent });
   page.drawText("Privacy & cookies notice", { x: 110, y: 739, font: bold, size: 24, color: ink });
-  page.drawText("South African Constitution, section 14 | Protection of Personal Information Act (POPIA)", {
+  page.drawText("Constitution of the Republic of South Africa, 1996 | Section 14: Privacy", {
     x: left, y: 706, font: regular, size: 10, color: muted,
   });
 
-  let y = 677;
+  page.drawText("POPIA is the Protection of Personal Information Act 4 of 2013. See page 2 for section titles.", {
+    x: left, y: 690, font: regular, size: 9.5, color: muted,
+  });
+
+  let y = 671;
   for (const { title, law, text } of sections) {
     page.drawLine({ start: { x: left, y: y + 11 }, end: { x: right, y: y + 11 }, color: rule, thickness: 0.6 });
     page.drawText(title, { x: left, y: y - 10, font: bold, size: 13, color: ink });
@@ -73,6 +77,61 @@ export async function GET() {
   page.drawText("Sedzani Ndouvhada | szprimesolutions@gmail.com", { x: left + 13, y: 114, font: regular, size: 10, color: ink });
   page.drawText("Formal notices | 1164 Zone 14, Letlhabile, Brits, North West, 0264", { x: left + 13, y: 98, font: regular, size: 10, color: ink });
   page.drawText("Information Regulator | POPIAComplaints@inforegulator.org.za | 010 023 5200", { x: left + 13, y: 82, font: regular, size: 10, color: ink });
+
+  const references = pdf.addPage([595.28, 841.89]);
+  references.drawRectangle({ x: left, y: 800, width: right - left, height: 3, color: accent });
+  references.drawImage(shield, { x: left, y: 731, width: 43, height: 47 });
+  references.drawText("SZ PRIME SOLUTIONS (PTY) LTD", { x: 110, y: 765, font: bold, size: 11, color: accent });
+  references.drawText("Statutory section titles", { x: 110, y: 739, font: bold, size: 24, color: ink });
+
+  const acts = [
+    {
+      name: "Constitution of the Republic of South Africa, 1996",
+      entries: ["Section 14 | Privacy"],
+    },
+    {
+      name: "Protection of Personal Information Act 4 of 2013",
+      entries: [
+        "Section 10 | Minimality",
+        "Section 11 | Consent, justification and objection",
+        "Section 13 | Collection for specific purpose",
+        "Section 14 | Retention and restriction of records",
+        "Section 18 | Notification to data subject when collecting personal information",
+        "Section 19 | Security measures on integrity and confidentiality of personal information",
+        "Section 20 | Information processed by operator or person acting under authority",
+        "Section 21 | Security measures regarding information processed by operator",
+        "Section 22 | Notification of security compromises",
+        "Section 23 | Access to personal information",
+        "Section 24 | Correction of personal information",
+        "Section 69 | Direct marketing by means of unsolicited electronic communications",
+        "Section 72 | Transfers of personal information outside Republic",
+        "Section 74 | Complaints",
+      ],
+    },
+    {
+      name: "Companies Act 71 of 2008",
+      entries: ["Section 24 | Form and standards for company records"],
+    },
+    {
+      name: "Tax Administration Act 28 of 2011",
+      entries: ["Section 29 | Duty to keep records"],
+    },
+  ];
+
+  let referenceY = 704;
+  for (const { name, entries } of acts) {
+    references.drawText(name, { x: left, y: referenceY, font: bold, size: 12, color: accent });
+    referenceY -= 22;
+    for (const entry of entries) {
+      references.drawText(entry, { x: left, y: referenceY, font: regular, size: 10.25, color: ink });
+      referenceY -= 18;
+    }
+    referenceY -= 12;
+  }
+
+  for (const [index, sheet] of pdf.getPages().entries()) {
+    sheet.drawText(`${index + 1} / 2`, { x: right - 20, y: 29, font: regular, size: 9, color: muted });
+  }
 
   return new Response(new Uint8Array(await pdf.save()), {
     headers: {
