@@ -1,12 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { billingContact } from "@/lib/billing-contact";
+import { getVerifiedClient } from "./account/client-user";
 import SiteNavigation from "./site-navigation";
 import SocialLinks, { businessWhatsAppUrl } from "./social-links";
 import "./website.css";
 
-export default function WebsiteLayout({ children }: { children: React.ReactNode }) {
+export default async function WebsiteLayout({ children }: { children: React.ReactNode }) {
   const { email } = billingContact();
+  const user = await getVerifiedClient();
+  const name = user?.user_metadata.full_name ?? user?.user_metadata.name;
+  const firstName = typeof name === "string" ? name.trim().split(/\s+/)[0].slice(0, 32) : "";
 
   return (
     <div className="website">
@@ -21,7 +25,7 @@ export default function WebsiteLayout({ children }: { children: React.ReactNode 
             <Link href="/services">Services</Link>
             <Link href="/#how-it-works">How it works</Link>
             <Link href="/contact">Contact</Link>
-            <Link className="site-account-link" href="/account">Client account</Link>
+            <Link className="site-account-link" href="/account">{user ? (firstName ? `My account · ${firstName}` : "My account") : "Client account"}</Link>
           </nav>
         </div>
       </header>

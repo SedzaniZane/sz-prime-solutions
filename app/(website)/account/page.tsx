@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { billingContact } from "@/lib/billing-contact";
-import { createClient } from "@/utils/supabase/server";
+import { getVerifiedClient } from "./client-user";
 import { AccountForm, SignOutForm } from "./forms";
 import { clientAccountsEnabled, clientGoogleEnabled } from "./settings";
 
 const accountLinks = [
   { href: "/account/profile", label: "Profile and preferences", description: "Manage your contact details, service address and email choices." },
   { href: "/account/invoices", label: "Invoices", description: "See invoices linked to your client account." },
-  { href: "/contact", label: "Request a service", description: "Tell us what you need and prepare an enquiry." },
+  { href: "/account/requests#request-quote", label: "Request a quote", description: "Send the team your service details and see your requests." },
+  { href: "/account/requests", label: "My requests", description: "Check the status and reference of each quote request you submitted." },
   { href: "/services", label: "Browse services", description: "Explore cleaning, moving, property and business services." },
   { href: "/contact", label: "Get support", description: "Ask about an existing request, quote or payment." },
 ];
@@ -17,7 +18,7 @@ export default async function Account({ searchParams }: {
 }) {
   const { email } = billingContact();
   const enabled = clientAccountsEnabled();
-  const user = enabled ? (await (await createClient()).auth.getUser()).data.user : null;
+  const user = await getVerifiedClient();
 
   const { notice } = await searchParams;
 
