@@ -2,8 +2,16 @@ import "server-only";
 import { siteOrigin } from "@/lib/site-url";
 
 export const clientAccountsEnabled = () => process.env.CLIENT_ACCOUNTS_ENABLED === "true";
-export const clientSignupEnabled = () => clientAccountsEnabled() && process.env.CLIENT_SIGNUP_ENABLED === "true";
-export const clientGoogleEnabled = () => clientSignupEnabled() && process.env.CLIENT_GOOGLE_ENABLED === "true";
+const stagingSignupOrigin = "https://deploy-preview-36--sz-prime-solutions-sd53.netlify.app";
+const stagingSupabaseUrl = "https://fdizqujzxkhwgyebsgcb.supabase.co";
+
+export function clientSignupEnabled() {
+  const stagingSignup = process.env.CLIENT_AUTH_ORIGIN === stagingSignupOrigin &&
+    process.env.NEXT_PUBLIC_SUPABASE_URL === stagingSupabaseUrl;
+  return clientAccountsEnabled() && (process.env.CLIENT_SIGNUP_ENABLED === "true" || stagingSignup);
+}
+export const clientGoogleEnabled = () => clientAccountsEnabled() &&
+  process.env.CLIENT_SIGNUP_ENABLED === "true" && process.env.CLIENT_GOOGLE_ENABLED === "true";
 
 const clientPreviewOrigin = /^https:\/\/deploy-preview-\d+--sz-prime-solutions-sd53\.netlify\.app$/;
 
