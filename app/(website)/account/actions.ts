@@ -1,10 +1,12 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
+import { activeResetDeadline, resetCooldownCookie, resetCooldownSeconds, resetRequestMessage } from "./reset-request";
 import { clientAccountsEnabled, clientCallbackUrl, clientGoogleEnabled, clientSignupEnabled } from "./settings";
 
-type AuthMessage = { kind: "error" | "success"; text: string } | null;
+type AuthMessage = { kind: "error" | "success"; text: string; retryAt?: number } | null;
 type AuthError = { status?: number; code?: string };
 
 const unavailable = "Client sign-in is currently unavailable. Please contact us for help.";
@@ -103,6 +105,12 @@ export async function sendPasswordReset(_previous: AuthMessage, form: FormData):
   const email = emailAddress(form);
   if (!email) return error("Enter a valid email address.");
 
+  const cookieStore = await cookies();
+  const existingDeadline = activeResetDeadline(cookieStore.get(resetCooldownCookie)?.value);
+  if (existingDeadline) {
+    return { kind: "success", text: resetRequestMessage, retryAt: existingDeadline };
+  }
+
   try {
     const client = await createClient();
     const callback = new URL(clientCallbackUrl());
@@ -115,7 +123,15 @@ export async function sendPasswordReset(_previous: AuthMessage, form: FormData):
     return error("Password recovery is temporarily unavailable. Try again shortly.");
   }
 
-  return { kind: "success", text: "If this address has an account, you’ll receive a reset link. Open it in the same browser you used to request it." };
+  const retryAt = Date.now() + resetCooldownSeconds * 1000;
+  cookieStore.set(resetCooldownCookie, String(retryAt), {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/account/forgot-password",
+    maxAge: resetCooldownSeconds,
+  });
+  return { kind: "success", text: resetRequestMessage, retryAt };
 }
 
 export async function updatePassword(_previous: AuthMessage, form: FormData): Promise<AuthMessage> {
