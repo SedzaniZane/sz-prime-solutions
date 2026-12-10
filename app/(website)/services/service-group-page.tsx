@@ -1,28 +1,12 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import Breadcrumbs from "../../breadcrumbs";
-import { serviceGroups } from "../catalog";
-import { ServiceEnquiry } from "../enquiry";
-import { GroupArtwork } from "../group-cards";
+import Breadcrumbs from "../breadcrumbs";
+import { type ServiceGroup } from "./catalog";
+import { ServiceEnquiry } from "./enquiry";
+import { GroupArtwork } from "./group-cards";
 
 const ancestors = [{ href: "/services", label: "Services" }];
-type PageProps = { params: Promise<{ group: string }> };
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return serviceGroups.map(({ slug }) => ({ group: slug }));
-}
-
-async function requireGroup(params: PageProps["params"]) {
-  const { group: slug } = await params;
-  const group = serviceGroups.find((item) => item.slug === slug);
-  if (!group) notFound();
-  return group;
-}
-
-export async function generateMetadata({ params }: PageProps) {
-  const group = await requireGroup(params);
+export function groupMetadata(group: ServiceGroup) {
   return {
     title: `${group.title} | SZ Prime Solutions`,
     description: group.summary,
@@ -30,8 +14,7 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default async function ServiceGroupPage({ params }: PageProps) {
-  const group = await requireGroup(params);
+export default function ServiceGroupPage({ group }: { group: ServiceGroup }) {
   return (
     <div className="site-wrap site-page">
       <Breadcrumbs items={ancestors} current={group.title} />
