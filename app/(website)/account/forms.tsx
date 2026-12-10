@@ -13,9 +13,16 @@ const forms = {
   google: { run: signInWithGoogle, label: "Continue with Google", busy: "Opening Google…" },
 };
 
-function Submit({ label, busy }: { label: string; busy: string }) {
+function Submit({ label, busy, showPersonIcon = false }: { label: string; busy: string; showPersonIcon?: boolean }) {
   const { pending } = useFormStatus();
   return <button className="site-button" type="submit" disabled={pending} aria-live="polite">
+    {showPersonIcon && (
+      <svg className="client-submit-icon" aria-hidden="true" focusable="false" width="20" height="20"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+        <circle cx="12" cy="7" r="3.5" />
+        <path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1" />
+      </svg>
+    )}
     {pending ? busy : label}
   </button>;
 }
@@ -93,7 +100,7 @@ export function AccountForm({ kind }: { kind: FormKind }) {
         <PasswordField label="Password" name="password" />
       )}
       {passwordChange && <NewPasswordFields />}
-      <Submit label={label} busy={busy} />
+      <Submit label={label} busy={busy} showPersonIcon={kind === "signin"} />
       {message && <p role={message.kind === "error" ? "alert" : "status"}
         className={message.kind === "error" ? "site-form-error" : "client-form-hint"}>{message.text}</p>}
     </form>

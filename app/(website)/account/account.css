@@ -150,3 +150,25 @@
   margin: .12rem 0 0;
   accent-color: #214654;
 }
+
+.client-submit-icon {
+  flex: none;
+  margin-inline-end: .45rem;
+  vertical-align: middle;
+}
+
+.website a.client-create-account {
+  border: 1px solid #214654;
+  border-radius: .4rem;
+  padding: .45rem .8rem;
+  text-decoration: none;
+}
+
+.website a.client-create-account:hover {
+  background: #edf4f5;
+}
+
+.client-signin-options {
+  flex-direction: column;
+  align-items: flex-start;
+}
