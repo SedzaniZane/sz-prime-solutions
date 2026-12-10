@@ -22,9 +22,11 @@ Never expose the service role key in client code, screenshots, commits or `NEXT_
 
 ## Database initialization
 
-Run `supabase/schema.sql` in the Supabase SQL Editor.
+For a new environment, run the versioned SQL files in `supabase/migrations/` in order. The regression suite starts with only a minimal Auth fixture and then replays the full chain. Run `npm test` or `node --test tests/migration-replay.test.cjs` to check replay and snapshot restore with synthetic data.
 
-Before production use, apply Row Level Security policies and staff authentication.
+Production records `atomic_request_update` as version `20261208092741`. The matching repository file was previously numbered `202612080001`; only the filename changed. Staging recorded migrations under a separate timestamp series. Compare the target's applied history and SQL before using CLI migration commands against it.
+
+The synthetic PGlite restore validates the local data snapshot. Production recovery also needs an encrypted backup, a separate restore target and a recorded recovery test that covers database and stored objects.
 
 ## Immediate validation
 

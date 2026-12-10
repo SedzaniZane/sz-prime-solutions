@@ -6,7 +6,7 @@ One customer relationship, multiple specialised service pathways under one SZ Pr
 ## Experience layer
 - WhatsApp Business
 - Public website
-- Future customer portal
+- Client portal in staging on Netlify
 - Future partner portal
 
 ## Intelligence and routing layer
@@ -38,15 +38,16 @@ One customer relationship, multiple specialised service pathways under one SZ Pr
 ## Master brand
 **SZ Prime Solutions (Pty) Ltd** owns and coordinates the operating system, customer data, governance, technology, finance and cross-unit customer journey.
 
-## Planned technology
-- Next.js + TypeScript
-- Supabase / PostgreSQL
-- Vercel
-- WhatsApp Business Platform
-- Make or n8n
-- Yoco
-- AI provider/API
-- GitHub as source control
+## Technology
+- Next.js and TypeScript for the public website, client portal and staff Operations
+- Netlify project `sz-prime-solutions-sd53` for production and deploy previews
+- Cloudflare DNS for the canonical production domain `szprimesolutions.co.za`
+- Supabase PostgreSQL and Auth, with a separate staging project for the client portal
+- GitHub for source control and regression checks
+- Customer-reviewed WhatsApp and email drafts for public enquiries
+- Yoco Checkout and signed webhooks for sandbox payment workflows
+
+Vercel is the legacy host. Inventory public redirects, staff links, Supabase callbacks and provider endpoints before retiring it. Make or n8n, the WhatsApp Business Platform and AI services are future integrations.
 
 ## Productisation model
 1. Solve an internal SZ Prime problem.
