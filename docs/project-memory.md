@@ -1,10 +1,10 @@
 # SZ Prime Solutions — Project Memory
 
-## Website preview checkpoint — 9 December 2026 (SAST)
+## Production and staging checkpoint · 10 December 2026 SAST
 
-- The customer website is being reviewed in [PR #35](https://github.com/SedzaniZane/sz-prime-solutions/pull/35). It keeps the master brand, groups the seven canonical units, and provides service pages, quote preparation, direct enquiries and a distinct client sign-in entry.
-- Vercel is the recorded legacy host. The Netlify candidate is used for preview review. Custom-domain cutover and launch checks remain tracked separately in [PR #33](https://github.com/SedzaniZane/sz-prime-solutions/pull/33).
-- Use the [roadmap](roadmap.md#website-release-checkpoint--9-december-2026-sast) for the current delivery sequence and [DESIGN.md](../DESIGN.md) for public interface conventions. The platform history below records earlier implementation milestones.
+- Netlify project `sz-prime-solutions-sd53` serves the public website at [szprimesolutions.co.za](https://szprimesolutions.co.za/). The release follows `main`.
+- The client portal is in staging in [PR #36](https://github.com/SedzaniZane/sz-prime-solutions/pull/36). The public-site reorganisation is in [PR #41](https://github.com/SedzaniZane/sz-prime-solutions/pull/41).
+- The next operating milestone is the controlled Pristine Cleaning pilot. Use the [roadmap](roadmap.md) for acceptance and [DESIGN.md](../DESIGN.md) for public interface conventions.
 
 ## Canonical company structure
 
@@ -37,7 +37,7 @@ Legacy ZaNdou names are retired from the active architecture and should only app
 
 - GitHub: SedzaniZane/sz-prime-solutions
 - Frontend: Next.js + TypeScript
-- Hosting: Vercel
+- Hosting: Netlify production and deploy previews, with Vercel as the legacy host
 - Database/Auth: Supabase PostgreSQL + Supabase Auth
 - Security: Row Level Security + staff_profiles
 - Production operations route: /ops
@@ -45,7 +45,7 @@ Legacy ZaNdou names are retired from the active architecture and should only app
 
 ## Current platform status
 
-- Production website deployed on Vercel
+- Production website deployed on Netlify
 - Supabase production database connected through GitHub migrations
 - Staff authentication operational
 - First administrator profile operational
@@ -63,7 +63,7 @@ Legacy ZaNdou names are retired from the active architecture and should only app
 - Each quotation receives an SZQ reference number and has a printable SZ Prime-branded document view suitable for browser Print → Save as PDF
 - Customer approval is tracked as pending, accepted or declined; accepted quotations advance the request to awaiting_payment
 - Sent quotations move requests into the quoted stage and create audit events
-- Planned location enhancement: customer/service addresses should later support map pin capture and geocoding (e.g. Google Maps or equivalent), while keeping a human-readable suburb/address field
+- The public enquiry form supports optional Google Maps pins alongside a human-readable suburb or town
 - Yoco payment foundation implemented: accepted quotations can create server-side hosted Checkout API sessions; pending payments are stored against quotations and requests
 - Yoco webhook verification uses timestamp replay protection plus HMAC-SHA256 signature validation before CRM payment updates
 - Successful verified payments move requests to a distinct paid stage; scheduling remains a separate operational action
