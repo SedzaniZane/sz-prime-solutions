@@ -57,6 +57,14 @@ export async function renderBillingPdf(doc: BillingPdf) {
     });
   }
 
+  function drawFitted(value: string, x: number, baseline: number, maxWidth: number, size = 10, strong = false) {
+    const font = strong ? bold : regular;
+    const safe = clean(value);
+    let fittedSize = size;
+    while (fittedSize > 7 && font.widthOfTextAtSize(safe, fittedSize) > maxWidth) fittedSize -= 0.5;
+    draw(safe, x, baseline, fittedSize, strong);
+  }
+
   function line() {
     page.drawLine({ start: { x: left, y }, end: { x: right, y }, thickness: 0.7, color: rule });
   }
@@ -104,7 +112,7 @@ export async function renderBillingPdf(doc: BillingPdf) {
   }
 
   page.drawImage(logo, { x: left, y: 745, width: 37, height: 40 });
-  draw("SZ PRIME SOLUTIONS (PTY) LTD", 94, 778, 10, true);
+  drawFitted("SZ PRIME SOLUTIONS (PTY) LTD", 94, 778, 205, 10, true);
   draw(doc.title, 94, 751, 24, true);
   draw(referenceLabel, right, 778, 11, true, true);
   if (doc.sandbox) draw(sandboxLabel, right, 757, 10, true, true);
@@ -120,7 +128,7 @@ export async function renderBillingPdf(doc: BillingPdf) {
   const serviceRows = doc.service.flatMap(value => wrap(value, right - serviceX));
   const detailsHeight = 16 + Math.max(customerRows.length, serviceRows.length) * lineHeight;
   y -= 9;
-  if (y - detailsHeight >= 50) {
+  if (doc.title === "Quotation" && y - detailsHeight >= 50) {
     draw(customerHeading, left, y, 10, true);
     draw("SERVICE", serviceX, y, 10, true);
     customerRows.forEach((row, index) => draw(row, left, y - 16 - index * lineHeight));

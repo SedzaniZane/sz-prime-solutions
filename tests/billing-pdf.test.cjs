@@ -33,7 +33,11 @@ test('mixed-payment invoice is one A4 page with readable payment details', async
     const result = spawnSync('pdftotext', [filename, '-'], { encoding: 'utf8' });
     if (result.error?.code === 'ENOENT') return;
     assert.equal(result.status, 0);
-    for (const text of ['PAYMENT BREAKDOWN', 'EFT', 'Apple Pay', 'TEST-EFT-001', 'SAST', 'Paid in full', 'Balance due']) assert.ok(result.stdout.includes(text), text);
+    for (const text of [
+      'SZ PRIME SOLUTIONS (PTY) LTD', 'Invoice No: SZI-TEST-0002', 'BILL TO', 'SERVICE',
+      'Customer name: Test Customer', 'Move-out clean', 'PAYMENT BREAKDOWN', 'EFT',
+      'Apple Pay', 'TEST-EFT-001', 'SAST', 'Paid in full', 'Balance due',
+    ]) assert.ok(result.stdout.includes(text), text);
     assert.match(result.stdout, /R\s+2,00/); assert.match(result.stdout, /R\s+3,00/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
