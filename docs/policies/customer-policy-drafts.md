@@ -1,6 +1,6 @@
 # Customer policy drafts
 
-Prepared 8 December 2026. DRAFT: not published on the customer website and not yet incorporated into quotations. Applies to SZ Prime's directly supplied cleaning services; other units need their own service-specific terms. Cancellation choice confirmed by the owner: no company cancellation fee before work starts.
+Prepared 8 December 2026. DRAFT: not incorporated into quotations. The website has a separate short privacy information notice; the detailed policy wording below remains under review. Applies to SZ Prime's directly supplied cleaning services; other units need their own service-specific terms. Cancellation choice confirmed by the owner: no company cancellation fee before work starts.
 
 ## Cancellation and refund wording for review
 

@@ -1,14 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { billingContact } from "@/lib/billing-contact";
+import { getVerifiedClient } from "./account/client-user";
 import SiteNavigation, { MainNavigation } from "./site-navigation";
 import { serviceGroups } from "./services/catalog";
 import PrivacyNoticeLink from "./privacy-notice-link";
 import SocialLinks, { businessWhatsAppUrl } from "./social-links";
 import "./website.css";
 
-export default function WebsiteLayout({ children }: { children: React.ReactNode }) {
+export default async function WebsiteLayout({ children }: { children: React.ReactNode }) {
   const { email } = billingContact();
+  const user = await getVerifiedClient();
+  const name = user?.user_metadata.full_name ?? user?.user_metadata.name;
+  const firstName = typeof name === "string" ? name.trim().split(/\s+/)[0].slice(0, 32) : "";
 
   return (
     <div className="website">
@@ -19,7 +23,7 @@ export default function WebsiteLayout({ children }: { children: React.ReactNode 
             <Image src="/brand/sz-shield.webp" width={36} height={39} alt="" />
             <span>SZ Prime Solutions</span>
           </Link>
-          <MainNavigation />
+          <MainNavigation signedIn={Boolean(user)} accountName={firstName} />
         </div>
       </header>
       <main id="main-content" tabIndex={-1}>{children}</main>
@@ -39,11 +43,12 @@ export default function WebsiteLayout({ children }: { children: React.ReactNode 
           <h2>Help & access</h2>
           <Link href="/#how-it-works">How it works</Link>
           <a href={`mailto:${email}`}>Email us</a>
-          <Link href="/account/access">Account options</Link>
+          <Link href={user ? "/account" : "/account/access"}>Account options</Link>
+          <Link href="/login">Staff sign in</Link>
         </nav>
         <SocialLinks />
       </footer>
-      <SiteNavigation whatsappUrl={businessWhatsAppUrl} />
+      <SiteNavigation whatsappUrl={businessWhatsAppUrl} signedIn={Boolean(user)} />
     </div>
   );
 }

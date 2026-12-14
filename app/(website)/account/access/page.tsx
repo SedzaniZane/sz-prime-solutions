@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getVerifiedClient } from "../client-user";
+import { clientAccountsEnabled, clientSignupEnabled } from "../settings";
 import Breadcrumbs from "../../breadcrumbs";
 
 export const metadata = {
@@ -8,12 +11,13 @@ export const metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function AccountAccess() {
-  const accountsEnabled = process.env.CLIENT_ACCOUNTS_ENABLED === "true";
-  const signupEnabled = accountsEnabled && process.env.CLIENT_SIGNUP_ENABLED === "true";
+export default async function AccountAccess() {
+  if (await getVerifiedClient()) redirect("/account");
+  const accountsEnabled = clientAccountsEnabled();
+  const signupEnabled = clientSignupEnabled();
 
   return (
-    <section className="site-wrap site-page">
+    <section>
       <Breadcrumbs current="Sign up or log in" />
       <h1>Sign up or log in</h1>
       <div className="site-grid">

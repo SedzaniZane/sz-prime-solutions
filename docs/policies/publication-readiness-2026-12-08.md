@@ -1,6 +1,6 @@
 # Policy publication readiness — 8 December 2026
 
-Status: draft; customer policies remain unpublished. No live checkout, paid upgrade, provider contract acceptance or regulatory submission is authorised by this document.
+Status: detailed customer policies remain drafts. The website provides a short privacy information notice describing current processing and choices. No live checkout, paid upgrade, provider contract acceptance or regulatory submission is authorised by this document.
 
 ## Confirmed owner decisions
 

@@ -18,14 +18,14 @@ function linkState(pathname: string, href: string) {
   if (section !== "/" && (pathname === section || pathname.startsWith(`${section}/`))) return "location";
 }
 
-export function MainNavigation() {
+export function MainNavigation({ signedIn, accountName }: { signedIn: boolean; accountName: string }) {
   const pathname = usePathname();
   return (
     <nav aria-label="Main navigation">
       {primaryLinks.map(({ href, label }) => (
-        <Link key={href} href={href} aria-current={linkState(pathname, href)}
+        <Link key={href} href={href === "/account/access" && signedIn ? "/account" : href} aria-current={linkState(pathname, href)}
           className={href === "/account/access" ? "site-account-link" : undefined}>
-          {label}
+          {href === "/account/access" && signedIn ? (accountName ? `My account · ${accountName}` : "My account") : label}
         </Link>
       ))}
     </nav>
@@ -47,13 +47,13 @@ function Icon({ path }: { path: string }) {
   );
 }
 
-export default function SiteNavigation({ whatsappUrl }: { whatsappUrl: string | null }) {
+export default function SiteNavigation({ whatsappUrl, signedIn }: { whatsappUrl: string | null; signedIn: boolean }) {
   const pathname = usePathname();
   return (
     <nav className="site-dock" aria-label="Quick links">
       <div className="site-dock-inner">
         {dockLinks.map(({ href, label, icon }) => (
-          <Link key={href} href={href} aria-current={linkState(pathname, href)}>
+          <Link key={href} href={href === "/account/access" && signedIn ? "/account" : href} aria-current={linkState(pathname, href)}>
             <Icon path={icon} />
             <span>{label}</span>
           </Link>

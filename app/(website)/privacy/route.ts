@@ -8,7 +8,7 @@ const sections = [
   {
     title: "Information we use",
     law: "POPIA sections 10, 11, 13 and 18",
-    text: "We use contact, booking, account and billing details to answer enquiries, deliver services and manage accounts. A map pin is optional. We need a contact method to respond. Draft details pass to WhatsApp or email when you open those services.",
+    text: "We use contact, account, booking and billing details for enquiries and service delivery. Signed-in requests are saved to our system. Optional profile details and a map pin are provided by choice. Opening WhatsApp or email shares the draft with that service.",
   },
   {
     title: "Cookies and account access",
@@ -18,12 +18,12 @@ const sections = [
   {
     title: "Sharing and security",
     law: "POPIA sections 19 to 22 and 72",
-    text: "We share relevant information with providers that help us deliver services, host the site, process payments or manage accounts. Some providers may process information abroad. Transfers are subject to the safeguards required by POPIA.",
+    text: "We share relevant information with providers that help us deliver services, host the site, process payments or manage accounts. Some providers may process information abroad. POPIA sets requirements for these transfers. Contact our Information Officer for details.",
   },
   {
     title: "Retention and account closure",
     law: "POPIA section 14 | Companies Act section 24 | Tax Administration Act section 29",
-    text: "We keep completed service records for up to five years after closure when still needed. Accounting, tax and dispute records follow their applicable periods. We plan a reminder after three years without a sign-in before reviewing an account for closure.",
+    text: "Our target for completed service records is up to five years after closure, subject to purpose and applicable legal periods. Accounting, tax and dispute records may require different periods. A three-year inactivity reminder is planned.",
   },
   {
     title: "Email choices and privacy rights",
@@ -138,6 +138,7 @@ export async function GET() {
       "Content-Type": "application/pdf",
       "Content-Disposition": 'inline; filename="SZ-Prime-Solutions-Privacy-and-Cookies.pdf"',
       "Content-Security-Policy": "frame-ancestors 'self'",
+      "X-Frame-Options": "SAMEORIGIN",
     },
   });
 }

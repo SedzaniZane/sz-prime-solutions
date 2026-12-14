@@ -8,6 +8,12 @@ const nextConfig = {
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
       { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
     ] }, {
+      source: '/account/confirm',
+      headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }],
+    }, {
+      source: '/privacy',
+      headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
+    }, {
       source: '/contact',
       headers: [{ key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(self), payment=()' }],
     }];
