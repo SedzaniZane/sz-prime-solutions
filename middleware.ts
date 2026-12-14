@@ -23,6 +23,9 @@ export async function middleware(request: NextRequest) {
   if (/^\/(ops|login|account)(\/|$)/.test(request.nextUrl.pathname)) {
     response.headers.set('Cache-Control', 'private, no-store, max-age=0');
     response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  } else if (process.env.CLIENT_ACCOUNTS_ENABLED === 'true') {
+    // The shared website header includes the current account.
+    response.headers.set('Cache-Control', 'private, no-store, max-age=0');
   }
   return response;
 }
