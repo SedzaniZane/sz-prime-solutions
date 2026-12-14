@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Breadcrumbs from "../breadcrumbs";
+import { GroupArtwork } from "./group-cards";
 import { getService, serviceGroups, type ServiceSlug } from "./catalog";
 import { ServiceEnquiry } from "./enquiry";
 
@@ -17,9 +19,17 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
 
   return (
     <article className="site-wrap site-page site-service-detail">
-      <Link href={`/services${group ? `#${group.id}` : ""}`}>All services</Link>
-      <h1>{service.name}</h1>
-      <p className="site-lead">{service.detail}</p>
+      <Breadcrumbs items={[
+        { href: "/services", label: "Services" },
+        ...(group ? [{ href: `/services/${group.slug}`, label: group.title }] : []),
+      ]} current={service.name} />
+      <div className="site-section-intro">
+        <div>
+          <h1>{service.name}</h1>
+          <p className="site-lead">{service.detail}</p>
+        </div>
+        {group && <GroupArtwork id={group.id} />}
+      </div>
       <div className="site-card">
         <h2>What to include in your enquiry</h2>
         <p>{service.preparation} We’ll confirm availability and coverage for your location.</p>

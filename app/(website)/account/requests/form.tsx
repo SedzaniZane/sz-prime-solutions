@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import PrivacyNoticeLink from "../../privacy-notice-link";
 import { services } from "../../services/catalog";
 import { submitQuoteRequest } from "./actions";
 
@@ -13,7 +14,7 @@ export default function QuoteRequestForm({ initial, requestKey }: { initial: str
   return (
     <section className="site-card" id="request-quote" aria-labelledby="request-quote-heading">
       <h2 id="request-quote-heading">Request a quote</h2>
-      <p>Your request goes to our team and appears in My requests.</p>
+      <p>Your request goes to our team and appears in My requests. <PrivacyNoticeLink>How we use your information</PrivacyNoticeLink></p>
       <form className="site-form" action={action}>
         <input type="hidden" name="requestKey" value={requestKey} />
         <label>Service

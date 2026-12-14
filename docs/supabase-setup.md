@@ -22,9 +22,11 @@ Never expose the service role key in client code, screenshots, commits or `NEXT_
 
 ## Database initialization
 
-Run `supabase/schema.sql` in the Supabase SQL Editor.
+For a new environment, run the versioned SQL files in `supabase/migrations/` in order. The regression suite starts with only a minimal Auth fixture and then replays the full chain. Run `npm test` or `node --test tests/migration-replay.test.cjs` to check replay and snapshot restore with synthetic data.
 
-Before production use, apply Row Level Security policies and staff authentication.
+Production records `atomic_request_update` as version `20261208092741`. The matching repository file was previously numbered `202612080001`; only the filename changed. Staging recorded migrations under a separate timestamp series. Compare the target's applied history and SQL before using CLI migration commands against it.
+
+The synthetic PGlite restore validates the local data snapshot. Production recovery also needs an encrypted backup, a separate restore target and a recorded recovery test that covers database and stored objects.
 
 ## Immediate validation
 
@@ -41,7 +43,7 @@ After the schema runs, confirm these tables exist:
 
 ## Client portal rollout
 
-The client portal reuses the project configured by the two public Supabase variables above. It does not use a service-role key. Leave the three client flags off in production until the readiness checks below pass on an isolated environment.
+The client portal reuses the project configured by the two public Supabase variables above. It does not use a service-role key. The production client sign-in flag is enabled. Self-registration and email recovery remain disabled until production SMTP and callback settings are configured and verified.
 
 1. Apply the new client invoice access migration using the existing migration process after checking the target environment's migration history. Use a non-production Supabase project with synthetic accounts and billing data when testing signup or invoice access.
 2. In Supabase Auth URL Configuration, allow the exact production callback `https://szprimesolutions.co.za/account/confirm` and its signup and recovery variants ending in `?intent=signup` and `?intent=recovery`. Add the same three URLs for the chosen test deployment. In a test deployment set `CLIENT_AUTH_ORIGIN` to that deployment's origin. Signup links ask the client to confirm before consuming the verification token. The client can also enter the code or request a fresh email on the Check your email page. Older PKCE links can still complete in the browser used for signup. After deploying that page, install [the confirmation email template](../supabase/templates/confirmation.html) under Confirm sign up in Supabase. After deploying the recovery callback, install [the recovery email template](../supabase/templates/recovery.html) under Reset Password in Supabase. Keep email confirmation enabled and configure custom SMTP for delivery to clients.
@@ -49,7 +51,7 @@ The client portal reuses the project configured by the two public Supabase varia
 4. Verify signup, email confirmation, sign-in, sign-out and password recovery with a synthetic client. If Google is enabled, test it too. Confirm that non-staff users are denied Operations access and that staff sign-in and MFA still work. Confirm that two synthetic clients see only their own invoice summaries and that sandbox invoices never appear.
 5. To link an existing customer, a database administrator must verify the account holder against the intended CRM record and insert the specific Auth user UUID and CRM customer UUID into `public.client_customer_links` using a trusted admin connection. Never auto-link by email. Review and remove a link before changing which customer record an account represents. Use a synthetic live-mode fixture solely in the isolated database to test what clients can see.
 
-The dashboard links to the existing website enquiry flow and shows the original totals of linked invoices. Clients can request an invoice copy by email. Staff PDFs, outstanding balances, payment records and internal customer notes stay in Operations.
+Signed-in quote requests enter the Operations queue and show their status in the account. The dashboard also shows the original totals of linked invoices. Clients can request an invoice copy by email. Staff PDFs, outstanding balances, payment records and internal customer notes stay in Operations.
 
 ### Client profile and email choices
 

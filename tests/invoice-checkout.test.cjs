@@ -69,3 +69,27 @@ test('live checkout reuse stays blocked until explicitly enabled', async () => {
   await assert.rejects(run('invoice-1','https://example.com'), /Live payments remain disabled/);
   assert.equal(calls.length,0);
 });
+
+test('payment returns default to the production site and accept an explicit HTTPS preview origin', () => {
+  const source = (file) => ts.transpileModule(fs.readFileSync(file, 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+  }).outputText;
+  const site = {};
+  vm.runInNewContext(source('lib/site-url.ts'), { exports: site });
+  const exports = {};
+  const env = {};
+  vm.runInNewContext(source('lib/application-origin.ts'), {
+    exports, URL, process: { env },
+    require(name) {
+      assert.equal(name, './site-url');
+      return site;
+    },
+  });
+  assert.equal(exports.applicationOrigin(), 'https://szprimesolutions.co.za');
+  env.APP_URL = 'https://preview.example.test/';
+  assert.equal(exports.applicationOrigin(), 'https://preview.example.test');
+  for (const value of ['http://preview.example.test', 'https://preview.example.test/path', 'https://user@preview.example.test']) {
+    env.APP_URL = value;
+    assert.throws(() => exports.applicationOrigin(), /Invalid application URL configuration/);
+  }
+});
