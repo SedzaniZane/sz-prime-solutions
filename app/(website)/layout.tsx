@@ -24,7 +24,7 @@ export default async function WebsiteLayout({ children }: { children: React.Reac
           <nav aria-label="Main navigation">
             <Link href="/services">Services</Link>
             <Link href="/#how-it-works">How it works</Link>
-            <Link href="/contact">Contact</Link>
+            <Link href="/contact">Request a quote</Link>
             <Link className="site-account-link" href="/account">{user ? (firstName ? `My account · ${firstName}` : "My account") : "Client account"}</Link>
           </nav>
         </div>
