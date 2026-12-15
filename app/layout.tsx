@@ -9,6 +9,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: "SZ Prime Solutions",
   description: "Enquire about cleaning, moving, property and business support from SZ Prime Solutions in Pretoria.",
+  icons: {
+    icon: [{ url: "/brand/sz-shield.webp", type: "image/webp" }],
+    shortcut: "/brand/sz-shield.webp",
+    apple: "/brand/sz-shield.webp",
+  },
 };
 
 export const viewport: Viewport = {
