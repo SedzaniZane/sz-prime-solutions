@@ -1,10 +1,17 @@
 # SZ Prime Solutions — Project Memory
 
-## Production and staging checkpoint · 10 December 2026 SAST
+## Release continuation checkpoint · 15 December 2026 SAST
 
-- Netlify project `sz-prime-solutions-sd53` serves the public website at [szprimesolutions.co.za](https://szprimesolutions.co.za/). The release follows `main`.
-- The client portal is in staging in [PR #36](https://github.com/SedzaniZane/sz-prime-solutions/pull/36). The public-site reorganisation is in [PR #41](https://github.com/SedzaniZane/sz-prime-solutions/pull/41).
-- The next operating milestone is the controlled Pristine Cleaning pilot. Use the [roadmap](roadmap.md) for acceptance and [DESIGN.md](../DESIGN.md) for public interface conventions.
+- Production: Netlify project `sz-prime-solutions-sd53`, custom domain https://szprimesolutions.co.za, tracking `main`. Vercel is legacy hosting; preserve the R0 recurring-hosting decision.
+- PR #36 (client portal and structured quote requests) and #43 (production build fix) merged on 10 December; #44 (clear quote links and roadmap) merged on 14 December. The portal has shared authenticated navigation, My requests and scoped invoice summaries. Self-service registration/recovery/welcome emails remain disabled until production email is configured.
+- Resume [PR #42](https://github.com/SedzaniZane/sz-prime-solutions/pull/42), branch `chore/cleaning-pilot-release-check`. At checkpoint commit `f972b4d`, GitHub security/regression run 207 passed; canonical Netlify preview was ready, secondary Netlify project failed, and PR was draft but mergeable. This is not a production release.
+- [PR #41](https://github.com/SedzaniZane/sz-prime-solutions/pull/41) remains open and GitHub reported it not mergeable. It incorporates earlier #42 work, but must be reconciled against current main and the latest #42 before merging; preserve the #44 quote wording and avoid duplicate migrations. Review privacy publication gates separately.
+- Controlled Pristine Cleaning staging pilot covered enquiry, quote/invoice PDFs, sandbox EFT/mixed payments, scheduling and completion. Migration replay and synthetic snapshot restore passed. Actual production recovery remains unproven.
+- Last paused task: Supabase Free-plan hosted backup/restore limitations; investigate an encrypted logical dump and isolated PostgreSQL restore without changing production. Record recovery evidence, including Auth and storage scope or exclusions. Never commit backup contents or credentials.
+- Yoco test checkout and official API Explorer both returned HTTP 401 on 15 December; support escalation already sent. The R2 synthetic checkout remains awaiting payment. Repeat card/wallet/webhook/refund checks only after credential resolution. Live payment activation stays off.
+- Continue independent work: invitation-only client acceptance, cross-page session and request persistence, two-account isolation, mobile/keyboard checks, performance measurement, intake ownership and response targets. Resend and Claude remain deferred. Store remains a separate future workstream.
+- Wider ecosystem backlog from prior discussions: licence/security review of the fork inventory, master toolbox and agent documentation, Tech Hub AI Starter Package, and separate commerce validation. Do not use CSIR/NWU-owned research, code or confidential assets for commercial work.
+- Source of delivery order: [roadmap](roadmap.md); interface conventions: [DESIGN.md](../DESIGN.md). Historical milestones below are not a substitute for the current release gates.
 
 ## Canonical company structure
 
