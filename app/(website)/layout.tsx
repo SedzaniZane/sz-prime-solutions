@@ -3,6 +3,7 @@ import Link from "next/link";
 import { billingContact } from "@/lib/billing-contact";
 import { getVerifiedClient } from "./account/client-user";
 import SiteNavigation from "./site-navigation";
+import ServiceAssistant from "./service-assistant";
 import SocialLinks, { businessWhatsAppUrl } from "./social-links";
 import "./website.css";
 
@@ -43,6 +44,7 @@ export default async function WebsiteLayout({ children }: { children: React.Reac
         </nav>
         <SocialLinks />
       </footer>
+      <ServiceAssistant />
       <SiteNavigation whatsappUrl={businessWhatsAppUrl} />
     </div>
   );
