@@ -66,7 +66,9 @@ export default function ServiceAssistant() {
       setMisses(misses+1);
       reply=misses>=1?{text:"I’m not able to answer that reliably. Our team can help, or you can choose a service.",link:contact,choices:labels}:{text:"Could you tell me a little more? I can help with services, quotations, existing requests or billing.",choices:initial.choices};
     }
-    setMessages(old=>[...old,{role:"user",text:value},{role:"assistant",...reply}].slice(-40));setDraft("");
+    const userMessage: Message = {role:"user",text:value};
+    const assistantMessage: Message = {role:"assistant",...reply};
+    setMessages(old=>[...old,userMessage,assistantMessage].slice(-40));setDraft("");
   }
   const last=messages[messages.length-1];
   return <aside className="sz-assistant" aria-label="SZ Prime service assistant" onKeyDown={e=>{if(e.key==="Escape"&&open)close();}}>
