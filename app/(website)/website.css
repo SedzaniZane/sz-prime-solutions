@@ -246,3 +246,27 @@ html:has(.website) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bott
 .sz-assistant-answer p { margin: .3rem 0; }
 .sz-assistant-answer a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .sz-assistant-panel small { display: block; line-height: 1.4; }
+
+/* Conversational assistant: fixed header and composer, independently scrolling history. */
+.sz-assistant .sz-chat-v2 { display:flex; flex-direction:column; padding:0; height:min(34rem,calc(100dvh - var(--site-dock-clearance,5rem) - 5rem)); max-height:none; overflow:hidden; }
+.sz-chat-v2 .sz-assistant-header { flex:none; background:#0b3440; color:white; padding:.8rem; gap:.4rem; }
+.sz-chat-v2 .sz-assistant-header > div { flex:1; min-width:0; }
+.sz-chat-v2 .sz-assistant-header h2 { color:white; font-size:1rem; }
+.sz-chat-v2 .sz-assistant-header small { color:#dbe8ea; font-size:.75rem; }
+.sz-chat-v2 .sz-assistant-header button { background:transparent; color:white; border-color:#aac4c9; }
+.sz-chat-log { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:.8rem; background:#f0f5f5; display:flex; flex-direction:column; gap:.65rem; }
+.sz-chat-bubble { align-self:flex-start; max-width:88%; background:white; border-radius:.8rem .8rem .8rem .2rem; padding:.65rem .8rem; overflow-wrap:anywhere; flex:none; }
+.sz-chat-bubble.sz-chat-user { align-self:flex-end; background:#d7e9e5; border-radius:.8rem .8rem .2rem .8rem; }
+.sz-chat-speaker { font-size:.7rem; font-weight:700; color:#375960; }
+.sz-chat-bubble p { margin:.25rem 0; font-size:.9rem; line-height:1.5; }
+.sz-chat-bubble a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
+.sz-chat-controls { flex:none; background:white; padding:.65rem; border-top:1px solid #d3e1e2; }
+.sz-chat-controls .sz-assistant-topics { display:flex; flex-wrap:nowrap; overflow-x:auto; padding-bottom:.4rem; }
+.sz-chat-controls .sz-assistant-topics button { flex:none; font-size:.8rem; }
+.sz-chat-form { display:flex; gap:.4rem; align-items:center; }
+.sz-chat-form input { min-width:0; flex:1; border:1px solid #889ca3; border-radius:.6rem; font:inherit; font-size:16px; min-height:44px; padding:.5rem; }
+.sz-chat-form button { background:#0b3440; color:white; }
+.sz-chat-form button:disabled { opacity:.55; cursor:not-allowed; }
+.sz-chat-controls small { font-size:.7rem; margin-top:.35rem; }
+.sz-chat-controls button.sz-chat-human { padding:0; border:0; text-decoration:underline; font-size:inherit; min-height:44px; }
+@media(max-height:500px){ .sz-assistant .sz-chat-v2 {height:calc(100dvh - 6rem);} }
