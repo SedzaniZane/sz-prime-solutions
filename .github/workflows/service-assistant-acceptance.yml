@@ -1,0 +1,48 @@
+name: Service assistant browser acceptance
+on:
+  workflow_dispatch:
+    inputs:
+      preview_url:
+        description: Dedicated Netlify deploy preview URL
+        required: true
+        type: string
+  pull_request:
+    paths:
+      - 'app/(website)/service-assistant.tsx'
+      - 'tools/acceptance/service-assistant.spec.cjs'
+      - '.github/workflows/service-assistant-acceptance.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SZ_PREVIEW_URL: ${{ inputs.preview_url || format('https://deploy-preview-{0}--sz-prime-solutions-sd53.netlify.app', github.event.pull_request.number) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser test runner
+        run: |
+          mkdir -p /tmp/sz-browser
+          npm install --prefix /tmp/sz-browser --no-audit --no-fund --save-exact @playwright/test@1.56.1
+          /tmp/sz-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Wait for dedicated preview
+        run: |
+          case "$SZ_PREVIEW_URL" in
+            https://deploy-preview-*--sz-prime-solutions-sd53.netlify.app) ;;
+            *) exit 1 ;;
+          esac
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail --max-time 10 "$SZ_PREVIEW_URL" | grep -q 'Chat with us'; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - name: Run browser tests
+        env:
+          NODE_PATH: /tmp/sz-browser/node_modules
+        run: /tmp/sz-browser/node_modules/.bin/playwright test tools/acceptance/service-assistant.spec.cjs --workers=1 --reporter=list
