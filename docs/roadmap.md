@@ -1,5 +1,12 @@
 # SZ Prime Ecosystem Product Roadmap
 
+## Release gate checkpoint — 17 December 2026 (SAST), after sandbox lifecycle test
+
+- **PASS (sandbox, internal fulfilment):** fresh R2 Google Pay checkout, provider-signed success event, invoice zero balance, paid quotation/request, scheduling, staff assignment, in-progress and completed transitions, parent request completed and active jobs reduced to zero. The older unmatched pending sandbox checkout remains unresolved; do not manufacture a settlement or delete its evidence.
+- **BLOCKED (production recovery):** production dashboard confirms Free plan has no scheduled platform backups. Synthetic migration/snapshot replay is not a production recovery exercise. Use an owner-controlled trusted workstation, official Supabase backup/restore procedures, encrypted storage, and a fresh isolated restore target, not production or existing staging. Validate application schema, migration history, critical table counts and relationships, Auth/roles/RLS, and separately backed-up Storage objects. Record the checksum, UTC timestamp, restore duration, validation outcomes and any exclusions, without storing raw data or credentials in GitHub. Do not restore or run destructive commands on production.
+- **BLOCKED (public authentication):** production Auth > Emails confirms no custom SMTP is set up. Verify an authorised sender and SMTP service, install the repository confirmation/recovery templates, check production-only callback allowlists, and test new-user email verification, password recovery, client record isolation, staff MFA and logout. Keep client signup/recovery feature flags off in production until all checks pass. Provider choice and credentials remain owner-controlled. Google sign-in is a separate optional gate.
+- **RELEASE HOLD:** leave PR #42 draft and live billing disabled until actual recovery evidence and release checks are complete; reconcile PR #41 and the canonical deployment check. Verify fresh sessions, mobile formatting/timezone and partner fulfilment separately. No production data restore, feature flag change, deployment or paid plan upgrade occurred during this review.
+
 ## Execution checkpoint — 17 December 2026 (SAST)
 
 1. **Staging staff authentication:** fix the production-only CSP and staff sign-in path in draft PR #42; repeat fresh-session authentication and role/MFA regression checks.
