@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const ts = require('typescript');
 
 function setup({ existingUrl = null, reserveError = null, attachError = null, mode = "test" } = {}) {
-  const calls = [];
+  const calls = [], warnings = [];
   const client = {
     async rpc(name, args) {
       calls.push({ name, args });
@@ -26,7 +26,7 @@ function setup({ existingUrl = null, reserveError = null, attachError = null, mo
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
   }).outputText;
   const exports = {};
-  vm.runInNewContext(source, { exports, process: { env: { YOCO_SECRET_KEY: `sk_${mode}_example` } }, require(name) {
+  vm.runInNewContext(source, { exports, console: { warn: (...args) => warnings.push(args) }, process: { env: { YOCO_SECRET_KEY: `sk_${mode}_example` } }, require(name) {
     if (name === './payment-security') return { checkoutUrl: value => { if (!value.startsWith('https://c.yoco.com/')) throw new Error('Invalid destination'); return value; } };
     if (name === '@/utils/supabase/admin') return { createAdminClient: () => client };
     if (name === '@/utils/supabase/server') return { createClient: async () => client };
@@ -36,7 +36,7 @@ function setup({ existingUrl = null, reserveError = null, attachError = null, mo
     } };
     throw new Error(name);
   } });
-  return { run: exports.invoiceCheckout, calls };
+  return { run: exports.invoiceCheckout, calls, warnings };
 }
 
 test('charges the reserved outstanding balance and attaches it before redirect', async () => {
@@ -56,12 +56,12 @@ test('reuses a pending checkout without another provider request', async () => {
 });
 test('refuses checkout when database balance or environment validation fails', async () => {
   const { run, calls } = setup({ reserveError: { message: 'Invoice and Yoco environments do not match' } });
-  await assert.rejects(run('invoice-1', 'https://example.com'), /environments/);
+  await assert.rejects(run('invoice-1', 'https://example.com'), /database step failed \(reservation\)/);
   assert.equal(calls.length, 1);
 });
 test('does not return a checkout URL if reservation attachment fails', async () => {
   const { run } = setup({ attachError: { message: 'Checkout does not match the reserved invoice balance' } });
-  await assert.rejects(run('invoice-1', 'https://example.com'), /reserved invoice balance/);
+  await assert.rejects(run('invoice-1', 'https://example.com'), /database step failed \(attachment\)/);
 });
 
 test('live checkout reuse stays blocked until explicitly enabled', async () => {
@@ -92,4 +92,13 @@ test('payment returns default to the production site and accept an explicit HTTP
     env.APP_URL = value;
     assert.throws(() => exports.applicationOrigin(), /Invalid application URL configuration/);
   }
+});
+
+test('distinguishes an admin key failure during attachment and never leaks provider errors', async () => {
+  const { run, calls, warnings } = setup({ attachError: { message: 'Invalid API key' } });
+  await assert.rejects(run('invoice-1', 'https://example.com'), /database authentication rejected \(attachment\)/);
+  assert.equal(calls.at(-1).name, 'attach_invoice_checkout');
+  assert.equal(warnings[0][1].stage, 'attachment');
+  assert.equal(warnings[0][1].authenticationRejected, true);
+  assert.ok(!JSON.stringify(warnings).includes('Invalid API key'));
 });
