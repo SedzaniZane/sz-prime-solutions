@@ -1,5 +1,13 @@
 # SZ Prime Solutions — Project Memory
 
+## PR42 Yoco reconciliation retest · 17 December 2026 SAST
+
+- A second sandbox checkout for a synthetic R40 invoice displayed Yoco's success page and returned to the correct PR42 invoice route with `payment_return=success`. Preview redirect isolation passed the hosted retest.
+- Staging Supabase still showed payment status `pending`, checkout status `created`, mode `test`, and no stored Yoco payment or webhook event ID. Invoice remained unpaid with R0 received and R40 outstanding.
+- Netlify Observability recorded two POST requests to `/api/yoco/webhook` returning HTTP 403 during the retest. Delivery reached the preview, but acceptance/reconciliation failed. Investigate webhook signing-secret configuration and verification; exact cause is not yet confirmed.
+- Preserve both existing sandbox checkout records; do not discard, pay again or manually mark paid based on the redirect. Verify a correctly authenticated provider event, a single recorded payment, paid state and zero balance before concluding the test. Keep live billing disabled and PR42 draft.
+- Future invoice layout: put EFT/Nedbank details beside the Yoco payment option on live invoices, including payment reference (invoice number) and PayShap; exclude real bank details from sandbox documents and do not commit banking credentials or secret values.
+
 ## Yoco sandbox payment checkpoint · 17 December 2026 SAST
 
 - Owner confirmed PR42 Operations admin access; issued `SZQ-202612-PC-0001` and sandbox invoice `SZI-202612-0001` for R2, with zero initial receipts and R2 balance. Yoco displayed Payment successful after the test checkout. No live payment was intended.
