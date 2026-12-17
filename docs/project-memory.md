@@ -1,5 +1,12 @@
 # SZ Prime Solutions — Project Memory
 
+## PR42 webhook signature diagnostic · 17 December 2026 SAST
+
+- Security/regression workflow #248 passed, including the new fail-closed diagnostic tests.
+- Subsequent real provider retries received HTTP 403. PR42 function logs identify `signature_mismatch` with `secretHadOuterWhitespace: false`; the exact subscription key/runtime mismatch or signing-input discrepancy still needs resolution.
+- Authenticated Yoco Checkout GET confirmed the R40 synthetic checkout as completed, amount 4000 cents, ZAR, test mode, payment ID present. Both R2 and R40 staging payment rows remain pending/created with no persisted payment or webhook event IDs. No live charges, manual settlements, or checkout discards were performed.
+- The registered staging test webhook exists and points to the intended PR42 endpoint. Checkout API webhook listing does not return the signing secret; recover the original subscription secret securely or explicitly replace the staging-only subscription, and preserve historical payment evidence. Require genuine signed delivery and verified settlement before declaring acceptance.
+
 ## PR42 Yoco reconciliation retest · 17 December 2026 SAST
 
 - A second sandbox checkout for a synthetic R40 invoice displayed Yoco's success page and returned to the correct PR42 invoice route with `payment_return=success`. Preview redirect isolation passed the hosted retest.
