@@ -1,5 +1,12 @@
 # SZ Prime Solutions — Project Memory
 
+## PR42 staging webhook replacement · 17 December 2026 SAST
+
+- The earlier staging secret's masked ending matched the Yoco documentation example, strongly suggesting a sample value had been configured rather than the provider-issued signing secret.
+- With owner approval, registered a new Checkout API subscription in test mode for the canonical PR42 webhook endpoint with a distinct staging-v2 query identifier. Registration returned HTTP 201 for payment.succeeded, refund.succeeded and refund.failed; the actual issued signing secret was transferred directly into the existing secret-marked Netlify branch override and its masked ending verified. No secret values are recorded here.
+- Production and other deployment-context defaults were left unchanged. The prior staging subscription and existing checkout records were preserved pending verification.
+- Redeploy PR42 and require a new provider-signed sandbox event to confirm successful acceptance and idempotent invoice settlement. The previously completed R2 and R40 test checkouts remain a separate reconciliation investigation; do not forge an event, discard the checkout, or manually mark paid.
+
 ## PR42 webhook signature diagnostic · 17 December 2026 SAST
 
 - Security/regression workflow #248 passed, including the new fail-closed diagnostic tests.
