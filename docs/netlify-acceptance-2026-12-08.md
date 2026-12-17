@@ -2,7 +2,7 @@
 
 ## Scope and budget
 
-Owner constraint: R0 recurring subscriptions. No paid hosting upgrade, domain, add-on, auto-recharge or paid trial is approved. The existing Supabase database and GitHub source remain in place.
+Owner constraint: R0 recurring hosting/DNS subscriptions. No paid hosting upgrade, add-on, auto-recharge, mailbox subscription or paid trial is approved. After these hosting checks, the owner separately purchased szprimesolutions.co.za through Domains.co.za; the supplied record reports R99 initially and a quoted R119 annual renewal. See [domain and DNS setup](infrastructure/domain-dns-setup.md) for the limited purchase exception, pending host reconciliation and renewal-date verification. The existing Supabase database and GitHub source remain in place.
 
 Candidate application: https://sz-prime-solutions-sd53.netlify.app
 Owner-created Netlify team: SZ Prime Solutions, Free. The deployed app is private behind Netlify team protection. This is hosting acceptance, not a completed public cutover or live-payment launch.
