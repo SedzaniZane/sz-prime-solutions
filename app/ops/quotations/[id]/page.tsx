@@ -88,8 +88,8 @@ async function updateApproval(id: string, formData: FormData) {
 async function issueInvoice(id: string) {
   "use server";
 
-  const key = process.env.YOCO_SECRET_KEY;
-  const mode = key?.startsWith("sk_test_") ? "test" : key?.startsWith("sk_live_") ? "live" : null;
+  const key = process.env.YOCO_SECRET_KEY?.trim();
+  const mode = key && /^sk_(test|live)_[^\s]+$/.test(key) ? (key.startsWith("sk_test_") ? "test" : "live") : null;
   if (!mode) fail(id, "Unable to determine the billing environment.");
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("issue_invoice", {

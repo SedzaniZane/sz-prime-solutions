@@ -7,7 +7,9 @@ export type SettlementPayment = {
 };
 
 export function billingMode(secret: string | undefined): BillingMode | null {
-  return secret?.startsWith("sk_test_") ? "test" : secret?.startsWith("sk_live_") ? "live" : null;
+  const key = secret?.trim() ?? "";
+  if (!/^sk_(test|live)_[^\s]+$/.test(key)) return null;
+  return key.startsWith("sk_test_") ? "test" : "live";
 }
 
 export function paymentMethodLabel(method: string | null | undefined, provider?: string | null) {

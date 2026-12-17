@@ -1,5 +1,12 @@
 # SZ Prime Solutions — Project Memory
 
+## Payment diagnostic checkpoint · 17 December 2026 SAST
+
+- Official Yoco API Explorer created a R10 test checkout using the merchant's Checkout API test secret; no funds moved.
+- Netlify canonical project `sz-prime-solutions-sd53`, preview #42: test credential saved, masked suffix matched the merchant portal, and the owner added a branch-specific override. Regular rebuild and cache-free branch rebuild completed, but the existing R2 synthetic invoice checkout continued to return "Invalid API key". Matching suffixes do not establish equality of full runtime credentials.
+- PR #42 diagnostic change normalises outer key whitespace, validates format before provider access, keeps the live gate closed, reports only allowlisted deployment context, mode, whitespace flag and HTTP status on errors, and suppresses provider error bodies. No raw keys, tokens or response contents are logged. CI and hosted runtime retest required. Webhook configuration and payment reconciliation remain unverified.
+- No production deployment, credential changes by the assistant, real payment or refund. Preserve the synthetic invoice and continue independent roadmap work; no live activation.
+
 ## Release continuation checkpoint · 15 December 2026 SAST
 
 - Production: Netlify project `sz-prime-solutions-sd53`, custom domain https://szprimesolutions.co.za, tracking `main`. Vercel is legacy hosting; preserve the R0 recurring-hosting decision.

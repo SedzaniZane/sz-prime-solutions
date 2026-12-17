@@ -4,8 +4,8 @@ import { createClient } from "@/utils/supabase/server";
 import { createYocoCheckout } from "./yoco";
 
 export async function invoiceCheckout(invoiceId: string, origin: string) {
-  const key = process.env.YOCO_SECRET_KEY;
-  const mode = key?.startsWith("sk_test_") ? "test" : key?.startsWith("sk_live_") ? "live" : null;
+  const key = process.env.YOCO_SECRET_KEY?.trim();
+  const mode = key && /^sk_(test|live)_[^\s]+$/.test(key) ? (key.startsWith("sk_test_") ? "test" : "live") : null;
   if (!mode) throw new Error("Yoco is not configured.");
   if (mode === "live" && process.env.BILLING_LIVE_ENABLED !== "true") throw new Error("Live payments remain disabled until launch checks are complete.");
   const supabase = await createClient();
