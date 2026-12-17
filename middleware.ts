@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { updateSession } from "@/utils/supabase/middleware";
+import { supabaseConnectSources } from "@/utils/supabase/connect-sources";
 
 export async function middleware(request: NextRequest) {
   const nonce = btoa(crypto.randomUUID());
@@ -10,7 +11,7 @@ export async function middleware(request: NextRequest) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self'",
-    `connect-src 'self' https://rhcpwraaobjuzgzvsoxr.supabase.co wss://rhcpwraaobjuzgzvsoxr.supabase.co${dev ? " ws: http://localhost:*" : ""}`,
+    `connect-src 'self' ${supabaseConnectSources(process.env.NEXT_PUBLIC_SUPABASE_URL).join(" ")}${dev ? " ws: http://localhost:*" : ""}`,
     "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'",
     ...(!dev ? ["upgrade-insecure-requests"] : []),
   ].join('; ');

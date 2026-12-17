@@ -1,5 +1,13 @@
 # SZ Prime Solutions — Project Memory
 
+## Staging authentication checkpoint · 17 December 2026 SAST
+
+- Yoco Explorer test checkout succeeded; hosted invoice attachment still requires a fresh end-to-end staging retest. PR #42 remains draft, live billing disabled.
+- Owner demonstrated successful manual client sign-in in preview #36; a prior existing session also reached Operations as active staging admin. Fresh browser-based staff password sign-in had failed in #36 and #42.
+- Source inspection found a production-only Supabase origin hardcoded in the Content Security Policy. This is incompatible with browser authentication against the staging project. PR #42 changes CSP to use only the deployment's validated hosted Supabase origin and moves Operations password sign-in to the server, retaining the existing staff role and MFA gate.
+- Hosted validation pending: fresh incognito Operations sign-in, anonymous/non-staff denial and MFA challenge; then create a fresh R2 sandbox invoice, verify Yoco checkout, test payment, webhook, payment record, balance and paid state. Do not enable live billing or use real cards.
+- Next independent deliverables: isolated production backup recovery exercise; PR #41 conflict reconciliation; support assistant with knowledge-based first response and explicit human escalation. Keep AI and outbound email credentials optional until approved.
+
 ## Payment diagnostic checkpoint · 17 December 2026 SAST
 
 - Official Yoco API Explorer created a R10 test checkout using the merchant's Checkout API test secret; no funds moved.
