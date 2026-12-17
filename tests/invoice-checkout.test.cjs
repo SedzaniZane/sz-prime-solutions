@@ -88,10 +88,31 @@ test('payment returns default to the production site and accept an explicit HTTP
   assert.equal(exports.applicationOrigin(), 'https://szprimesolutions.co.za');
   env.APP_URL = 'https://preview.example.test/';
   assert.equal(exports.applicationOrigin(), 'https://preview.example.test');
-  for (const value of ['http://preview.example.test', 'https://preview.example.test/path', 'https://user@preview.example.test']) {
+  for (const value of ['http://preview.example.test', 'https://preview.example.test/path', 'https://user@preview.example.test', 'https://preview.example.test:444']) {
     env.APP_URL = value;
     assert.throws(() => exports.applicationOrigin(), /Invalid application URL configuration/);
   }
+  env.APP_URL = 'https://szprimesolutions.co.za';
+  env.SZ_PAYMENT_DEPLOY_CONTEXT = 'deploy-preview';
+  env.SZ_PAYMENT_DEPLOY_SITE = 'sz-prime-solutions-sd53';
+  env.SZ_PAYMENT_DEPLOY_ORIGIN = 'https://deploy-preview-42--sz-prime-solutions-sd53.netlify.app';
+  assert.equal(exports.applicationOrigin(), env.SZ_PAYMENT_DEPLOY_ORIGIN);
+  for (const value of [
+    'https://szprimesolutions.co.za',
+    'https://deploy-preview-42--another-site.netlify.app',
+    'https://deploy-preview-42--sz-prime-solutions-sd53.netlify.app.evil.example',
+    'https://branch--sz-prime-solutions-sd53.netlify.app',
+  ]) {
+    env.SZ_PAYMENT_DEPLOY_ORIGIN = value;
+    assert.throws(() => exports.applicationOrigin(), /Invalid Netlify preview origin configuration/);
+  }
+  delete env.SZ_PAYMENT_DEPLOY_ORIGIN;
+  assert.throws(() => exports.applicationOrigin(), /Missing Netlify preview origin configuration/);
+  env.SZ_PAYMENT_DEPLOY_CONTEXT = 'branch-deploy';
+  env.SZ_PAYMENT_DEPLOY_ORIGIN = 'https://staging--sz-prime-solutions-sd53.netlify.app';
+  assert.equal(exports.applicationOrigin(), env.SZ_PAYMENT_DEPLOY_ORIGIN);
+  env.SZ_PAYMENT_DEPLOY_CONTEXT = 'production';
+  assert.equal(exports.applicationOrigin(), 'https://szprimesolutions.co.za');
 });
 
 test('distinguishes an admin key failure during attachment and never leaks provider errors', async () => {

@@ -1,5 +1,11 @@
 # SZ Prime Solutions — Project Memory
 
+## Yoco sandbox payment checkpoint · 17 December 2026 SAST
+
+- Owner confirmed PR42 Operations admin access; issued `SZQ-202612-PC-0001` and sandbox invoice `SZI-202612-0001` for R2, with zero initial receipts and R2 balance. Yoco displayed Payment successful after the test checkout. No live payment was intended.
+- Yoco returned to the production login URL rather than the canonical preview. Root cause: applicationOrigin falls back to the production domain when APP_URL is unset. This patch uses trusted Netlify build-time deployment metadata to isolate preview/branch return URLs, refuses unavailable or mismatched preview metadata, and preserves production behaviour. Already-created Yoco checkout URLs cannot be retroactively changed by this patch.
+- Pending: reopen the existing staging invoice, verify authenticated signed webhook delivery, persisted payment reference, paid status and zero balance. Do not retry the payment, discard the reservation or manually settle it based on the browser success page. Keep live billing disabled.
+
 ## Staging authentication checkpoint · 17 December 2026 SAST
 
 - Yoco Explorer test checkout succeeded; hosted invoice attachment still requires a fresh end-to-end staging retest. PR #42 remains draft, live billing disabled.

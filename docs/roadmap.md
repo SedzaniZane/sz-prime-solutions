@@ -3,7 +3,7 @@
 ## Execution checkpoint — 17 December 2026 (SAST)
 
 1. **Staging staff authentication:** fix the production-only CSP and staff sign-in path in draft PR #42; repeat fresh-session authentication and role/MFA regression checks.
-2. **Yoco sandbox:** API Explorer test checkout succeeded; verify checkout creation, webhook and invoice reconciliation through the application with a new R2 synthetic invoice. Keep live billing disabled.
+2. **Yoco sandbox:** PR42 staff access and R2 invoice issuance confirmed; Yoco displayed payment success. Correct return URL environment isolation, then verify signed webhook and persisted receipt, paid status and zero balance on the existing invoice. Do not repeat the payment. Keep live billing disabled.
 3. **Infrastructure:** reconcile PR #41 against current main and #42; exercise isolated production backup recovery; record evidence before release.
 4. **Customer support assistant:** design a provider-independent, knowledge-based first response and guided triage, offering human escalation if the customer requests it or the answer is unresolved. No paid AI dependency required for the initial design; protect account-specific data behind authentication.
 
