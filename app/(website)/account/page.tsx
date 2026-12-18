@@ -41,6 +41,12 @@ export default async function Account({ searchParams }: {
             <Link href="/account/profile">Complete your profile</Link>
           </div>
         )}
+        {notice === "profile-saved" && (
+          <div className="site-card client-verification-success" role="status">
+            <h2>Profile saved</h2>
+            <p>Your contact details and preferences have been updated.</p>
+          </div>
+        )}
         <div className="site-grid client-account-grid">
           {accountLinks.map(({ href, label, description }) => (
             <article className="site-card" key={label}>

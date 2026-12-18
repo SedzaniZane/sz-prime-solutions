@@ -15,7 +15,7 @@ export default function LoginPage() {
         <p className="login-eyebrow">SZ PRIME SOLUTIONS</p>
         <h1>Operations sign in</h1>
         <p className="login-copy">
-          Staff access to customers, service requests, quotations, payments and partner workflows.
+          We love you, but staff only on this side. Sign in to manage service requests, quotations and operations.
         </p>
 
         <form action={signIn}>
@@ -50,7 +50,7 @@ export default function LoginPage() {
           {message && <p role="alert" className="login-message">{message}</p>}
         </form>
 
-        <p className="login-client-link">Looking for your invoices or services? <Link href="/account">Client account</Link></p>
+        <p className="login-client-link">Looking for your invoices or services? <Link href="/account">Sign in as a client</Link> · <Link href="/">Return to home page</Link></p>
       </section>
     </main>
   );

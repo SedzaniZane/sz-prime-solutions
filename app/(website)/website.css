@@ -76,7 +76,7 @@
 }
 .site-form { display: grid; gap: 1rem; width: min(100%, 26rem); margin-block: 1.25rem; }
 .site-form label { display: grid; gap: .3rem; font-weight: 650; }
-.site-form input { width: 100%; min-height: 48px; border: 1px solid #889ca3; border-radius: .55rem; padding: .6rem .75rem; font: inherit; }
+.site-form input, .site-form select, .site-form textarea { color: inherit; background: white; width: 100%; min-height: 48px; border: 1px solid #889ca3; border-radius: .55rem; padding: .6rem .75rem; font: inherit; }
 .site-form-error { margin: 0; color: #8b2828; }
 @media (max-width: 520px) {
   .site-wrap { width: calc(100% - 2rem); }
@@ -231,3 +231,8 @@ html:has(.website) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bott
 .site-location-actions button:disabled { cursor: wait; }
 .site-enquiry-field > p { margin: 0; font-size: .9rem; }
 .site-enquiry-field > [role="status"]:empty { display: none; }
+
+.site-form textarea { min-height: 8rem; resize: vertical; }
+.site-request-dialog { width: min(calc(100% - 2rem), 30rem); border: 1px solid #dfe7e9; border-radius: 1rem; padding: 1.5rem; color: inherit; background: white; }
+.site-request-dialog::backdrop { background: rgb(15 40 50 / .52); }
+.site-request-dialog .site-button { width: 100%; margin-top: .75rem; }

@@ -11,7 +11,7 @@ export default async function ClientProfile() {
   if (!user?.email_confirmed_at) redirect("/account");
 
   const { data, error } = await client.from("client_account_profiles").select(
-    "title,gender,mobile_phone,alternate_phone,address_line_1,address_line_2,city,province,postal_code,birthday_month,birthday_day,birthday_email,marketing_email",
+    "title,gender,mobile_phone,alternate_phone,address_line_1,address_line_2,city,province,postal_code,date_of_birth,marketing_email",
   ).eq("user_id", user.id).maybeSingle();
 
   const signupPhone = user.user_metadata?.mobile_phone;
@@ -22,7 +22,7 @@ export default async function ClientProfile() {
       <Link href="/account">Back to your account</Link>
       <h1>Your profile</h1>
       <p>Verified email <strong>{user.email}</strong></p>
-      <p>These details are optional. We use them to address you, help with bookings and follow your email preferences. Birthday greetings use your birth month and day.</p>
+      <p>These details are optional. We use them to address you, help with bookings and follow your email preferences. Your optional date of birth helps us remember your birthday; it does not opt you into promotional emails.</p>
       <p><Link href="/privacy">Privacy information</Link></p>
       {error
         ? <p role="alert">We couldn’t load your profile. Please try again later.</p>

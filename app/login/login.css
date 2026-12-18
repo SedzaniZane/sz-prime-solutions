@@ -71,3 +71,7 @@
 
 .login-client-link { border-top: 1px solid #dfe7e9; margin: 1.5rem 0 0; padding-top: 1rem; }
 .login-client-link a { color: #0f4c5c; font-weight: 700; }
+
+.login-navigation { display: grid; gap: 1rem; text-align: center; }
+.login-navigation a { color: #0f4c5c; font-weight: 700; }
+.login-navigation a.login-primary-link { display: block; padding: .8rem 1rem; border-radius: 999px; background: #0f4c5c; color: white; text-decoration: none; }
