@@ -23,9 +23,10 @@ test("account email requires an at-sign and a domain", () => {
   }
 });
 
-test("new passwords accept eight characters and require all three character types", () => {
+test("new passwords accept eight characters and require all four character types", () => {
   assert.equal(isAccountPassword("Prime1!x"), true);
-  for (const password of ["Prim1!x", "Primexxx", "Prime123", "Prime!!x", "1234567!", `A1!${"x".repeat(70)}`]) {
+  assert.equal(isAccountPassword("Prime123!Long"), true);
+  for (const password of ["Prim1!x", "primex1!", "PRIMEX1!", "Primex!!", "Prime123", "Prime12€", "1234567!", `A1!${"x".repeat(70)}`]) {
     assert.equal(isAccountPassword(password), false);
   }
 });

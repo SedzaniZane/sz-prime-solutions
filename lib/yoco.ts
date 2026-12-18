@@ -19,51 +19,66 @@ export async function createYocoCheckout(input: {
   cancelUrl: string;
   failureUrl: string;
 }) {
-  const secretKey = process.env.YOCO_SECRET_KEY;
+  const configuredKey = process.env.YOCO_SECRET_KEY;
+  const secretKey = configuredKey?.trim() ?? "";
+  const mode = secretKey.startsWith("sk_test_") ? "test" : secretKey.startsWith("sk_live_") ? "live" : null;
+  const context = ["production", "deploy-preview", "branch-deploy", "dev"].includes(process.env.CONTEXT ?? "")
+    ? process.env.CONTEXT : "unknown";
+  const diagnostic = { context, mode: mode ?? "unknown", whitespaceNormalised: configuredKey !== undefined && configuredKey !== secretKey };
 
-  if (secretKey?.startsWith("sk_live_") && process.env.BILLING_LIVE_ENABLED !== "true") {
+  if (!mode || !/^sk_(test|live)_[^\s]+$/.test(secretKey)) {
+    console.warn("[yoco.checkout] invalid credential configuration", diagnostic);
+    throw new Error("Yoco Checkout API secret is missing or malformed.");
+  }
+
+  if (mode === "live" && process.env.BILLING_LIVE_ENABLED !== "true") {
     throw new Error("Live payments remain disabled until launch checks are complete.");
   }
 
-  if (!secretKey) {
-    throw new Error("Yoco is not configured yet. Add YOCO_SECRET_KEY in Vercel.");
-  }
-
-  const response = await fetch("https://payments.yoco.com/api/checkouts", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${secretKey}`,
-      "Content-Type": "application/json",
-      "Idempotency-Key": input.idempotencyKey ?? `sz-prime-${input.quotationId}`,
-    },
-    body: JSON.stringify({
-      amount: input.amountCents,
-      currency: "ZAR",
-      successUrl: input.successUrl,
-      cancelUrl: input.cancelUrl,
-      failureUrl: input.failureUrl,
-      clientReferenceId: input.quotationNumber,
-      externalId: input.quotationId,
-      metadata: {
-        quotation_id: input.quotationId,
-        quotation_number: input.quotationNumber,
-        service_request_id: input.serviceRequestId,
+  let response: Response;
+  try {
+    response = await fetch("https://payments.yoco.com/api/checkouts", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${secretKey}`,
+        "Content-Type": "application/json",
+        "Idempotency-Key": input.idempotencyKey ?? `sz-prime-${input.quotationId}`,
       },
-    }),
-    cache: "no-store",
-  });
+      body: JSON.stringify({
+        amount: input.amountCents,
+        currency: "ZAR",
+        successUrl: input.successUrl,
+        cancelUrl: input.cancelUrl,
+        failureUrl: input.failureUrl,
+        clientReferenceId: input.quotationNumber,
+        externalId: input.quotationId,
+        metadata: {
+          quotation_id: input.quotationId,
+          quotation_number: input.quotationNumber,
+          service_request_id: input.serviceRequestId,
+        },
+      }),
+      cache: "no-store",
+    });
+  } catch {
+    console.warn("[yoco.checkout] provider request failed", diagnostic);
+    throw new Error("Unable to reach the Yoco Checkout API.");
+  }
 
   const body = await response.json().catch(() => null);
 
   if (!response.ok || !body?.id || !body?.redirectUrl) {
-    throw new Error(
-      body?.message || body?.error || `Yoco checkout creation failed (${response.status}).`,
-    );
+    // Never log provider response bodies or credentials; even error payloads can contain sensitive data.
+    console.warn("[yoco.checkout] provider rejected or invalid response", { ...diagnostic, httpStatus: response.status });
+    if (response.status === 401 || response.status === 403) {
+      throw new Error(`Yoco checkout authentication rejected (HTTP ${response.status}).`);
+    }
+    throw new Error(`Yoco checkout creation failed (HTTP ${response.status}).`);
   }
 
-  const mode = secretKey.startsWith("sk_test_") ? "test" : secretKey.startsWith("sk_live_") ? "live" : null;
-  if (!mode || !Number.isSafeInteger(body.amount) || body.amount !== input.amountCents || body.currency !== "ZAR" ||
+  if (!Number.isSafeInteger(body.amount) || body.amount !== input.amountCents || body.currency !== "ZAR" ||
       (body.processingMode && body.processingMode !== mode)) {
+    console.warn("[yoco.checkout] response validation failed", { ...diagnostic, httpStatus: response.status });
     throw new Error("Yoco checkout does not match the requested payment");
   }
   body.redirectUrl = checkoutUrl(body.redirectUrl);

@@ -25,7 +25,23 @@ export async function POST(request: Request) {
     }
   }
   const rawBody = Buffer.concat(chunks).toString("utf8");
-  if (!verifyYocoSignature(rawBody, request.headers, process.env.YOCO_WEBHOOK_SECRET)) {
+  const configuredSecret = process.env.YOCO_WEBHOOK_SECRET;
+  const signingSecret = configuredSecret?.trim();
+  if (!verifyYocoSignature(rawBody, request.headers, signingSecret)) {
+    // Only coarse diagnostics: never log headers, signatures, payloads or secret values.
+    const timestamp = request.headers.get("webhook-timestamp");
+    const validTimestamp = timestamp !== null && /^\d+$/.test(timestamp) &&
+      Number.isSafeInteger(Number(timestamp));
+    const reason = !signingSecret ? "secret_missing"
+      : !signingSecret.startsWith("whsec_") ? "secret_format"
+      : !request.headers.get("webhook-id") || !request.headers.get("webhook-signature") || !timestamp ? "headers_missing"
+      : !validTimestamp ? "timestamp_invalid"
+      : Math.abs(Date.now() - Number(timestamp) * 1000) > 180_000 ? "timestamp_outside_window"
+      : "signature_mismatch";
+    console.warn("Yoco webhook verification rejected", {
+      reason,
+      secretHadOuterWhitespace: configuredSecret !== signingSecret,
+    });
     return NextResponse.json({ error: "Invalid webhook signature" }, { status: 403 });
   }
   let event;

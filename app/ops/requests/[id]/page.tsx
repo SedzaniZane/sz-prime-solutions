@@ -1,5 +1,6 @@
 import { requestWorkflow } from "@/lib/request-workflow";
 import RequestProgress from "../../request-progress";
+import NoteSubmitButton from "./note-submit-button";
 import CustomerLocationField from "../../customer-location-field";
 import { billingMode, quotationStatus } from "@/lib/billing-settlement";
 import Link from "next/link";
@@ -91,15 +92,31 @@ async function addNote(id: string, customerId: string, formData: FormData) {
   if (!note) fail(id, "Enter a note before saving.");
 
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+  if (userError || !user) fail(id, "Your staff session has expired. Sign in and try again.");
 
-  const { error } = await supabase.from("customer_notes").insert({
-    customer_id: customerId,
-    note,
-    created_by: user?.id ?? null,
-  });
+  // The pending button blocks repeat clicks in the browser. This recent-match
+  // guard also makes an immediate retry safe if navigation or the network repeats it.
+  const duplicateSince = new Date(Date.now() - 60_000).toISOString();
+  const { data: existing, error: lookupError } = await supabase
+    .from("customer_notes")
+    .select("id")
+    .eq("customer_id", customerId)
+    .eq("created_by", user.id)
+    .eq("note", note)
+    .gte("created_at", duplicateSince)
+    .limit(1);
 
-  if (error) fail(id, error.message);
+  if (lookupError) fail(id, lookupError.message);
+
+  if (!existing?.length) {
+    const { error } = await supabase.from("customer_notes").insert({
+      customer_id: customerId,
+      note,
+      created_by: user.id,
+    });
+    if (error) fail(id, error.message);
+  }
 
   redirect(`/ops/requests/${id}?saved=1`);
 }
@@ -407,7 +424,7 @@ export default async function RequestDetailPage({
               <p className="eyebrow">CUSTOMER NOTES &amp; FOLLOW-UP</p>
               <form action={addNoteAction} className="note-form">
                 <textarea name="note" rows={4} placeholder="What did you agree with the customer?" />
-                <button type="submit">Add note</button>
+                <NoteSubmitButton />
               </form>
 
               <div className="timeline-list">

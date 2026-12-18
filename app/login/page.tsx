@@ -1,42 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { useActionState, useState } from "react";
+import { staffSignIn } from "./actions";
 import "./login.css";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  async function signIn(event: FormEvent) {
-    event.preventDefault();
-    setLoading(true);
-    setMessage("");
-
-    try {
-      const supabase = createClient();
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-
-      if (error) {
-        setMessage(error.status === 429
-          ? "Too many sign-in attempts. Wait a few minutes and try again."
-          : error.status && error.status >= 500
-            ? "Sign-in is temporarily unavailable. Try again shortly."
-            : "Check your email address and password, then try again.");
-        setLoading(false);
-        return;
-      }
-    } catch {
-      setMessage("Sign-in is temporarily unavailable. Try again shortly.");
-      setLoading(false);
-      return;
-    }
-
-    window.location.href = "/ops";
-  }
+  const [message, signIn, loading] = useActionState(staffSignIn, "");
 
   return (
     <main className="login-shell">
@@ -47,11 +18,13 @@ export default function LoginPage() {
           Staff access to customers, service requests, quotations, payments and partner workflows.
         </p>
 
-        <form onSubmit={signIn}>
+        <form action={signIn}>
           <label>
             Email
             <input
               type="email"
+              name="email"
+              maxLength={254}
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
@@ -63,9 +36,9 @@ export default function LoginPage() {
             Password
             <input
               type="password"
+              name="password"
+              maxLength={256}
               required
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
               autoComplete="current-password"
             />
           </label>
