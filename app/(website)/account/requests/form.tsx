@@ -1,11 +1,20 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { services } from "../../services/catalog";
 import { submitQuoteRequest } from "./actions";
 
 export default function QuoteRequestForm({ initial, requestKey }: { initial: string; requestKey: string }) {
-  const [error, action, pending] = useActionState(submitQuoteRequest, "");
+  const [result, action, pending] = useActionState(submitQuoteRequest, null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (result?.submitted && dialog.current && !dialog.current.open) dialog.current.showModal();
+  }, [result?.submitted]);
+  function continueToRequests() {
+    if (!result?.submitted) return;
+    dialog.current?.close();
+    window.location.assign(`/account/requests?submitted=${encodeURIComponent(result.submitted)}`);
+  }
   const [service, setService] = useState(initial);
   const [area, setArea] = useState("");
   const [details, setDetails] = useState("");
@@ -13,7 +22,7 @@ export default function QuoteRequestForm({ initial, requestKey }: { initial: str
   return (
     <section className="site-card" id="request-quote" aria-labelledby="request-quote-heading">
       <h2 id="request-quote-heading">Request a quote</h2>
-      <p>Your request goes to our team and appears in My requests.</p>
+      <p>Tell us what you need. Our team will review availability and your requirements before preparing a quotation. This is not a confirmed booking or payment.</p>
       <form className="site-form" action={action}>
         <input type="hidden" name="requestKey" value={requestKey} />
         <label>Service
@@ -29,9 +38,16 @@ export default function QuoteRequestForm({ initial, requestKey }: { initial: str
           <textarea name="details" required maxLength={1000} rows={4} value={details}
             onChange={(event) => setDetails(event.target.value)} />
         </label>
-        <button className="site-button" type="submit" disabled={pending}>{pending ? "Submitting…" : "Submit quote request"}</button>
-        {error && <p role="alert" className="site-form-error">{error}</p>}
+        <button className="site-button" type="submit" disabled={pending || !!result?.submitted}>{pending ? "Submitting…" : "Submit quote request"}</button>
+        {result?.error && <p role="alert" className="site-form-error">{result.error}</p>}
       </form>
+      {result?.submitted && (
+        <dialog ref={dialog} className="site-request-dialog" aria-labelledby="request-success-heading" onCancel={(event) => { event.preventDefault(); continueToRequests(); }}>
+          <h2 id="request-success-heading">Request received!</h2>
+          <p>Thank you. Our team will review your enquiry and contact you about the next steps. You can track its progress in My requests.</p>
+          <button type="button" className="site-button" onClick={continueToRequests}>View my requests</button>
+        </dialog>
+      )}
     </section>
   );
 }

@@ -1,0 +1,6 @@
+# Client portal refinement rollout
+
+- Apply the additive migration to an isolated preview database before the new application is deployed. Existing birthday month/day and preference history are retained; no birth year is inferred, and entering a date does not enable promotional or birthday email. No birthday messaging is implemented in this release.
+- Preview: verify date save and clearing, province validation, redirect, enquiry confirmation, client isolation, staff sign-in and MFA. Verify new requests carry the profile phone and existing CRM phone numbers remain unchanged. If the earlier test request has no phone, submit a fresh request from the same client to fill the CRM's missing number. No blanket data backfill is included.
+- Supabase Authentication → Sign In / Providers → Email → Email OTP length: set 6 in preview and production when rollout is approved. The form already accepts six digits; retain compatibility with previously issued 8-digit codes while they expire. Staff authenticator MFA is unchanged. Test new signup and recovery emails as applicable; do not alter production billing flags.
+- After successful preview, apply the migration to production before publishing the application. Verify production data and access after release.

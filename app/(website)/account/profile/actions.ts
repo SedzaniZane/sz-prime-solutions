@@ -1,10 +1,11 @@
 "use server";
 
+import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import { clientAccountsEnabled } from "../settings";
-import { contactFields, genders, titles, type Profile } from "./fields";
+import { contactFields, genders, provinces, titles, todayInSouthAfrica, type Profile } from "./fields";
 
-type SaveResult = { error?: string; saved?: boolean } | null;
+type SaveResult = { error?: string } | null;
 
 export async function saveProfile(_previous: SaveResult, form: FormData): Promise<SaveResult> {
   if (!clientAccountsEnabled()) return { error: "Client accounts are currently unavailable." };
@@ -15,7 +16,6 @@ export async function saveProfile(_previous: SaveResult, form: FormData): Promis
   const profile: Profile = {
     title: title || null,
     gender: gender || null,
-    birthday_email: form.get("birthday_email") === "on",
     marketing_email: form.get("marketing_email") === "on",
   };
 
@@ -35,22 +35,19 @@ export async function saveProfile(_previous: SaveResult, form: FormData): Promis
     return { error: "Enter your main cell phone number before adding an alternate." };
   }
 
-  const monthInput = value("birthday_month");
-  const dayInput = value("birthday_day");
-  if (profile.birthday_email) {
-    const month = Number(monthInput);
-    const day = Number(dayInput);
-    const date = new Date(Date.UTC(2000, month - 1, day));
-    if (!/^\d{1,2}$/.test(monthInput) || !/^\d{1,2}$/.test(dayInput) ||
-      date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
-      return { error: "Enter a valid birthday month and day to receive birthday wishes." };
-    }
-    profile.birthday_month = month;
-    profile.birthday_day = day;
-  } else {
-    profile.birthday_month = null;
-    profile.birthday_day = null;
+  if (profile.province && !provinces.some((province) => province === profile.province)) {
+    return { error: "Choose one of the nine South African provinces or leave the field blank." };
   }
+  const dob = value("date_of_birth");
+  if (dob) {
+    const date = new Date(dob + "T00:00:00Z");
+    const today = todayInSouthAfrica();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dob) || !Number.isFinite(date.getTime()) ||
+        date.toISOString().slice(0, 10) !== dob || dob > today || dob.startsWith("0000")) {
+      return { error: "Enter a valid date of birth that is not in the future." };
+    }
+  }
+  profile.date_of_birth = dob || null;
 
   try {
     const client = await createClient();
@@ -61,8 +58,9 @@ export async function saveProfile(_previous: SaveResult, form: FormData): Promis
       ...profile,
       user_id: user.id,
     });
-    return error ? { error: "We couldn’t save your profile. Please try again." } : { saved: true };
+    if (error) return { error: "We couldn’t save your profile. Please try again." };
   } catch {
     return { error: "We couldn’t save your profile. Please try again." };
   }
+  redirect("/account?notice=profile-saved");
 }

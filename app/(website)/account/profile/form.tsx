@@ -2,12 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { saveProfile } from "./actions";
-import { contactFields, genders, titles, type Profile } from "./fields";
-
-const months = Array.from({ length: 12 }, (_, index) => {
-  const formatter = new Intl.DateTimeFormat("en-ZA", { month: "long", timeZone: "UTC" });
-  return formatter.format(new Date(Date.UTC(2000, index, 1)));
-});
+import { contactFields, genders, provinces, titles, todayInSouthAfrica, type Profile } from "./fields";
 
 export default function ProfileForm({ initial }: { initial: Profile }) {
   const [draft, setDraft] = useState(initial);
@@ -34,6 +29,11 @@ export default function ProfileForm({ initial }: { initial: Profile }) {
               {genders.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
             </select>
           </label>
+          <label>Date of birth (optional)
+            <input name="date_of_birth" type="date" autoComplete="bday" max={todayInSouthAfrica()}
+              value={draft.date_of_birth ?? ""} onChange={(event) => change("date_of_birth", event.target.value)} />
+            <span className="client-form-hint">So we can remember your birthday. You can leave this blank or remove it later.</span>
+          </label>
         </div>
       </fieldset>
 
@@ -42,8 +42,16 @@ export default function ProfileForm({ initial }: { initial: Profile }) {
         <div className="client-profile-fields">
           {contactFields.map(({ name, label, type, autoComplete, maxLength }) => (
             <label key={name}>{label}
-              <input name={name} type={type} autoComplete={autoComplete} maxLength={maxLength}
-                value={draft[name] ?? ""} onChange={(event) => change(name, event.target.value)} />
+              {name === "province" ? (
+                <select name={name} autoComplete={autoComplete} value={draft[name] ?? ""} onChange={(event) => change(name, event.target.value)}>
+                  <option value="">Select a province</option>
+                  {draft[name] && !provinces.some((province) => province === draft[name]) && <option value={draft[name]}>Previously saved: {draft[name]} (please update)</option>}
+                  {provinces.map((province) => <option key={province}>{province}</option>)}
+                </select>
+              ) : (
+                <input name={name} type={type} autoComplete={autoComplete} maxLength={maxLength}
+                  value={draft[name] ?? ""} onChange={(event) => change(name, event.target.value)} />
+              )}
             </label>
           ))}
         </div>
@@ -56,32 +64,11 @@ export default function ProfileForm({ initial }: { initial: Profile }) {
             onChange={(event) => change("marketing_email", event.target.checked)} />
           Email me SZ Promos and offers about SZ Prime Solutions services.
         </label>
-        <label className="client-profile-check">
-          <input name="birthday_email" type="checkbox" checked={!!draft.birthday_email}
-            onChange={(event) => change("birthday_email", event.target.checked)} />
-          Email me a birthday greeting from SZ Prime Solutions.
-        </label>
-        <p className="client-form-hint">Birthday greetings are planned. You can change your choices here at any time.</p>
-        {draft.birthday_email && (
-          <div className="client-profile-fields">
-            <label>Birth month
-              <select name="birthday_month" autoComplete="bday-month" required value={draft.birthday_month ?? ""}
-                onChange={(event) => change("birthday_month", Number(event.target.value) || null)}>
-                <option value="">Select a month</option>
-                {months.map((month, index) => <option key={month} value={index + 1}>{month}</option>)}
-              </select>
-            </label>
-            <label>Birth day
-              <input name="birthday_day" type="number" min={1} max={31} autoComplete="bday-day" required
-                value={draft.birthday_day ?? ""} onChange={(event) => change("birthday_day", Number(event.target.value) || null)} />
-            </label>
-          </div>
-        )}
+        <p className="client-form-hint">You can change your promotional email preference at any time.</p>
       </fieldset>
 
       <button className="site-button" type="submit" disabled={pending}>{pending ? "Saving…" : "Save profile"}</button>
       {result?.error && <p role="alert" className="site-form-error">{result.error}</p>}
-      {result?.saved && <p role="status">Your profile and preferences were saved.</p>}
     </form>
   );
 }
