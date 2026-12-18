@@ -10,9 +10,9 @@ export const metadata: Metadata = {
   title: "SZ Prime Solutions",
   description: "Enquire about cleaning, moving, property and business support from SZ Prime Solutions in Pretoria.",
   icons: {
-    icon: [{ url: "/brand/sz-shield.webp", type: "image/webp" }],
-    shortcut: "/brand/sz-shield.webp",
-    apple: "/brand/sz-shield.webp",
+    icon: [{ url: "/favicon.png", type: "image/png", sizes: "192x192" }],
+    shortcut: "/favicon.png",
+    apple: [{ url: "/favicon.png", sizes: "192x192" }],
   },
 };
 
