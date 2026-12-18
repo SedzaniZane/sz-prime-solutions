@@ -1,3 +1,7 @@
 # The HTTPS origin is a public URL and may appear in the application bundle.
 [context.production.environment]
   SECRETS_SCAN_OMIT_KEYS = "CLIENT_AUTH_ORIGIN"
+
+# Deploy previews also expose their public HTTPS origin, never credentials.
+[context.deploy-preview.environment]
+  SECRETS_SCAN_OMIT_KEYS = "CLIENT_AUTH_ORIGIN"
